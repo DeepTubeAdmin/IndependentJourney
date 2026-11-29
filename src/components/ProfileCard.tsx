@@ -13,7 +13,7 @@
  * on the website cards below the screen wait until they are scrolled near.
  */
 import { useRef, useState } from 'react';
-import { type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, Pressable, ScrollView, type StyleProp, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 
 import { Photo } from '@/components/Photo';
 import { colors, fonts, radius, space } from '@/lib/theme';
@@ -39,6 +39,8 @@ export type ProfileCardProps = {
   /** True for agency-posted profiles: the top-left pill reads "Agency" instead of "Independent". */
   agency?: boolean;
   onPress?: () => void;
+  /** Extra style for the card itself, e.g. a fixed width inside the map popup. */
+  style?: StyleProp<ViewStyle>;
 };
 
 const ROLE_LABEL = {
@@ -47,7 +49,7 @@ const ROLE_LABEL = {
   intended_parents: 'Intended parents',
 } as const;
 
-export function ProfileCard({ name, state, role, verified, headline, photoUrl, photoUrls, meta, typeLabel, agency, onPress }: ProfileCardProps) {
+export function ProfileCard({ name, state, role, verified, headline, photoUrl, photoUrls, meta, typeLabel, agency, onPress, style }: ProfileCardProps) {
   const tint = role === 'surrogate' ? styles.photoSky : styles.photoLinen;
   const urls = photoUrls && photoUrls.length ? photoUrls : photoUrl ? [photoUrl] : [];
   return (
@@ -55,7 +57,7 @@ export function ProfileCard({ name, state, role, verified, headline, photoUrl, p
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${name}, ${state}, ${ROLE_LABEL[role]}, ${agency ? 'agency' : 'independent'}${verified ? ', verified' : ''}`}
-      style={({ pressed }) => [styles.card, pressed && { opacity: 0.92 }]}
+      style={({ pressed }) => [styles.card, style, pressed && { opacity: 0.92 }]}
     >
       <View style={[styles.photo, tint]}>
         {urls.length > 1 ? (
