@@ -11,6 +11,9 @@ insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-00000000000b', 'member@test', '{"role":"surrogate"}'),
   ('00000000-0000-0000-0000-00000000000c', 'other@test', '{"role":"intended_parent"}');
 insert into public.admin_roles (user_id) values ('00000000-0000-0000-0000-00000000000a');
+-- Names for the admin name-search checks further down (migration 42).
+update public.profiles set display_name = 'Megan', last_initial = 'R' where id = '00000000-0000-0000-0000-00000000000b';
+update public.profiles set display_name = 'Alisha & Mustafa' where id = '00000000-0000-0000-0000-00000000000c';
 
 create or replace function pg_temp.login(uid text, aal text default 'aal1') returns void language plpgsql as $$
 begin
@@ -87,6 +90,13 @@ begin
 
   assert (select count(*) from public.admin_audit_log) = 6, 'six actions produce six audit rows';
   assert (select count(*) from public.admin_search_members('member@test')) = 1, 'search by email works';
+  -- Migration 42: search by the name a member goes by.
+  assert (select count(*) from public.admin_search_members('  megan ')) = 1, 'name search ignores capitals and spaces';
+  assert (select count(*) from public.admin_search_members('Megan R.')) = 1, 'first name plus last initial';
+  assert (select count(*) from public.admin_search_members('Megan Z')) = 0, 'wrong last initial does not match';
+  assert (select count(*) from public.admin_search_members('mustafa alisha')) = 1, 'words in any order';
+  assert (select count(*) from public.admin_search_members('Alisha and Bob')) = 0, 'every word must match';
+  assert (select id from public.admin_search_members('00000000-0000-0000-0000-00000000000B')) = '00000000-0000-0000-0000-00000000000b', 'member ID still works';
   assert (public.admin_member_detail('00000000-0000-0000-0000-00000000000b') ->> 'email') = 'member@test', 'detail includes email';
 end $$;
 

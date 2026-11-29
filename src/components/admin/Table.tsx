@@ -1,15 +1,19 @@
 /**
  * Simple list for admin pages: a header row and tappable rows.
  */
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts, radius, space } from '@/lib/theme';
 
 export type Col<T> = { key: string; label: string; flex?: number; render: (row: T) => React.ReactNode };
 
-export function Table<T>({ cols, rows, keyOf, onPress, empty = 'Nothing here.' }: { cols: Col<T>[]; rows: T[]; keyOf: (r: T) => string; onPress?: (r: T) => void; empty?: string }) {
-  return (
-    <View style={styles.table}>
+/**
+ * `minWidth`: for tables with many columns. On a narrow screen the table keeps
+ * this width and scrolls sideways instead of squeezing columns until they vanish.
+ */
+export function Table<T>({ cols, rows, keyOf, onPress, empty = 'Nothing here.', minWidth }: { cols: Col<T>[]; rows: T[]; keyOf: (r: T) => string; onPress?: (r: T) => void; empty?: string; minWidth?: number }) {
+  const table = (
+    <View style={[styles.table, minWidth ? { minWidth } : null]}>
       <View style={[styles.row, styles.head]}>
         {cols.map((c) => (
           <Text key={c.key} style={[styles.cell, styles.headText, { flex: c.flex ?? 1 }]}>
@@ -29,6 +33,12 @@ export function Table<T>({ cols, rows, keyOf, onPress, empty = 'Nothing here.' }
       ))}
     </View>
   );
+  if (!minWidth) return table;
+  return (
+    <ScrollView horizontal contentContainerStyle={styles.scrollInner}>
+      {table}
+    </ScrollView>
+  );
 }
 
 export function Pill({ text, tone = 'neutral' }: { text: string; tone?: 'neutral' | 'good' | 'warn' | 'bad' }) {
@@ -43,6 +53,7 @@ export function Pill({ text, tone = 'neutral' }: { text: string; tone?: 'neutral
 
 const styles = StyleSheet.create({
   table: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, overflow: 'hidden' },
+  scrollInner: { flexGrow: 1 },
   row: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.md, paddingVertical: 12, borderTopWidth: 1, borderTopColor: colors.border, gap: space.sm },
   head: { borderTopWidth: 0, backgroundColor: colors.surfaceSoft },
   headText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.textSubtle, textTransform: 'uppercase', letterSpacing: 0.5 },
