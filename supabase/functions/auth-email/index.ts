@@ -118,13 +118,13 @@ function build(user: HookPayload['user'], d: HookPayload['email_data']): Mail[] 
       return [
         render(user.email, {
           subject: `Welcome to ${BRAND}: confirm your email`,
-          preheader: `Your code is ${d.token}. Confirm your email to finish setting up your account.`,
+          preheader: 'Confirm your email to finish setting up your account.',
           heading: `Welcome to ${BRAND}`,
           // This is also the welcome email (there is no separate one any more).
           intro: `Thanks for joining. ${welcomeLine(user)} First, please confirm this email address so we know it is yours.`,
           button: 'Confirm my email',
           link: link(d.token_hash, d.email_action_type),
-          codeIntro: 'Or type this code on the page you just left:',
+          codeIntro: 'Button not working? Enter this code on the page you just left:',
           code: d.token,
           closing: `The button and code work once and expire in one hour. After that, the best next step is to finish your profile so other members can get to know you. ${BRAND} is an introduction platform, not an agency. We never handle money between members or give medical or legal advice.`,
           why: 'You received this email because someone signed up at independentjourney.com with this address. If it was not you, you can ignore it and no account will be activated.',
@@ -135,12 +135,12 @@ function build(user: HookPayload['user'], d: HookPayload['email_data']): Mail[] 
       return [
         render(user.email, {
           subject: `Reset your ${BRAND} password`,
-          preheader: `Your code is ${d.token}. Use it or the button to choose a new password.`,
+          preheader: 'Click the button to choose a new password.',
           heading: 'Reset your password',
           intro: 'Someone asked to reset the password for this email address. If that was you, click the button to choose a new password.',
           button: 'Choose a new password',
           link: link(d.token_hash, 'recovery'),
-          codeIntro: 'Or type this code on the password reset page:',
+          codeIntro: 'Button not working? Enter this code on the password reset page:',
           code: d.token,
           closing: 'The button and code work once and expire in one hour. If you did not ask for this, you can ignore this email; your password stays the same.',
           why: 'You received this email because a password reset was requested at independentjourney.com for this address.',
@@ -152,12 +152,12 @@ function build(user: HookPayload['user'], d: HookPayload['email_data']): Mail[] 
       return [
         render(user.email, {
           subject: `Your ${BRAND} log-in link`,
-          preheader: `Your code is ${d.token}. Use it or the button to log in.`,
+          preheader: 'Click the button to log in.',
           heading: `Log in to ${BRAND}`,
           intro: 'Click the button to log in. No password needed.',
           button: 'Log me in',
           link: link(d.token_hash, d.email_action_type === 'email' ? 'email' : 'magiclink'),
-          codeIntro: 'Or type this code on the log-in page:',
+          codeIntro: 'Button not working? Enter this code on the log-in page:',
           code: d.token,
           closing: 'The button and code work once and expire in one hour. If you did not ask for this, you can ignore this email.',
           why: 'You received this email because a log-in link was requested at independentjourney.com for this address.',
@@ -294,17 +294,25 @@ function render(to: string, p: Parts): Mail {
               <!--<![endif]-->
             </td></tr>`
       : '';
-  const code = p.code
-    ? `${p.codeIntro ? `<tr><td style="padding:8px 0 20px;${serif};font-size:16px;line-height:24px;color:#2E2A26">${p.codeIntro}</td></tr>` : ''}
+  // The code is only the star of the email when there is no button (the
+  // "verification code" email). Next to a button it is a backup, so it sits in
+  // one small grey line at the bottom instead of a big box.
+  const codeIsBackup = Boolean(p.code && p.button && p.link);
+  const code =
+    p.code && !codeIsBackup
+      ? `${p.codeIntro ? `<tr><td style="padding:8px 0 20px;${serif};font-size:16px;line-height:24px;color:#2E2A26">${p.codeIntro}</td></tr>` : ''}
             <tr><td align="center" style="padding:0 0 24px">
               <table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr>
                 <td align="center" bgcolor="#F8F5EF" style="background:#F8F5EF;border:1px solid #E8E1D6;border-radius:10px;padding:14px 28px;font-family:Arial,Helvetica,sans-serif;font-size:30px;letter-spacing:8px;font-weight:bold;color:#2E2A26">${p.code}</td>
               </tr></table>
             </td></tr>`
-    : '';
-  const fallback = p.link
-    ? `<tr><td style="${serif};font-size:13px;line-height:20px;color:#6E6760;border-top:1px solid #E8E1D6;padding:16px 0 0">If the button does not work, copy this address into your browser:<br><a href="${p.link}" style="color:#8C6E57;word-break:break-all">${p.link}</a></td></tr>`
-    : '';
+      : '';
+  const fallbackStyle = `${serif};font-size:13px;line-height:20px;color:#6E6760;border-top:1px solid #E8E1D6;padding:16px 0 0`;
+  const fallback = codeIsBackup
+    ? `<tr><td style="${fallbackStyle}">${p.codeIntro || 'Button not working? Enter this code:'} <span style="font-family:Arial,Helvetica,sans-serif;font-weight:bold;letter-spacing:1px;color:#2E2A26;white-space:nowrap">${p.code}</span></td></tr>`
+    : p.link
+      ? `<tr><td style="${fallbackStyle}">If the button does not work, copy this address into your browser:<br><a href="${p.link}" style="color:#8C6E57;word-break:break-all">${p.link}</a></td></tr>`
+      : '';
 
   const html = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" lang="en">
