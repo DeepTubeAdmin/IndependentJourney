@@ -13,7 +13,7 @@ import { useMemo, useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 
-import { Button } from '@/components/Button';
+import { MapPreviewCard } from '@/components/MapPreviewCard';
 import type { PreviewRow } from '@/lib/browse';
 import { colors, fonts, radius, space } from '@/lib/theme';
 
@@ -27,12 +27,6 @@ const mapAvailable = Platform.OS === 'ios' || process.env.EXPO_PUBLIC_ANDROID_MA
 
 // The whole continental US, or roughly a two-hour drive around the member.
 const US_REGION = { latitude: 39.5, longitude: -98.35, latitudeDelta: 45, longitudeDelta: 60 };
-
-function describe(p: PreviewRow): string {
-  const who = p.role === 'surrogate' ? 'Surrogate' : 'Intended parent';
-  const badge = p.profile_type === 'agency' ? `Agency: ${p.agency_name || 'agency'}` : p.is_verified ? 'Verified' : 'Not verified';
-  return `${who} · ${badge}`;
-}
 
 export function BrowseMap({ rows, center, onOpen }: BrowseMapProps) {
   const points = useMemo(() => rows.filter((r) => r.approx_lat != null && r.approx_lng != null), [rows]);
@@ -74,12 +68,9 @@ export function BrowseMap({ rows, center, onOpen }: BrowseMapProps) {
         </MapView>
       </View>
       {selected ? (
+        // Same card as the homepage and the list: first photo, labels and highlights.
         <View style={styles.card}>
-          <View style={{ flex: 1, minWidth: 0 }}>
-            <Text style={styles.name} numberOfLines={1}>{selected.display_name}{selected.state ? ` · ${selected.state}` : ''}</Text>
-            <Text style={styles.sub} numberOfLines={1}>{describe(selected)}</Text>
-          </View>
-          <Button label="View profile" size="sm" onPress={() => onOpen(selected.id)} />
+          <MapPreviewCard row={selected} width={280} onOpen={onOpen} />
         </View>
       ) : (
         <Text style={styles.hint}>Tap a pin to see who it is.</Text>
@@ -94,9 +85,7 @@ export function BrowseMap({ rows, center, onOpen }: BrowseMapProps) {
 const styles = StyleSheet.create({
   wrap: { gap: space.sm },
   mapBox: { height: 420, borderRadius: radius.lg, overflow: 'hidden', backgroundColor: colors.surfaceSoft },
-  card: { flexDirection: 'row', alignItems: 'center', gap: space.sm, backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, padding: space.md },
-  name: { fontFamily: fonts.bodyBold, fontSize: 16, color: colors.text },
-  sub: { fontFamily: fonts.body, fontSize: 14, color: colors.textMuted },
+  card: { alignItems: 'center' },
   hint: { fontFamily: fonts.body, fontSize: 14, color: colors.textMuted },
   note: { fontFamily: fonts.body, fontSize: 13, color: colors.textSubtle },
   box: { backgroundColor: colors.surfaceSoft, borderRadius: radius.lg, padding: space.lg, alignItems: 'center' },
