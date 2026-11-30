@@ -49,12 +49,17 @@ export default function Browse() {
   const sameSide = Boolean(profile) && lookingFor === profile?.role;
 
   // State pages link here with ?state=TX so the list opens on that state.
-  const { state: stateParam } = useLocalSearchParams<{ state?: string }>();
+  const { state: stateParam, role: roleParam } = useLocalSearchParams<{ state?: string; role?: string }>();
   const startState = typeof stateParam === 'string' && /^[A-Za-z]{2}$/.test(stateParam) ? stateParam.toUpperCase() : undefined;
   const [filters, setFilters] = useState<BrowseFilters>({});
   useEffect(() => {
     if (startState) setFilters((f) => (f.state ? f : { ...f, state: startState }));
   }, [startState]);
+  // ...and with &role=intended_parent (or surrogate) to open on that side.
+  const startRole = roleParam === 'surrogate' || roleParam === 'intended_parent' ? roleParam : null;
+  useEffect(() => {
+    if (startRole) setSideChoice((c) => c ?? startRole);
+  }, [startRole]);
   const [startMonths, setStartMonths] = useState<string | null>(null);
   const [ageBand, setAgeBand] = useState<string | null>(null);
   const [rows, setRows] = useState<PreviewRow[]>([]);
@@ -289,7 +294,7 @@ export default function Browse() {
             About these profiles
           </Text>
           <Text style={styles.aboutText}>
-            Independent Journey is a free place to find a surrogate mother, or intended parents, online. Every card on this page is a member’s own profile: surrogate mother profiles and intended-parent profiles, from independent members and from clients represented by agencies, each clearly labelled.
+            Independent Journey is a free place to find a surrogate mother, or intended parents, online. Every card on this page is a member’s own profile: surrogate mother profiles and intended-parent profiles, from independent members and from clients represented by agencies, each clearly labelled. It works like surrogate classifieds, with full profiles in place of short ads.
           </Text>
           <Text style={styles.aboutText}>
             Join free to read full profiles, filter by state, timeline and preferences, and message members directly. There is no membership fee and no match fee. We are an introduction platform, not an agency: your fertility clinic and your own attorneys still do the screening and the legal work.

@@ -183,6 +183,30 @@ export const SRC = {
     label: 'Epstein Becker Green, “Fertility Treatments and Gestational Surrogacy: the IRS Reaffirms Narrow View of ‘Medical Expenses’ under Section 213” (June 2021)',
     url: 'https://www.ebglaw.com/health-law-advisor/fertility-treatments-and-gestational-surrogacy-the-irs-reaffirms-narrow-view-of-medical-expenses-under-section-213',
   },
+  asrmPolicy: {
+    label: 'ASRM Center for Policy and Leadership, “Gestational Carrier Policy in the United States”',
+    url: 'https://www.asrm.org/advocacy-and-policy/fact-sheets-and-one-pagers/gestational-carrier-policy-in-the-united-states',
+  },
+  cdcArt2021: {
+    label: 'Centers for Disease Control and Prevention (CDC), “2021 National ART Summary”',
+    url: 'https://www.cdc.gov/art/reports/2021/summary.html',
+  },
+  cdcTrends2016: {
+    label: '“Trends and outcomes of gestational surrogacy in the United States”, Fertility and Sterility, vol. 106 (2016), from the CDC’s public archive',
+    url: 'https://stacks.cdc.gov/view/cdc/160667',
+  },
+  progyny: {
+    label: 'Progyny (a fertility-benefits company), “Understanding the surrogacy process” (updated January 2026)',
+    url: 'https://progyny.com/education/what-is-surrogacy/',
+  },
+  illumeProcess: {
+    label: 'Illume Fertility (a fertility practice), “Understanding the Surrogacy Process” (April 2022)',
+    url: 'https://illumefertility.com/fertility-blog/understanding-the-surrogacy-process',
+  },
+  hatchProcess: {
+    label: 'Hatch Fertility (a surrogacy agency), “How the Gestational Surrogacy Process Actually Works” (updated October 2025)',
+    url: 'https://www.hatch.us/en/blog/gestational-surrogacy-process',
+  },
   kts: {
     label: 'Kilpatrick Townsend & Stockton, “Taxation of Infertility Treatments and Surrogacy Benefits” (January 2023)',
     url: 'https://ktslaw.com/blog/erisa/2023/1/taxation-of-infertility-treatments-and-surrogacy-benefits',
@@ -206,4 +230,6 @@ export const RELATED = {
   states: { label: 'Surrogacy laws by state', path: '/surrogacy' },
   whatIs: { label: 'What is independent (private) surrogacy?', path: '/resources/independent-private-surrogacy' },
   checklist: { label: 'The independent surrogacy checklist', path: '/resources/independent-surrogacy-checklist' },
+  surrogateMother: { label: 'What is a surrogate mother, and how does surrogacy work?', path: '/resources/what-is-a-surrogate-mother' },
+  findParents: { label: 'How to find intended parents as a surrogate', path: '/resources/how-to-find-intended-parents' },
 } as const;

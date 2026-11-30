@@ -18,7 +18,7 @@ export const MATCHING_SITES: Guide = {
       items: [
         'Agency websites. A surrogacy agency recruits and screens surrogates, then proposes a match. You usually see a profile only after you have signed with the agency.',
         'Matching platforms. Members create profiles, search, and contact each other directly. Some check identity or do other screening before a profile is listed, and some do not. Independent Journey is a matching platform.',
-        'Classifieds and forums. Members post short adverts and reply to each other. Hatch Fertility’s overview of independent surrogacy gives Surrogate Mothers Online as an example.',
+        'Surrogate classifieds and forums. Members post short surrogacy classified ads and reply to each other. Hatch Fertility’s overview of independent surrogacy gives Surrogate Mothers Online as an example.',
         'Social media groups. Facebook groups and similar communities where people post that they are looking. They are active and free, and nobody checks who is behind an account.',
       ],
     },
@@ -90,10 +90,16 @@ export const MATCHING_SITES: Guide = {
       text: 'A matching site introduces people. It does not replace the fertility clinic, the two attorneys, the mental-health evaluation or the escrow service. Everything after the introduction is the same work whether you met through a website, a friend or an agency.',
     },
 
+    { kind: 'h2', text: 'How is a matching platform different from surrogate classifieds?' },
+    {
+      kind: 'p',
+      text: 'A surrogacy classified ad is a short post: a few lines, perhaps a photo, and a way to reply. A matching platform asks each member to fill in a structured profile, so you can filter by state, timeline and preferences and compare people on the same questions before you write to anyone. Neither one screens a person medically or legally. On both, treat the first message as the start of your own checking, not the end of it.',
+    },
+
     { kind: 'h2', text: 'Where does Independent Journey fit?' },
     {
       kind: 'p',
-      text: 'Independent Journey is a matching platform. It is free for intended parents and for surrogates, with no membership fee and no match fee. Visitors can look at profiles before joining. Members create a profile, browse surrogate mother profiles and intended-parent profiles with filters, save the ones they like and message each other directly. Independent members and clients represented by agencies are listed together, and each profile is labelled.',
+      text: 'Independent Journey is a matching platform, and a free alternative to surrogate classifieds. It is free for intended parents and for surrogates, with no membership fee and no match fee. Visitors can look at profiles before joining. Members create a profile, browse surrogate mother profiles and intended-parent profiles with filters, save the ones they like and message each other directly. Independent members and clients represented by agencies are listed together, and each profile is labelled.',
     },
     {
       kind: 'p',

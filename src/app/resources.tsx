@@ -63,10 +63,12 @@ const SECTIONS: { title: string; items: string[] }[] = [
 /** Articles that live on their own page under /resources/. */
 const ARTICLES: { title: string; blurb: string; path: Href }[] = [
   { title: 'Surrogacy Laws by State', blurb: 'Law in brief for all 50 states and DC, each checked against two published sources, with the members in each state.', path: '/surrogacy' },
+  { title: 'What Is a Surrogate Mother, and How Does Surrogacy Work?', blurb: 'A beginner’s guide: gestational and traditional surrogacy, who uses a surrogate, the steps in order and how long it takes.', path: '/resources/what-is-a-surrogate-mother' },
   { title: 'What Is Independent (Private) Surrogacy?', blurb: 'A plain definition, how it differs from an agency journey, what stays the same, and where to start.', path: '/resources/independent-private-surrogacy' },
   { title: 'The Independent Surrogacy Checklist', blurb: 'Everything an agency would keep track of, in order, from before you match to the birth.', path: '/resources/independent-surrogacy-checklist' },
   { title: 'How to Find a Surrogate Without an Agency', blurb: 'Where intended parents find surrogates on their own, how to screen, and the professionals you still need.', path: '/resources/find-a-surrogate-without-an-agency' },
   { title: 'How to Become an Independent Surrogate', blurb: 'What clinics look for, the steps, and how to protect yourself without an agency.', path: '/resources/become-an-independent-surrogate' },
+  { title: 'How to Find Intended Parents as a Surrogate', blurb: 'Where surrogates find intended parents, what to settle first, what to ask, and the protections to insist on.', path: '/resources/how-to-find-intended-parents' },
   { title: 'What Independent Surrogacy Costs Compared With an Agency', blurb: 'Published cost ranges with sources, what going independent removes, and what stays the same.', path: '/resources/independent-surrogacy-cost' },
   { title: 'How Surrogate Compensation Works', blurb: 'Base compensation, what is paid on top, escrow, state limits and the tax question.', path: '/resources/surrogate-compensation' },
   { title: 'The Surrogacy Payment Schedule', blurb: 'When escrow is funded, when payments start, and what happens after a failed transfer or a loss.', path: '/resources/surrogacy-payment-schedule' },
