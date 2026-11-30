@@ -10,7 +10,7 @@ import { pageMeta } from '@/lib/seo';
 
 export function generateMetadata() {
   return pageMeta({
-    title: 'Surrogacy Laws by State: Find a Surrogate in Your State',
+    title: 'Surrogacy Laws by State',
     description:
       'Surrogacy law in brief for all 50 states and DC, each checked against two published sources, with surrogates and intended parents to browse in every state. Not legal advice.',
     path: '/surrogacy',

@@ -8,7 +8,7 @@ import { type Guide, GUIDE_NOTICE, GUIDES_REVIEWED } from '@/content/guides/shar
 import { pageMeta } from '@/lib/seo';
 
 export function guideMeta(guide: Guide) {
-  return pageMeta({ title: guide.title, description: guide.description, path: `/resources/${guide.slug}` });
+  return pageMeta({ title: guide.seoTitle ?? guide.title, description: guide.description, path: `/resources/${guide.slug}` });
 }
 
 export function GuidePage({ guide }: { guide: Guide }) {

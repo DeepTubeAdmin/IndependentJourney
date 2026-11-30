@@ -28,7 +28,8 @@ export function generateMetadata(_request: unknown, params: Record<string, strin
   const s = stateBySlug(String(params?.state ?? ''));
   if (!s) return pageMeta({ title: 'Surrogacy by State', description: 'Surrogacy law in brief for every state.', path: '/surrogacy' });
   return pageMeta({
-    title: `Find a Surrogate in ${s.name}: Members and Surrogacy Law in Brief`,
+    // Kept under about 70 characters with the site name, so search results show it whole.
+    title: `Surrogacy in ${s.code === 'DC' ? 'Washington, DC' : s.name}: Find a Surrogate`,
     description: `Surrogates and intended parents in ${s.name} on Independent Journey, free to browse and message, plus ${s.name} surrogacy law in brief with sources. Not legal advice.`,
     path: `/surrogacy/${s.slug}`,
   });

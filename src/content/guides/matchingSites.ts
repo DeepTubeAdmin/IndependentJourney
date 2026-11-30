@@ -3,6 +3,7 @@ import { CLOSING_NOTE, type Guide, RELATED, SRC } from './shared';
 export const MATCHING_SITES: Guide = {
   slug: 'surrogate-matching-websites',
   title: 'Surrogate Matching Websites: How They Work and How to Compare Them',
+  seoTitle: 'Surrogate Matching Websites Compared',
   intro: 'The kinds of websites where intended parents and surrogates find each other, what each kind does and does not check, and the questions to ask before you join one.',
   description:
     'Surrogate websites compared: agencies, matching platforms, classifieds and social media groups. What each checks, what to ask before joining, and how to stay safe.',
