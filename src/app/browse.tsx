@@ -154,6 +154,7 @@ export default function Browse() {
           <Button label="Intended parents" variant={lookingFor === 'intended_parent' ? 'primary' : 'secondary'} size="sm" onPress={() => switchSide('intended_parent')} />
           <Button label={showFilters ? 'Hide filters' : activeCount > 0 ? `Filters (${activeCount})` : 'Filters'} variant="secondary" size="sm" onPress={() => setShowFilters((v) => !v)} />
           <Button label={view === 'map' ? 'List view' : 'Map view'} variant="secondary" size="sm" onPress={() => setView((v) => (v === 'map' ? 'list' : 'map'))} />
+          <Button label="Saved profiles" variant="secondary" size="sm" onPress={() => router.push('/saved')} />
           {Object.keys(filters).length > 0 ? <Button label="Clear" variant="secondary" size="sm" onPress={() => { setFilters({}); setStartMonths(null); setAgeBand(null); }} /> : null}
           {canSave ? <Button label="Save this search" variant="secondary" size="sm" onPress={() => { setSaving((v) => !v); setSaveMsg(null); }} /> : null}
         </View>
