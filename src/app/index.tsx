@@ -23,7 +23,7 @@ export function generateMetadata() {
   return pageMeta({
     title: `Find a Surrogate Without an Agency, or With One | ${SITE.name}`,
     description:
-      "Find a surrogate or intended parents without an agency, or with one. Free profiles, verified members and direct messaging for independent surrogacy journeys. No match fees.",
+      "Find a surrogate or intended parents without an agency, or with one. Free profiles, verified members and direct messaging for independent (private) surrogacy journeys. No match fees.",
     path: "/",
   });
 }

@@ -10,7 +10,7 @@ export const BECOME_SURROGATE: Guide = {
     { kind: 'h2', text: 'What is an independent surrogate?' },
     {
       kind: 'p',
-      text: 'An independent surrogate (also called an independent gestational carrier) matches with intended parents directly, without a surrogacy agency. You still go through a fertility clinic, a psychological evaluation and a legal contract. The difference is that you and the intended parents choose each other and coordinate the journey yourselves.',
+      text: 'An independent surrogate (also called an independent gestational carrier, or a private surrogate) matches with intended parents directly, without a surrogacy agency. You still go through a fertility clinic, a psychological evaluation and a legal contract. The difference is that you and the intended parents choose each other and coordinate the journey yourselves.',
     },
     {
       kind: 'p',
@@ -34,6 +34,18 @@ export const BECOME_SURROGATE: Guide = {
     {
       kind: 'p',
       text: 'These are recommendations, and several are worded as “ideally”. Individual clinics set their own limits, often including body mass index, tobacco use and time since your last delivery, and some states set rules of their own. New York’s health department guidelines, for example, require a surrogate to be between 21 and 45. Ask the intended parents’ clinic for its criteria early.',
+    },
+
+    { kind: 'h2', text: 'Is there an age limit to be a surrogate?' },
+    {
+      kind: 'p',
+      text: 'There is no single legal age limit across the United States. ASRM’s recommendation is that a gestational carrier be of legal age and preferably between 21 and 45. Clinics and agencies set their own cut-offs inside or around that range, and a few states write an age into law or official guidance; New York’s guidelines use 21 to 45. If you are near either end, ask the clinic before you match.',
+    },
+
+    { kind: 'h2', text: 'How many times can you be a surrogate?' },
+    {
+      kind: 'p',
+      text: 'It depends on your whole pregnancy history, not only on surrogacy journeys. ASRM’s recommendation is that a carrier should ideally have had no more than five previous deliveries in total, counting her own children, and no more than three by cesarean section. So someone with two children of her own and vaginal deliveries has more room than someone with four children or two cesareans. The clinic makes the decision after reviewing your records.',
     },
 
     { kind: 'h2', text: 'What are the steps?' },

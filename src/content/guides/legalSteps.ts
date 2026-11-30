@@ -10,7 +10,7 @@ export const LEGAL_STEPS: Guide = {
     { kind: 'h2', text: 'Is surrogacy legal in the United States?' },
     {
       kind: 'p',
-      text: 'There is no single national surrogacy law. Each state sets its own rules, and they differ a lot. Surrogacy360 figures reported by Axios in March 2026 count 31 states where gestational surrogacy agreements are enforceable, with some limitations, 17 where the practice is unregulated, and one where agreements are void. The American Society for Reproductive Medicine’s legal group calls this a rapidly evolving area of law. That is why the first legal step is always a lawyer who practises in the right state.',
+      text: 'There is no single national surrogacy law. Each state sets its own rules, and they differ a lot. Surrogacy360 figures reported by Axios in March 2026 count 31 states where gestational surrogacy agreements are enforceable, with some limitations, 17 where the practice is unregulated, and one where agreements are void. The American Society for Reproductive Medicine’s legal group calls this a rapidly evolving area of law. That is why the first legal step is always a lawyer who practises in the right state. The same law applies to an independent (private) journey as to one arranged through an agency.',
     },
 
     { kind: 'h2', text: 'What are the legal steps, in order?' },
