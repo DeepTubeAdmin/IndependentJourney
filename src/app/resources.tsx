@@ -67,6 +67,10 @@ const ARTICLES: { title: string; blurb: string; path: Href }[] = [
   { title: 'How to Become an Independent Surrogate', blurb: 'What clinics look for, the steps, and how to protect yourself without an agency.', path: '/resources/become-an-independent-surrogate' },
   { title: 'What Independent Surrogacy Costs Compared With an Agency', blurb: 'Published cost ranges with sources, what going independent removes, and what stays the same.', path: '/resources/independent-surrogacy-cost' },
   { title: 'How Surrogate Compensation Works', blurb: 'Base compensation, what is paid on top, escrow, state limits and the tax question.', path: '/resources/surrogate-compensation' },
+  { title: 'The Surrogacy Payment Schedule', blurb: 'When escrow is funded, when payments start, and what happens after a failed transfer or a loss.', path: '/resources/surrogacy-payment-schedule' },
+  { title: 'Surrogacy Grants, Loans and Other Financial Help', blurb: 'Grants that cover surrogacy, loans, employer benefits and what the IRS says about deductions.', path: '/resources/surrogacy-financial-assistance' },
+  { title: 'Surrogate Matching Websites Compared', blurb: 'Agencies, matching platforms, classifieds and social groups: what each checks and what to ask.', path: '/resources/surrogate-matching-websites' },
+  { title: 'Surrogacy for LGBTQ+ Intended Parents', blurb: 'Egg donors, whose sperm, protecting both parents legally, and finding a surrogate who wants to carry for you.', path: '/resources/lgbtq-surrogacy' },
   { title: 'Independent Surrogacy Versus an Agency', blurb: 'What an agency does, what you take on yourself, and who each route suits.', path: '/resources/independent-vs-agency-surrogacy' },
   { title: 'The Legal Steps of a Surrogacy Journey', blurb: 'Attorneys, the carrier agreement, escrow, and pre-birth and post-birth parentage orders.', path: '/resources/surrogacy-legal-steps' },
   {
