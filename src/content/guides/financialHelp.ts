@@ -3,6 +3,7 @@ import { CLOSING_NOTE, type Guide, RELATED, SRC } from './shared';
 export const FINANCIAL_HELP: Guide = {
   slug: 'surrogacy-financial-assistance',
   title: 'Surrogacy Grants, Loans and Other Financial Help',
+  seoTitle: 'Surrogacy Grants, Loans and Financial Help',
   intro: 'Grants that cover surrogacy, what loans and employer benefits can and cannot do, what the IRS has said about deducting the costs, and the one large cost you can remove.',
   description:
     'Financial help for surrogacy in the United States: grant programs and who qualifies, fertility loans, employer benefits, the IRS position on deductions, and ways to lower the total.',

@@ -3,6 +3,7 @@ import { CLOSING_NOTE, type Guide, RELATED, SRC } from './shared';
 export const PAYMENT_SCHEDULE: Guide = {
   slug: 'surrogacy-payment-schedule',
   title: 'The Surrogacy Payment Schedule: Who Pays What, and When',
+  seoTitle: 'The Surrogacy Payment Schedule',
   intro: 'When escrow is funded, when a surrogate’s payments start, how the base compensation is spread out, and what happens if a transfer fails or a pregnancy ends early.',
   description:
     'A typical surrogacy payment schedule: funding escrow, milestone payments before pregnancy, monthly base compensation after heartbeat, and what is paid after a loss.',

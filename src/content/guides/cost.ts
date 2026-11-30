@@ -3,6 +3,7 @@ import { CLOSING_NOTE, type Guide, RELATED, SRC } from './shared';
 export const COST: Guide = {
   slug: 'independent-surrogacy-cost',
   title: 'What Independent Surrogacy Costs Compared With an Agency',
+  seoTitle: 'Independent Surrogacy Cost vs. an Agency',
   intro: 'The main costs of a surrogacy journey, which of them an independent match removes, and which stay the same.',
   description:
     'Published cost ranges for surrogacy in the United States, with sources: agency fees, surrogate compensation, legal, medical and insurance, and what going independent changes.',

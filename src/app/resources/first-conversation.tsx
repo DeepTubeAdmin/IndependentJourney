@@ -9,7 +9,7 @@ import { pageMeta } from '@/lib/seo';
 
 export function generateMetadata() {
   return pageMeta({
-    title: FIRST_CONVERSATION_TITLE,
+    title: 'What to Ask Before You Match With a Surrogate',
     description:
       'A thorough question list for the first call between a surrogate and intended parents: termination, embryo transfer, daily life, communication, money, insurance, delivery, legal basics and red flags.',
     path: '/resources/first-conversation',

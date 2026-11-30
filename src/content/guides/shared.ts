@@ -15,6 +15,8 @@ export type Guide = {
   /** Page address: /resources/<slug>. */
   slug: string;
   title: string;
+  /** Shorter title for search results and the browser tab, when the full one runs past about 50 characters. */
+  seoTitle?: string;
   /** One line under the title. */
   intro: string;
   /** For search results, about 150 characters. */

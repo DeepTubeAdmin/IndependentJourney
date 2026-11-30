@@ -8,7 +8,7 @@ import { pageMeta } from '@/lib/seo';
 
 export function generateMetadata() {
   return pageMeta({
-    title: AFTER_THE_MATCH_TITLE,
+    title: 'After the Match: Independent Surrogacy Steps',
     description:
       'What happens after a surrogate and intended parents match: OB clearance, fertility clinic screening, psychological evaluation, legal contracts, mock cycle, the transfer cycle, and the pregnancy through birth, with typical timing for each step.',
     path: '/resources/after-the-match',
