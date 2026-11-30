@@ -4,7 +4,7 @@
  *  - Surrogates see intended parents; intended parents see surrogates.
  * Filters never include protected characteristics.
  */
-import { router, useLocalSearchParams } from 'expo-router';
+import { Link, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -23,9 +23,9 @@ import { pageMeta } from '@/lib/seo';
 
 export function generateMetadata() {
   return pageMeta({
-    title: 'Browse Surrogates and Intended Parents',
+    title: 'Surrogate Mother and Intended Parent Profiles',
     description:
-      'Browse profiles of gestational surrogates and intended parents, independent members and agency clients clearly labelled. Filter by state, age, timeline and preferences. Free for everyone.',
+      'Browse surrogate mother profiles and intended-parent profiles online, independent members and agency clients clearly labelled. Filter by state, age, timeline and preferences. Free for everyone.',
     path: '/browse',
   });
 }
@@ -282,6 +282,26 @@ export default function Browse() {
           </View>
         </View>
       ) : null}
+      {/* Shown whenever nobody is signed in, including while the session is still loading, so the text is in the page search engines read. */}
+      {!session ? (
+        <View style={styles.about}>
+          <Text style={styles.aboutTitle} accessibilityRole="header" aria-level={2}>
+            About these profiles
+          </Text>
+          <Text style={styles.aboutText}>
+            Independent Journey is a free place to find a surrogate mother, or intended parents, online. Every card on this page is a member’s own profile: surrogate mother profiles and intended-parent profiles, from independent members and from clients represented by agencies, each clearly labelled.
+          </Text>
+          <Text style={styles.aboutText}>
+            Join free to read full profiles, filter by state, timeline and preferences, and message members directly. There is no membership fee and no match fee. We are an introduction platform, not an agency: your fertility clinic and your own attorneys still do the screening and the legal work.
+          </Text>
+          <Text style={styles.aboutText}>
+            New to this? Read{' '}
+            <Link href="/resources/independent-private-surrogacy" style={styles.aboutLink}>what independent surrogacy is</Link>,{' '}
+            <Link href="/resources/find-a-surrogate-without-an-agency" style={styles.aboutLink}>how to find a surrogate without an agency</Link>, or{' '}
+            <Link href="/resources/surrogate-matching-websites" style={styles.aboutLink}>how surrogate matching websites compare</Link>.
+          </Text>
+        </View>
+      ) : null}
       {more ? <Button label="Show more" variant="secondary" onPress={() => load(rows.length)} disabled={busy} /> : null}
     </Screen>
   );
@@ -293,6 +313,10 @@ const styles = StyleSheet.create({
   filters: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, padding: space.md, gap: space.sm },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
   note: { fontFamily: fonts.body, fontSize: 15, color: colors.textSubtle, textAlign: 'center' },
+  about: { marginTop: space.xl, gap: space.sm, maxWidth: 760 },
+  aboutTitle: { fontFamily: fonts.heading, fontSize: 22, color: colors.text },
+  aboutText: { fontFamily: fonts.body, fontSize: 15, lineHeight: 24, color: colors.textMuted },
+  aboutLink: { color: colors.primary, textDecorationLine: 'underline' },
   checks: { flexDirection: 'row', flexWrap: 'wrap', columnGap: space.lg, rowGap: space.sm },
   small: { fontFamily: fonts.body, fontSize: 13, color: colors.textSubtle },
   wall: { backgroundColor: colors.surfaceSoft, borderRadius: radius.lg, padding: space.lg, gap: space.sm, alignItems: 'center' },
