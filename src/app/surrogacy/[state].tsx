@@ -65,8 +65,20 @@ function lawBlocks(s: StateLaw): ArticleBlock[] {
         'Agree in writing, through the attorneys, before any medication or payment. Payments belong in escrow.',
       ],
     },
+    { kind: 'h2', text: 'Other states in the same group' },
+    {
+      kind: 'p',
+      text: `These states fall under the same heading as ${s.name} in our summary (“${STATUS_LABEL[s.status]}”). The details still differ from state to state.`,
+    },
+    {
+      kind: 'links',
+      items: [
+        ...STATE_LAWS.filter((o) => o.status === s.status && o.code !== s.code).map((o) => ({ label: `Surrogacy in ${o.name}`, path: `/surrogacy/${o.slug}` })),
+        { label: 'All states', path: '/surrogacy' },
+      ],
+    },
     { kind: 'h2', text: 'Related guides' },
-    { kind: 'links', items: [RELATED.legal, RELATED.find, RELATED.become, RELATED.pay, { label: 'Surrogacy law in other states', path: '/surrogacy' }] },
+    { kind: 'links', items: [RELATED.legal, RELATED.find, RELATED.become, RELATED.pay, RELATED.checklist] },
     {
       kind: 'note',
       text: `Independent Journey is an introduction platform, not a law firm, and nothing on this page is legal advice. The points above report what two outside organisations have published; we have not independently verified them against ${s.name} statutes or court decisions, and they may be out of date or incomplete. Always confirm the current law with an attorney licensed in ${s.name}.`,

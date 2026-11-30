@@ -114,7 +114,7 @@ export const CHECKLIST: Guide = {
     },
 
     { kind: 'h2', text: 'Related guides' },
-    { kind: 'links', items: [RELATED.whatIs, RELATED.after, RELATED.first, RELATED.legal, RELATED.schedule, RELATED.find, RELATED.become] },
+    { kind: 'links', items: [RELATED.whatIs, RELATED.states, RELATED.after, RELATED.first, RELATED.legal, RELATED.schedule, RELATED.find, RELATED.become] },
 
     CLOSING_NOTE,
     { kind: 'h2', text: 'Sources' },

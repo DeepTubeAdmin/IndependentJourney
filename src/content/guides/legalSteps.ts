@@ -102,7 +102,7 @@ export const LEGAL_STEPS: Guide = {
     },
 
     { kind: 'h2', text: 'Related guides' },
-    { kind: 'links', items: [RELATED.after, RELATED.find, RELATED.become, RELATED.pay] },
+    { kind: 'links', items: [RELATED.states, RELATED.after, RELATED.find, RELATED.become, RELATED.pay] },
 
     CLOSING_NOTE,
     { kind: 'h2', text: 'Sources' },

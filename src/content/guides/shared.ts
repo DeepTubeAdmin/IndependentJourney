@@ -87,7 +87,7 @@ export const SRC = {
   },
   s360: {
     label: 'Surrogacy360, United States surrogacy law map and state summaries (updated March 30, 2026)',
-    url: 'https://surrogacy360.org/wp-content/uploads/2026/03/2026-S3-US-Map-Update_3.30.26.pdf',
+    url: 'https://surrogacy360.org/considering-surrogacy/current-law/',
   },
   klj: {
     label: 'Kentucky Law Journal Online, “Legal but Unregulated: An Overview of State Surrogacy Regulations (or Lack Thereof)” (November 2025)',
@@ -201,6 +201,7 @@ export const RELATED = {
   lgbtq: { label: 'Surrogacy for LGBTQ+ intended parents', path: '/resources/lgbtq-surrogacy' },
   schedule: { label: 'The surrogacy payment schedule: who pays what, and when', path: '/resources/surrogacy-payment-schedule' },
   help: { label: 'Surrogacy grants, loans and other financial help', path: '/resources/surrogacy-financial-assistance' },
+  states: { label: 'Surrogacy laws by state', path: '/surrogacy' },
   whatIs: { label: 'What is independent (private) surrogacy?', path: '/resources/independent-private-surrogacy' },
   checklist: { label: 'The independent surrogacy checklist', path: '/resources/independent-surrogacy-checklist' },
 } as const;

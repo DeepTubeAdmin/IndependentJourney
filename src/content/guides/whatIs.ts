@@ -92,7 +92,7 @@ export const WHAT_IS: Guide = {
     },
 
     { kind: 'h2', text: 'Related guides' },
-    { kind: 'links', items: [RELATED.checklist, RELATED.find, RELATED.become, RELATED.versus, RELATED.cost, RELATED.legal] },
+    { kind: 'links', items: [RELATED.checklist, RELATED.find, RELATED.become, RELATED.versus, RELATED.cost, RELATED.legal, RELATED.states] },
 
     CLOSING_NOTE,
     { kind: 'h2', text: 'Sources' },
