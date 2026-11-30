@@ -10,7 +10,7 @@ export const FIND_SURROGATE: Guide = {
     { kind: 'h2', text: 'Can you find a surrogate without an agency?' },
     {
       kind: 'p',
-      text: 'Yes. It is usually called independent surrogacy: the intended parents and the gestational surrogate find each other and work together directly, without a surrogacy agency in the middle. A fertility clinic still does the medical work, and each side still has its own attorney. What you take on yourself is the matching and the coordinating that an agency would otherwise be paid to do.',
+      text: 'Yes. It is usually called independent surrogacy, or private surrogacy: the intended parents and the gestational surrogate find each other and work together directly, without a surrogacy agency in the middle. A fertility clinic still does the medical work, and each side still has its own attorney. What you take on yourself is the matching and the coordinating that an agency would otherwise be paid to do.',
     },
     {
       kind: 'p',
@@ -90,7 +90,7 @@ export const FIND_SURROGATE: Guide = {
     },
 
     { kind: 'h2', text: 'Related guides' },
-    { kind: 'links', items: [RELATED.cost, RELATED.versus, RELATED.legal, RELATED.first, RELATED.after] },
+    { kind: 'links', items: [RELATED.checklist, RELATED.sites, RELATED.cost, RELATED.versus, RELATED.legal, RELATED.first, RELATED.after] },
 
     CLOSING_NOTE,
     { kind: 'h2', text: 'Sources' },

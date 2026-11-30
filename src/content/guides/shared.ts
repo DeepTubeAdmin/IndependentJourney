@@ -201,4 +201,6 @@ export const RELATED = {
   lgbtq: { label: 'Surrogacy for LGBTQ+ intended parents', path: '/resources/lgbtq-surrogacy' },
   schedule: { label: 'The surrogacy payment schedule: who pays what, and when', path: '/resources/surrogacy-payment-schedule' },
   help: { label: 'Surrogacy grants, loans and other financial help', path: '/resources/surrogacy-financial-assistance' },
+  whatIs: { label: 'What is independent (private) surrogacy?', path: '/resources/independent-private-surrogacy' },
+  checklist: { label: 'The independent surrogacy checklist', path: '/resources/independent-surrogacy-checklist' },
 } as const;

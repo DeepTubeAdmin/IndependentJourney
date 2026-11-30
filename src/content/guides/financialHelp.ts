@@ -7,10 +7,10 @@ export const FINANCIAL_HELP: Guide = {
   description:
     'Financial help for surrogacy in the United States: grant programs and who qualifies, fertility loans, employer benefits, the IRS position on deductions, and ways to lower the total.',
   blocks: [
-    { kind: 'h2', text: 'Is there financial assistance for surrogacy?' },
+    { kind: 'h2', text: 'How do people pay for surrogacy, and is there financial assistance?' },
     {
       kind: 'p',
-      text: 'Some. There are grants, loans, and employer benefits, and none of them usually covers the whole cost. Grants are competitive and partial. Loans spread the cost and add interest. Employer benefits help the people who have them. Most families combine several of these with savings.',
+      text: 'Families usually pay for surrogacy from a mix of savings, employer benefits, loans and grants. Assistance exists, and none of it usually covers the whole cost. Grants are competitive and partial. Loans spread the cost and add interest. Employer benefits help the people who have them. Most families combine several of these with savings.',
     },
 
     { kind: 'h2', text: 'Which grants cover surrogacy?' },

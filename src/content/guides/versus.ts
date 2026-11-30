@@ -5,12 +5,12 @@ export const VERSUS: Guide = {
   title: 'Independent Surrogacy Versus an Agency',
   intro: 'What an agency does, what you take on yourself in an independent journey, and how to decide which fits you.',
   description:
-    'Independent surrogacy compared with using an agency: what each involves, what stays the same, the cost difference, the risks, and who each route suits.',
+    'Independent (private) surrogacy compared with using an agency: what each involves, what stays the same, the cost difference, the risks, and who each route suits.',
   blocks: [
     { kind: 'h2', text: 'What is the difference?' },
     {
       kind: 'p',
-      text: 'In an agency journey, a surrogacy agency recruits and screens surrogates, proposes a match, and coordinates the steps that follow. In an independent journey, the intended parents and the surrogate find each other and coordinate it themselves. The clinic, the attorneys, the psychological evaluation and the contract are part of both.',
+      text: 'In an agency journey, a surrogacy agency recruits and screens surrogates, proposes a match, and coordinates the steps that follow. In an independent journey, also called private surrogacy, the intended parents and the surrogate find each other and coordinate it themselves. The clinic, the attorneys, the psychological evaluation and the contract are part of both.',
     },
 
     { kind: 'h2', text: 'What does an agency do?' },
@@ -82,7 +82,7 @@ export const VERSUS: Guide = {
     },
 
     { kind: 'h2', text: 'Related guides' },
-    { kind: 'links', items: [RELATED.find, RELATED.become, RELATED.cost, RELATED.legal] },
+    { kind: 'links', items: [RELATED.whatIs, RELATED.checklist, RELATED.find, RELATED.become, RELATED.cost, RELATED.legal] },
 
     CLOSING_NOTE,
     { kind: 'h2', text: 'Sources' },
