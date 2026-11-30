@@ -1,14 +1,18 @@
 /**
- * Where people land after logging in or confirming their email.
- * Brand-new profiles go to onboarding; everyone else goes to Home.
+ * Where people pass through after logging in or confirming their email.
+ * Logging in on the website lands on the homepage, which shows the member
+ * their next step (Seth, 2026-11-30), even when the profile is unfinished.
+ * Someone who has just confirmed a new account goes into the questionnaire.
+ * The phone apps land on the Home tab (or the agency dashboard).
  */
-import { Redirect, router } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 
 import { useSession } from '@/lib/auth';
 import { privateMeta } from '@/lib/seo';
 import { completeAgencySignup, completeSignup, readPendingSignup } from '@/lib/social';
+import { isApp } from '@/lib/platform';
 import { colors } from '@/lib/theme';
 
 export function generateMetadata() {
@@ -20,10 +24,12 @@ export default function Welcome() {
   // Signed in but no profile: a Google/Apple sign-up. If they already picked a
   // role and agreed on the sign-up page, finish quietly; otherwise ask.
   const [finishing, setFinishing] = useState(false);
+  // The log-in form adds ?login=1, so a returning member is not pushed into the questionnaire.
+  const { login } = useLocalSearchParams<{ login?: string }>();
   useEffect(() => {
     if (loading || !session || !profileChecked || profile || finishing) return;
-    // An agency login has no profile: its home is the agency dashboard.
-    if (agency) { router.replace('/agency'); return; }
+    // An agency login has no profile: the homepage after logging in on the website, otherwise its dashboard.
+    if (agency) { router.replace(login && !isApp ? '/' : '/agency'); return; }
     setFinishing(true);
     readPendingSignup().then(async (p) => {
       if (p?.agreed && p.role === 'agency') {
@@ -43,7 +49,7 @@ export default function Welcome() {
       }
       router.replace('/finish-sign-up');
     });
-  }, [loading, session, agency, profileChecked, profile, finishing, refreshProfile]);
+  }, [loading, session, agency, profileChecked, profile, finishing, refreshProfile, login]);
 
   if (loading || (session && !profile)) {
     return (
@@ -53,8 +59,8 @@ export default function Welcome() {
     );
   }
   if (!session) return <Redirect href="/log-in" />;
-  // Brand-new profile (nothing answered yet): straight into the questionnaire.
-  // Anyone else lands on Home, which shows "Finish my profile" when needed.
-  if (profile && !profile.is_complete && !profile.display_name) return <Redirect href="/onboarding/0" />;
-  return <Redirect href="/home" />;
+  // Brand-new profile (nothing answered yet) arriving from sign-up: straight into the questionnaire.
+  if (!login && profile && !profile.is_complete && !profile.display_name) return <Redirect href="/onboarding/0" />;
+  // Everyone else: the homepage on the website, the Home tab in the apps.
+  return <Redirect href={isApp ? '/home' : '/'} />;
 }

@@ -40,7 +40,7 @@ export default function LogIn() {
       setUnconfirmed((err.message ?? '').toLowerCase().includes('email not confirmed'));
       return setError(friendlyAuthError(err.message));
     }
-    router.replace('/welcome');
+    router.replace('/welcome?login=1');
   }
 
   function resendConfirmation() {
