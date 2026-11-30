@@ -51,7 +51,7 @@ export type StateLaw = {
 
 export const SOURCE_S360 = {
   label: 'Surrogacy360, United States surrogacy law map and state summaries (updated March 30, 2026)',
-  url: 'https://surrogacy360.org/wp-content/uploads/2026/03/2026-S3-US-Map-Update_3.30.26.pdf',
+  url: 'https://surrogacy360.org/considering-surrogacy/current-law/',
 };
 export const SOURCE_ASRM = {
   label: 'American Society for Reproductive Medicine, Legal Professional Group, “Surrogacy Laws By State”',

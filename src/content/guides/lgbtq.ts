@@ -85,7 +85,7 @@ export const LGBTQ: Guide = {
     },
 
     { kind: 'h2', text: 'Related guides' },
-    { kind: 'links', items: [RELATED.find, RELATED.legal, RELATED.help, RELATED.cost, RELATED.sites] },
+    { kind: 'links', items: [RELATED.states, RELATED.find, RELATED.legal, RELATED.help, RELATED.cost, RELATED.sites] },
 
     CLOSING_NOTE,
     { kind: 'h2', text: 'Sources' },

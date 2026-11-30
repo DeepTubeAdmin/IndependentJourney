@@ -88,7 +88,7 @@ export const BECOME_SURROGATE: Guide = {
     },
 
     { kind: 'h2', text: 'Related guides' },
-    { kind: 'links', items: [RELATED.pay, RELATED.legal, RELATED.versus, RELATED.first, RELATED.after] },
+    { kind: 'links', items: [RELATED.pay, RELATED.legal, RELATED.states, RELATED.versus, RELATED.first, RELATED.after] },
 
     CLOSING_NOTE,
     { kind: 'h2', text: 'Sources' },

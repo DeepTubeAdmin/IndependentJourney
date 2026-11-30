@@ -90,7 +90,7 @@ export const FIND_SURROGATE: Guide = {
     },
 
     { kind: 'h2', text: 'Related guides' },
-    { kind: 'links', items: [RELATED.checklist, RELATED.sites, RELATED.cost, RELATED.versus, RELATED.legal, RELATED.first, RELATED.after] },
+    { kind: 'links', items: [RELATED.checklist, RELATED.sites, RELATED.cost, RELATED.versus, RELATED.legal, RELATED.states, RELATED.first, RELATED.after] },
 
     CLOSING_NOTE,
     { kind: 'h2', text: 'Sources' },
