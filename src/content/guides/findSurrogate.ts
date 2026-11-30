@@ -3,9 +3,9 @@ import { CLOSING_NOTE, type Guide, RELATED, SRC } from './shared';
 export const FIND_SURROGATE: Guide = {
   slug: 'find-a-surrogate-without-an-agency',
   title: 'How to Find a Surrogate Without an Agency',
-  intro: 'What an independent match is, where intended parents find surrogates on their own, and the professionals you still need.',
+  intro: 'What an independent match is, where intended parents find a surrogate mother on their own, and the professionals you still need.',
   description:
-    'How intended parents find a gestational surrogate without an agency: where to look, how to screen, the professionals you still need, and the risks to plan for.',
+    'How to find a surrogate mother without an agency: where to look, how to screen, the professionals you still need, and the risks to plan for.',
   blocks: [
     { kind: 'h2', text: 'Can you find a surrogate without an agency?' },
     {
@@ -17,7 +17,7 @@ export const FIND_SURROGATE: Guide = {
       text: 'Independent does not mean informal. The medical screening, the psychological evaluation, the legal contract and the court steps are the same whether or not an agency is involved.',
     },
 
-    { kind: 'h2', text: 'Where do intended parents find a surrogate on their own?' },
+    { kind: 'h2', text: 'Where do you find a surrogate mother on your own?' },
     {
       kind: 'bullets',
       items: [
@@ -26,6 +26,18 @@ export const FIND_SURROGATE: Guide = {
         'Online communities. Surrogacy groups on social media are active, but nobody checks who is behind an account, so be more careful there.',
         'Referrals. Fertility clinics and reproductive attorneys sometimes know surrogates who have completed a journey and want to do another.',
       ],
+    },
+
+    { kind: 'h2', text: 'Is there a free way to find a surrogate?' },
+    {
+      kind: 'p',
+      text: 'Yes. Looking does not have to cost anything. Asking people you know is free, social media groups are free, and Independent Journey is free for intended parents and for surrogates: no sign-up fee, no membership fee and no match fee. What cannot be free is everything after the match. The clinic, the two attorneys, insurance, and the surrogate’s compensation or expenses still have to be paid.',
+    },
+
+    { kind: 'h2', text: 'Can a surrogate carry without being paid?' },
+    {
+      kind: 'p',
+      text: 'Yes. It is usually called altruistic, compassionate or uncompensated surrogacy: the surrogate receives no base compensation, and the intended parents cover her pregnancy-related costs. It is most common between relatives and close friends. It is still not a free journey, because the medical, legal and insurance costs are the same, and it still needs the same screening, separate attorneys and a written agreement. A few states only enforce uncompensated agreements; Louisiana is one, according to Surrogacy360. A surrogate’s profile says whether she is open to discussing compensation or has a range in mind, so ask early and do not assume.',
     },
 
     { kind: 'h2', text: 'What should you look for in a surrogate?' },
@@ -94,6 +106,6 @@ export const FIND_SURROGATE: Guide = {
 
     CLOSING_NOTE,
     { kind: 'h2', text: 'Sources' },
-    { kind: 'sources', items: [SRC.asrm2022, SRC.asrmEthics2023, SRC.bump, SRC.axiosCost, SRC.goodrx, SRC.asrmStates] },
+    { kind: 'sources', items: [SRC.asrm2022, SRC.asrmEthics2023, SRC.bump, SRC.axiosCost, SRC.goodrx, SRC.asrmStates, SRC.s360] },
   ],
 };
