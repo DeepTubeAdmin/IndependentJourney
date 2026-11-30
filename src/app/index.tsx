@@ -10,6 +10,7 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { Button } from "@/components/Button";
 import { Disclaimer } from "@/components/Disclaimer";
+import { MemberHero } from "@/components/MemberHero";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ProfileCard } from "@/components/ProfileCard";
 import { featuredProfiles, placeLabel, profileTypeLabel, verifiedLabel, type PreviewRow } from "@/lib/browse";
@@ -103,7 +104,7 @@ export default function Home() {
       .finally(() => setLoadingFeatured(false));
   }, []);
   // In the phone apps a signed-in member starts on their own Home tab, not the public homepage.
-  const { session, profile, agency, loading } = useSession();
+  const { session, profile, agency, loading, profileChecked } = useSession();
   if (isApp && !loading && session && !deleted) {
     return <Redirect href={agency && !profile ? '/agency' : '/home'} />;
   }
@@ -117,6 +118,11 @@ export default function Home() {
           </View>
         ) : null}
 
+        {/* Logged-in members get their next step in place of the sign-up buttons. The
+            public hero stays in the published page, so search engines read it. */}
+        {session && profileChecked && (profile || agency) ? (
+          <MemberHero profile={profile} agency={agency} />
+        ) : (
         <View style={styles.hero}>
           <Text
             style={styles.headline}
@@ -142,6 +148,7 @@ export default function Home() {
             </Text>
           </View>
         </View>
+        )}
 
         <View style={styles.sectionHead}>
           <Text style={styles.h2} accessibilityRole="header" aria-level={2}>
