@@ -13,9 +13,11 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { ArticlePage } from '@/components/ArticlePage';
 import { Button } from '@/components/Button';
+import { ProfileCard } from '@/components/ProfileCard';
 import type { ArticleBlock } from '@/content/firstConversation';
 import { RELATED } from '@/content/guides/shared';
 import { SOURCE_AAAA, SOURCE_ASRM, SOURCE_S360, STATE_LAWS, STATE_LAWS_REVIEWED, STATUS_LABEL, type StateLaw, stateBySlug } from '@/content/stateLaws';
+import { browseProfiles, placeLabel, profileTypeLabel, verifiedLabel, type PreviewRow } from '@/lib/browse';
 import { pageMeta } from '@/lib/seo';
 import { type StateCounts, stateMemberCounts } from '@/lib/stateCounts';
 import { colors, fonts, radius, space } from '@/lib/theme';
@@ -30,13 +32,16 @@ export function generateMetadata(_request: unknown, params: Record<string, strin
   return pageMeta({
     // Kept under about 70 characters with the site name, so search results show it whole.
     title: `Surrogacy in ${s.code === 'DC' ? 'Washington, DC' : s.name}: Find a Surrogate`,
-    description: `Surrogates and intended parents in ${s.name} on Independent Journey, free to browse and message, plus ${s.name} surrogacy law in brief with sources. Not legal advice.`,
+    description: `Surrogate mothers and intended parents in ${s.name} with live profiles on Independent Journey, free to browse and message, plus ${s.name} surrogacy law in brief. Not legal advice.`,
     path: `/surrogacy/${s.slug}`,
   });
 }
 
 const NOTICE =
   'This page is general information only and is not legal advice. Surrogacy law changes often and can differ by county and by judge. Do not rely on this summary: speak to a reproductive attorney licensed in this state before you match, sign anything or start medical treatment.';
+
+/** Profile cards shown per side on a state page; the rest are one tap away on Browse. */
+const SHOWN = 6;
 
 function plural(n: number, one: string, many: string) {
   return `${n} ${n === 1 ? one : many}`;
@@ -94,12 +99,21 @@ export default function StatePage() {
   const { state } = useLocalSearchParams<{ state: string }>();
   const s = stateBySlug(String(state ?? ''));
   const [counts, setCounts] = useState<StateCounts | null>(null);
+  const [surrogates, setSurrogates] = useState<PreviewRow[]>([]);
+  const [parents, setParents] = useState<PreviewRow[]>([]);
 
   useEffect(() => {
     if (!s) return;
     let live = true;
     stateMemberCounts(s.code).then((c) => {
       if (live) setCounts(c);
+    });
+    // The same limited preview cards as Browse, for this state only.
+    browseProfiles({ role: 'surrogate', state: s.code }, SHOWN, 0).then((r) => {
+      if (live) setSurrogates(r);
+    });
+    browseProfiles({ role: 'intended_parent', state: s.code }, SHOWN, 0).then((r) => {
+      if (live) setParents(r);
     });
     return () => {
       live = false;
@@ -116,7 +130,7 @@ export default function StatePage() {
   return (
     <ArticlePage
       title={`Find a Surrogate in ${s.name}`}
-      intro={`Surrogates and intended parents in ${s.name} on Independent Journey, and ${s.name} surrogacy law in brief.`}
+      intro={`Surrogate mothers and intended parents in ${s.name} on Independent Journey, and ${s.name} surrogacy law in brief.`}
       blocks={lawBlocks(s)}
       reviewed={STATE_LAWS_REVIEWED}
       notice={NOTICE}
@@ -147,11 +161,62 @@ export default function StatePage() {
         </View>
         <Link href="/how-it-works" style={styles.link}>How Independent Journey works</Link>
       </View>
+      <StateProfiles
+        title={`Surrogate mothers in ${s.name}`}
+        text={`Women in ${s.name} who have a live surrogate profile on Independent Journey. Each card shows whether she is independent or represented by an agency.`}
+        empty={`No surrogate in ${s.name} has a live profile yet. Surrogates in nearby states are often open to matching across state lines.`}
+        rows={surrogates}
+        loaded={counts !== null}
+        more={{ label: `See all surrogates in ${s.name}`, href: `/browse?state=${s.code}` }}
+      />
+      <StateProfiles
+        title={`Intended parents in ${s.name}`}
+        text={`Intended parents in ${s.name} who are looking for a gestational surrogate.`}
+        empty={`No intended parents in ${s.name} have a live profile yet. Many intended parents are open to a surrogate in another state.`}
+        rows={parents}
+        loaded={counts !== null}
+        more={{ label: `See all intended parents in ${s.name}`, href: `/browse?state=${s.code}&role=intended_parent` }}
+      />
     </ArticlePage>
   );
 }
 
+/** Up to SHOWN live profile cards from one state, under a plain heading that names the state. */
+function StateProfiles({ title, text, empty, rows, loaded, more }: { title: string; text: string; empty: string; rows: PreviewRow[]; loaded: boolean; more: { label: string; href: string } }) {
+  return (
+    <View style={styles.section}>
+      <Text style={styles.sectionTitle} accessibilityRole="header" aria-level={2}>
+        {title}
+      </Text>
+      <Text style={styles.cardText}>{rows.length === 0 && loaded ? empty : text}</Text>
+      {rows.length > 0 ? (
+        <View style={styles.grid}>
+          {rows.map((p) => (
+            <ProfileCard
+              key={p.id}
+              name={p.display_name}
+              state={placeLabel(p)}
+              role={p.role}
+              verified={verifiedLabel(p)}
+              headline={p.headline_tags.join(' · ') || 'Profile complete'}
+              typeLabel={profileTypeLabel(p)}
+              agency={p.profile_type === 'agency'}
+              photoUrl={p.photo_url}
+              photoUrls={p.photo_urls}
+              onPress={() => router.push(`/profile/${p.id}`)}
+            />
+          ))}
+        </View>
+      ) : null}
+      <Link href={more.href as never} style={styles.link}>{rows.length > 0 ? more.label : 'Browse profiles in every state'}</Link>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  section: { gap: space.sm },
+  sectionTitle: { fontFamily: fonts.heading, fontSize: 22, color: colors.text },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
   card: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, padding: space.lg, gap: space.sm },
   cardTitle: { fontFamily: fonts.heading, fontSize: 20, color: colors.text },
   cardText: { fontFamily: fonts.body, fontSize: 16, lineHeight: 25, color: colors.text },
