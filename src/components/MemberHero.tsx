@@ -10,11 +10,13 @@
  *   4. otherwise                 -> Browse, with how many profiles on the
  *                                   other side are new since the last look
  * Agency logins have no personal profile or ID check, so they skip 1 and 2.
+ * The card always carries a Messages button too (Seth, 2026-11-30: no other
+ * shortcut links under the card).
  *
  * "New since the last look" is kept on this device only (no database change):
  * the time is saved when the member presses Browse on this card.
  */
-import { Link, router } from 'expo-router';
+import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -117,6 +119,8 @@ export function MemberHero({ profile, agency }: { profile: Profile | null; agenc
     };
   }
 
+  // The card always offers Messages once: as its main button when there are unread ones, otherwise last.
+  const opensMessages = card.primary.label === 'Open messages';
   const name = profile?.display_name || agency?.name || '';
   return (
     <View style={styles.hero}>
@@ -132,24 +136,10 @@ export function MemberHero({ profile, agency }: { profile: Profile | null; agenc
         <View style={styles.row}>
           <Button label={card.primary.label} onPress={card.primary.onPress} disabled={verifying} />
           <Button label={card.second.label} variant="secondary" onPress={card.second.onPress} />
+          {card.second !== messages && !opensMessages ? (
+            <Button label={messages.label} variant="secondary" onPress={messages.onPress} />
+          ) : null}
         </View>
-      </View>
-      <View style={styles.quick}>
-        {profile ? (
-          <>
-            <Link href="/saved" style={styles.link}>Saved profiles</Link>
-            <Link href="/my-profile" style={styles.link}>My profile</Link>
-            <Link href="/messages" style={styles.link}>Messages</Link>
-            <Link href="/settings" style={styles.link}>Settings</Link>
-          </>
-        ) : (
-          <>
-            <Link href="/agency" style={styles.link}>My client profiles</Link>
-            <Link href="/saved" style={styles.link}>Saved profiles</Link>
-            <Link href="/agency/details" style={styles.link}>Agency details</Link>
-            <Link href="/messages" style={styles.link}>Messages</Link>
-          </>
-        )}
       </View>
     </View>
   );
@@ -165,6 +155,4 @@ const styles = StyleSheet.create({
   text: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22, color: colors.textMuted },
   error: { fontFamily: fonts.body, fontSize: 14, color: colors.danger },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, paddingTop: space.xs },
-  quick: { flexDirection: 'row', flexWrap: 'wrap', columnGap: space.lg, rowGap: space.sm },
-  link: { fontFamily: fonts.body, fontSize: 15, color: colors.primary, textDecorationLine: 'underline' },
 });
