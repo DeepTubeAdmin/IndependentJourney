@@ -22,9 +22,9 @@ import { isApp } from '@/lib/platform';
 
 export function generateMetadata() {
   return pageMeta({
-    title: `Find a Surrogate Mother With or Without an Agency | ${SITE.name}`,
+    title: `Find a Surrogate With or Without an Agency | ${SITE.name}`,
     description:
-      "Find a surrogate mother or intended parents without an agency, or with one. Free profiles, verified members and direct messaging for independent (private) surrogacy journeys. No match fees.",
+      "Find a surrogate or intended parents without an agency, or with one. Free profiles, verified members and direct messaging for independent (private) surrogacy journeys. No match fees.",
     path: "/",
   });
 }

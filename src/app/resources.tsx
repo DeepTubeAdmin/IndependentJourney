@@ -63,7 +63,7 @@ const SECTIONS: { title: string; items: string[] }[] = [
 /** Articles that live on their own page under /resources/. */
 const ARTICLES: { title: string; blurb: string; path: Href }[] = [
   { title: 'Surrogacy Laws by State', blurb: 'Law in brief for all 50 states and DC, each checked against two published sources, with the members in each state.', path: '/surrogacy' },
-  { title: 'What Is a Surrogate Mother, and How Does Surrogacy Work?', blurb: 'A beginner’s guide: gestational and traditional surrogacy, who uses a surrogate, the steps in order and how long it takes.', path: '/resources/what-is-a-surrogate-mother' },
+  { title: 'What Is a Surrogate, and How Does Surrogacy Work?', blurb: 'A beginner’s guide: gestational and traditional surrogacy, who uses a surrogate, the steps in order and how long it takes.', path: '/resources/what-is-a-surrogate' },
   { title: 'What Is Independent (Private) Surrogacy?', blurb: 'A plain definition, how it differs from an agency journey, what stays the same, and where to start.', path: '/resources/independent-private-surrogacy' },
   { title: 'The Independent Surrogacy Checklist', blurb: 'Everything an agency would keep track of, in order, from before you match to the birth.', path: '/resources/independent-surrogacy-checklist' },
   { title: 'How to Find a Surrogate Without an Agency', blurb: 'Where intended parents find surrogates on their own, how to screen, and the professionals you still need.', path: '/resources/find-a-surrogate-without-an-agency' },
