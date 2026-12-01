@@ -135,6 +135,7 @@ export default function Browse() {
   return (
     <Screen
       width={1200}
+      footer
       title={anon ? 'A glimpse of who is here' : lookingFor === 'surrogate' ? 'Surrogates' : 'Intended parents'}
       intro={
         anon

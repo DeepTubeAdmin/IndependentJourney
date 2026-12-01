@@ -3,6 +3,7 @@
  */
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { Disclaimer } from '@/components/Disclaimer';
 import { SiteHeader } from '@/components/SiteHeader';
 import { colors, fonts, space } from '@/lib/theme';
 import { isApp } from '@/lib/platform';
@@ -14,9 +15,11 @@ type Props = {
   /** Narrow (forms) or wide (content). */
   width?: number;
   showWordmark?: boolean;
+  /** Show the site footer (links, disclaimer, support email) under the page. Website only; the apps have a tab bar. */
+  footer?: boolean;
 };
 
-export function Screen({ title, intro, children, width = 560, showWordmark = true }: Props) {
+export function Screen({ title, intro, children, width = 560, showWordmark = true, footer = false }: Props) {
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={[styles.page, isApp && styles.pageApp]} keyboardShouldPersistTaps="handled">
@@ -27,6 +30,7 @@ export function Screen({ title, intro, children, width = 560, showWordmark = tru
           </Text>
           {intro ? <Text style={styles.intro}>{intro}</Text> : null}
           <View style={styles.body}>{children}</View>
+          {footer && !isApp ? <Disclaimer /> : null}
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
