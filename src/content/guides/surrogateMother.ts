@@ -1,21 +1,21 @@
 import { CLOSING_NOTE, type Guide, RELATED, SRC } from './shared';
 
 export const SURROGATE_MOTHER: Guide = {
-  slug: 'what-is-a-surrogate-mother',
-  title: 'What Is a Surrogate Mother, and How Does Surrogacy Work?',
-  seoTitle: 'What Is a Surrogate Mother? How Surrogacy Works',
-  intro: 'A beginner’s guide: what a surrogate mother is, gestational and traditional surrogacy, who uses a surrogate, the steps in order, and how long it takes.',
+  slug: 'what-is-a-surrogate',
+  title: 'What Is a Surrogate, and How Does Surrogacy Work?',
+  seoTitle: 'What Is a Surrogate? How Surrogacy Works',
+  intro: 'A beginner’s guide: what a surrogate is, gestational and traditional surrogacy, who uses a surrogate, the steps in order, and how long it takes.',
   description:
-    'What a surrogate mother (gestational carrier) is, gestational versus traditional surrogacy, who uses surrogacy, how it works step by step, how long it takes and how common it is.',
+    'What a surrogate (gestational carrier) is, gestational versus traditional surrogacy, who uses surrogacy, how it works step by step, how long it takes and how common it is.',
   blocks: [
-    { kind: 'h2', text: 'What is a surrogate mother?' },
+    { kind: 'h2', text: 'What is a surrogate?' },
     {
       kind: 'p',
-      text: 'A surrogate mother is a woman who carries and gives birth to a baby for another person or couple, who are called the intended parents. In almost all surrogacy in the United States today she is a gestational carrier: the embryo is made in a laboratory from the intended parents’ or donors’ egg and sperm and placed in her uterus, so she is not genetically related to the baby. The Centers for Disease Control and Prevention (CDC) defines a gestational carrier as a woman who agrees to carry a developing embryo created from another woman’s egg.',
+      text: 'A surrogate, sometimes called a surrogate mother, is a woman who carries and gives birth to a baby for another person or couple, who are called the intended parents. In almost all surrogacy in the United States today she is a gestational carrier: the embryo is made in a laboratory from the intended parents’ or donors’ egg and sperm and placed in her uterus, so she is not genetically related to the baby. The Centers for Disease Control and Prevention (CDC) defines a gestational carrier as a woman who agrees to carry a developing embryo created from another woman’s egg.',
     },
     {
       kind: 'p',
-      text: 'Clinics and professional bodies usually say “gestational carrier” or “gestational surrogate”. Most people say “surrogate” or “surrogate mother”. On this site we say “surrogate”, and we mean a gestational carrier.',
+      text: 'Clinics and professional bodies usually say “gestational carrier” or “gestational surrogate”. Many people search for “surrogate mother”, but a gestational surrogate is not genetically related to the baby, and the intended parents are the ones who will raise the child. On this site we say “surrogate”, and we mean a gestational carrier.',
     },
 
     { kind: 'h2', text: 'What is the difference between gestational and traditional surrogacy?' },
@@ -95,7 +95,7 @@ export const SURROGATE_MOTHER: Guide = {
       text: 'It depends on the state. ASRM’s policy paper says there is no overarching federal law on gestational carriers: many states permit the arrangements by statute, others have no statute or case law either way, and some prohibit or restrict them. Our state pages summarise each one. The first legal step is always an attorney licensed in the state where the surrogate will give birth.',
     },
 
-    { kind: 'h2', text: 'Does a surrogate mother get paid?' },
+    { kind: 'h2', text: 'Does a surrogate get paid?' },
     {
       kind: 'p',
       text: 'In most states she can be. Compensation is agreed between the two sides and written into the contract, and it is normally paid through an escrow account, not person to person. Published ranges for base compensation in agency journeys run from about $30,000 to $65,000 (figures compiled by Carrot, reported by Axios in March 2026). Some surrogates carry for a relative or friend without compensation. Our compensation guide covers what is paid and when.',

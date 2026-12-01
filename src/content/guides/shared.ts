@@ -230,6 +230,6 @@ export const RELATED = {
   states: { label: 'Surrogacy laws by state', path: '/surrogacy' },
   whatIs: { label: 'What is independent (private) surrogacy?', path: '/resources/independent-private-surrogacy' },
   checklist: { label: 'The independent surrogacy checklist', path: '/resources/independent-surrogacy-checklist' },
-  surrogateMother: { label: 'What is a surrogate mother, and how does surrogacy work?', path: '/resources/what-is-a-surrogate-mother' },
+  surrogateMother: { label: 'What is a surrogate, and how does surrogacy work?', path: '/resources/what-is-a-surrogate' },
   findParents: { label: 'How to find intended parents as a surrogate', path: '/resources/how-to-find-intended-parents' },
 } as const;

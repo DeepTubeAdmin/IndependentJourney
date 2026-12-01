@@ -56,3 +56,10 @@
   [headers.values]
     Content-Type = "application/json"
     Cache-Control = "public, max-age=3600"
+
+# The beginner guide moved to a shorter address on 2026-11-30 (the site says
+# "surrogate", not "surrogate mother"). Old links keep working.
+[[redirects]]
+  from = "/resources/what-is-a-surrogate-mother"
+  to = "/resources/what-is-a-surrogate"
+  status = 301

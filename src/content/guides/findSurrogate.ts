@@ -3,9 +3,9 @@ import { CLOSING_NOTE, type Guide, RELATED, SRC } from './shared';
 export const FIND_SURROGATE: Guide = {
   slug: 'find-a-surrogate-without-an-agency',
   title: 'How to Find a Surrogate Without an Agency',
-  intro: 'What an independent match is, where intended parents find a surrogate mother on their own, and the professionals you still need.',
+  intro: 'What an independent match is, where intended parents find a surrogate on their own, and the professionals you still need.',
   description:
-    'How to find a surrogate mother without an agency: where to look, how to screen, the professionals you still need, and the risks to plan for.',
+    'How to find a surrogate without an agency: where to look, how to screen, the professionals you still need, and the risks to plan for.',
   blocks: [
     { kind: 'h2', text: 'Can you find a surrogate without an agency?' },
     {
@@ -17,7 +17,7 @@ export const FIND_SURROGATE: Guide = {
       text: 'Independent does not mean informal. The medical screening, the psychological evaluation, the legal contract and the court steps are the same whether or not an agency is involved.',
     },
 
-    { kind: 'h2', text: 'Where do you find a surrogate mother on your own?' },
+    { kind: 'h2', text: 'Where do you find a surrogate on your own?' },
     {
       kind: 'bullets',
       items: [

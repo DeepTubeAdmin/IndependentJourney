@@ -23,9 +23,9 @@ import { pageMeta } from '@/lib/seo';
 
 export function generateMetadata() {
   return pageMeta({
-    title: 'Surrogate Mother and Intended Parent Profiles',
+    title: 'Surrogate and Intended Parent Profiles',
     description:
-      'Browse surrogate mother profiles and intended-parent profiles online, independent members and agency clients clearly labelled. Filter by state, age, timeline and preferences. Free for everyone.',
+      'Browse surrogate profiles and intended-parent profiles online, independent members and agency clients clearly labelled. Filter by state, age, timeline and preferences. Free for everyone.',
     path: '/browse',
   });
 }
@@ -295,7 +295,7 @@ export default function Browse() {
             About these profiles
           </Text>
           <Text style={styles.aboutText}>
-            Independent Journey is a free place to find a surrogate mother, or intended parents, online. Every card on this page is a member’s own profile: surrogate mother profiles and intended-parent profiles, from independent members and from clients represented by agencies, each clearly labelled. It works like surrogate classifieds, with full profiles in place of short ads.
+            Independent Journey is a free place to find a surrogate, or intended parents, online. Every card on this page is a member’s own profile: surrogate profiles and intended-parent profiles, from independent members and from clients represented by agencies, each clearly labelled. It works like surrogate classifieds, with full profiles in place of short ads.
           </Text>
           <Text style={styles.aboutText}>
             Join free to read full profiles, filter by state, timeline and preferences, and message members directly. There is no membership fee and no match fee. We are an introduction platform, not an agency: your fertility clinic and your own attorneys still do the screening and the legal work.

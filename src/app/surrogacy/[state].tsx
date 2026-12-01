@@ -32,7 +32,7 @@ export function generateMetadata(_request: unknown, params: Record<string, strin
   return pageMeta({
     // Kept under about 70 characters with the site name, so search results show it whole.
     title: `Surrogacy in ${s.code === 'DC' ? 'Washington, DC' : s.name}: Find a Surrogate`,
-    description: `Surrogate mothers and intended parents in ${s.name} with live profiles on Independent Journey, free to browse and message, plus ${s.name} surrogacy law in brief. Not legal advice.`,
+    description: `Surrogates and intended parents in ${s.name} with live profiles on Independent Journey, free to browse and message, plus ${s.name} surrogacy law in brief. Not legal advice.`,
     path: `/surrogacy/${s.slug}`,
   });
 }
@@ -130,7 +130,7 @@ export default function StatePage() {
   return (
     <ArticlePage
       title={`Find a Surrogate in ${s.name}`}
-      intro={`Surrogate mothers and intended parents in ${s.name} on Independent Journey, and ${s.name} surrogacy law in brief.`}
+      intro={`Surrogates and intended parents in ${s.name} on Independent Journey, and ${s.name} surrogacy law in brief.`}
       blocks={lawBlocks(s)}
       reviewed={STATE_LAWS_REVIEWED}
       notice={NOTICE}
@@ -162,7 +162,7 @@ export default function StatePage() {
         <Link href="/how-it-works" style={styles.link}>How Independent Journey works</Link>
       </View>
       <StateProfiles
-        title={`Surrogate mothers in ${s.name}`}
+        title={`Surrogates in ${s.name}`}
         text={`Women in ${s.name} who have a live surrogate profile on Independent Journey. Each card shows whether she is independent or represented by an agency.`}
         empty={`No surrogate in ${s.name} has a live profile yet. Surrogates in nearby states are often open to matching across state lines.`}
         rows={surrogates}
