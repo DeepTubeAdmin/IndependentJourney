@@ -43,7 +43,8 @@ export function verifiedLabel(p: { is_verified: boolean; profile_type?: string |
 
 export function profileTypeLabel(r: { profile_type?: string | null; agency_name?: string | null }): string {
   if (r.profile_type === 'agency') return r.agency_name ? `Agency: ${r.agency_name}` : 'Agency';
-  if (r.profile_type === 'with_agency') return r.agency_name ? `Independent, with ${r.agency_name}` : 'Independent, with an agency';
+  // A member who posts their own profile and also works with an agency: open to either route (Seth's wording, 2026-12-01).
+  if (r.profile_type === 'with_agency') return r.agency_name ? `Independent or with ${r.agency_name}` : 'Independent or agency';
   return 'Independent';
 }
 
@@ -219,8 +220,8 @@ export function compensationLine(sd: Record<string, unknown> | null | undefined)
 /** Nicer labels than the raw column names where title-casing is not enough. */
 const LABEL_OVERRIDES: Record<string, string> = {
   us_resident: 'US resident',
-  journey_types: 'Open to',
-  profile_type: 'Working with an agency',
+  journey_types: 'Open to matching with',
+  profile_type: 'Already works with an agency',
   background_check: 'Can pass a background check',
   ob_cleared: 'OB clearance',
   clinic_cleared: 'Clinic clearance',
