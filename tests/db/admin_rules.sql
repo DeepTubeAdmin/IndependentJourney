@@ -100,6 +100,46 @@ begin
   assert (public.admin_member_detail('00000000-0000-0000-0000-00000000000b') ->> 'email') = 'member@test', 'detail includes email';
 end $$;
 
+-- Migration 43: the Stats page numbers. Admins only, and replies are counted
+-- only when the member who did not start the conversation has written.
+reset role;
+alter table public.profiles disable trigger user;
+update public.profiles set is_complete = true, banned_at = null, suspended_until = null, last_active_at = now() - interval '10 days' where id = '00000000-0000-0000-0000-00000000000b';
+alter table public.profiles enable trigger user;
+insert into public.conversations (id, surrogate_id, ip_id, started_by, created_at) values
+  ('00000000-0000-0000-0000-0000000000c1', '00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-00000000000c', '00000000-0000-0000-0000-00000000000c', now() - interval '5 days');
+insert into public.messages (conversation_id, sender_id, body, created_at) values
+  ('00000000-0000-0000-0000-0000000000c1', '00000000-0000-0000-0000-00000000000c', 'Hello', now() - interval '5 days');
+select pg_temp.login('00000000-0000-0000-0000-00000000000b');
+do $$ begin
+  begin
+    perform public.admin_stats();
+    assert false, 'member must not read stats';
+  exception when insufficient_privilege then null; end;
+end $$;
+select pg_temp.login('00000000-0000-0000-0000-00000000000a', 'aal2');
+do $$ declare s jsonb := public.admin_stats(); begin
+  assert (s #>> '{roles,surrogate,live}') = '1', 'one live surrogate';
+  assert (s #>> '{roles,surrogate,active_7}') = '0', 'not active in 7 days';
+  assert (s #>> '{roles,surrogate,active_15}') = '1', 'active in 15 days';
+  assert (s #>> '{roles,surrogate,active_30}') = '1', 'active in 30 days';
+  assert (s #>> '{roles,surrogate,never_contacted}') = '0', 'surrogate has been contacted';
+  assert (s #>> '{replies,to_surrogates,last_30_days,started}') = '1', 'one conversation started by parents';
+  assert (s #>> '{replies,to_surrogates,last_30_days,replied}') = '0', 'no reply yet';
+  assert (s #>> '{replies,to_surrogates,last_30_days,waiting_over_3_days}') = '1', 'waiting more than 3 days';
+  assert jsonb_array_length(s -> 'weeks') = 8, 'eight weeks of sign-ups';
+end $$;
+reset role;
+insert into public.messages (conversation_id, sender_id, body, created_at) values
+  ('00000000-0000-0000-0000-0000000000c1', '00000000-0000-0000-0000-00000000000b', 'Hi back', now() - interval '4 days');
+select pg_temp.login('00000000-0000-0000-0000-00000000000a', 'aal2');
+do $$ declare s jsonb := public.admin_stats(); begin
+  assert (s #>> '{replies,to_surrogates,last_30_days,replied}') = '1', 'reply counted';
+  assert (s #>> '{replies,to_surrogates,last_30_days,replied_3_days}') = '1', 'reply within 3 days';
+  assert (s #>> '{replies,to_surrogates,all_time,median_hours}') = '24.0', 'median wait is one day';
+  assert (s #> '{replies,to_parents}') is null, 'nothing started by surrogates';
+end $$;
+
 -- Automatic flag: a bio that reads like an agency pitch, or contains contact info.
 reset role;
 update public.profiles set bio = 'Our agency represents dozens of surrogates, low matching fee!' where id = '00000000-0000-0000-0000-00000000000c';
