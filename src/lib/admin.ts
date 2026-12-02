@@ -125,6 +125,7 @@ export type AgencyRow = {
 export const admin = {
   amICandidate: () => rpc<boolean>('am_i_admin_candidate'),
   overview: () => rpc<Record<string, number>>('admin_overview'),
+  stats: () => rpc<Record<string, any>>('admin_stats'),
   listAgencies: (status: string | null) => rpc<AgencyRow[]>('admin_list_agencies', { p_status: status }),
   agencyDetail: (id: string) => rpc<Record<string, any>>('admin_agency_detail', { p_agency: id }),
   setAgencyStatus: (id: string, status: 'pending' | 'approved' | 'rejected' | 'suspended', note: string) => rpc<void>('admin_set_agency_status', { p_agency: id, p_status: status, p_note: note }),

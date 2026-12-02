@@ -9,6 +9,7 @@ import { colors, fonts, radius, space } from '@/lib/theme';
 
 const LINKS = [
   { href: '/admin', label: 'Overview' },
+  { href: '/admin/stats', label: 'Stats' },
   { href: '/admin/members', label: 'Members' },
   { href: '/admin/agencies', label: 'Agencies' },
   { href: '/admin/messages', label: 'Messages' },

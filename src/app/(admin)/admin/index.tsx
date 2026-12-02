@@ -37,6 +37,12 @@ export default function AdminHome() {
         <Stat label="Accounts deleted (30 days)" value={deleted == null ? '…' : String(deleted)} />
         <Stat label="Revenue this month" value={data ? `$${(Number(data.revenue_this_month_cents ?? 0) / 100).toLocaleString('en-US')}` : '…'} />
       </View>
+      <Panel title="How healthy is the community?">
+        <Text style={styles.note}>
+          Active surrogates, reply rates, weekly sign-ups and who is leaving are on the{' '}
+          <Link href="/admin/stats" style={styles.link}>Stats page</Link>.
+        </Text>
+      </Panel>
       <Panel title="Payments and ID checks">
         <Text style={styles.note}>Memberships are paid through Stripe and ID checks run through Stripe Identity. Refunds and card details live in your Stripe dashboard; a refund there ends the membership here automatically. Each member page shows their payments and ID-check history.</Text>
       </Panel>
@@ -72,6 +78,7 @@ const styles = StyleSheet.create({
   statWarn: { borderColor: '#E6B980', backgroundColor: '#FFF8EE' },
   statValue: { fontFamily: fonts.heading, fontSize: 28, color: colors.text },
   statLabel: { fontFamily: fonts.bodyMedium, fontSize: 13, color: colors.textSubtle },
+  link: { color: colors.primary, textDecorationLine: 'underline' },
   note: { fontFamily: fonts.body, fontSize: 14, color: colors.textMuted, lineHeight: 21 },
   warnText: { fontFamily: fonts.body, fontSize: 13, color: colors.danger, lineHeight: 19 },
 });
