@@ -106,7 +106,7 @@ export function MemberHero({ profile, agency }: { profile: Profile | null; agenc
   } else if (agency && !profile) {
     card = {
       title: fresh ? `${plural(fresh, 'new member', 'new members')} since your last visit.` : 'See who is here.',
-      text: 'Browse both sides, or add and manage your client profiles.',
+      text: 'Members write to your client profiles first, so add a profile for each client you represent.',
       primary: { label: 'My client profiles', onPress: () => router.push('/agency') },
       second: browse,
     };

@@ -95,6 +95,10 @@ export default function AgencyHome() {
         <Text style={styles.note}>
           Each profile uses the same questionnaire as independent members and is labelled with your agency name. Only post a client who has agreed in writing to be listed. Health questions are skipped; we ask about OB and clinic clearance instead.
         </Text>
+        <FormMessage
+          kind="info"
+          text="How members reach you: post a profile for each client. Members find those profiles in Browse and write to them, and you answer in Messages. An agency account cannot send the first message to a member, so the more complete profiles you post, the more members you will hear from."
+        />
         <View style={styles.row}>
           <Button label="Add a surrogate" onPress={() => add('surrogate')} disabled={!canAdd || busy} />
           <Button label="Add intended parents" onPress={() => add('intended_parent')} disabled={!canAdd || busy} />

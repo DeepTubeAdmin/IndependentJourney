@@ -8,7 +8,7 @@ import { getItem, keysWithPrefix, removeItem, setItem } from '@/lib/storage';
 export type CanMessage =
   | 'ok' | 'sign_in' | 'same_role' | 'not_available' | 'account_restricted'
   | 'blocked' | 'profile_incomplete' | 'membership_required'
-  | 'agency_messages_off' | 'agency_access_required';
+  | 'agency_messages_off' | 'agency_reply_only' | 'agency_access_required';
 
 /** Plain-English explanation for each reason the Message button is unavailable. */
 export const CAN_MESSAGE_TEXT: Record<Exclude<CanMessage, 'ok'>, string> = {
@@ -20,6 +20,7 @@ export const CAN_MESSAGE_TEXT: Record<Exclude<CanMessage, 'ok'>, string> = {
   profile_incomplete: 'Finish your profile to send messages. Members want to know who they are talking to.',
   membership_required: 'Messaging is not open on your account right now. Email support@independentjourney.com and we will sort it out.',
   agency_messages_off: 'This member has asked to hear from independent members only. They can still write to your client first.',
+  agency_reply_only: 'Agency profiles reply to messages, they do not send the first one. When this member writes to one of your client profiles, the conversation appears in Messages and you can answer there.',
   agency_access_required: 'Your agency account needs to be active before its profiles can message.',
 };
 

@@ -38,7 +38,7 @@ export default function Inbox() {
       {rows === null ? <Text style={styles.note}>Loading…</Text> : null}
       {rows && rows.length === 0 ? (
         <View style={styles.empty}>
-          <Text style={styles.note}>{isAgency ? 'No conversations yet. Once a client profile is live, browse members and write to them on your client’s behalf.' : 'No conversations yet. Browse profiles and send a message to someone whose journey fits yours.'}</Text>
+          <Text style={styles.note}>{isAgency ? 'No conversations yet. Members write to your client profiles first, and their messages appear here for you to answer. Post a complete profile for each client so members can find you.' : 'No conversations yet. Browse profiles and send a message to someone whose journey fits yours.'}</Text>
           <Button label="Browse profiles" onPress={() => router.push('/browse')} />
         </View>
       ) : null}
