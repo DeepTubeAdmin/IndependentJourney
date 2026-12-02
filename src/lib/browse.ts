@@ -220,8 +220,8 @@ export function compensationLine(sd: Record<string, unknown> | null | undefined)
 /** Nicer labels than the raw column names where title-casing is not enough. */
 const LABEL_OVERRIDES: Record<string, string> = {
   us_resident: 'US resident',
-  journey_types: 'Open to',
-  profile_type: 'Working with an agency',
+  journey_types: 'Open to matching with',
+  profile_type: 'Already works with an agency',
   background_check: 'Can pass a background check',
   ob_cleared: 'OB clearance',
   clinic_cleared: 'Clinic clearance',
