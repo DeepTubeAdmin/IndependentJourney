@@ -120,7 +120,7 @@ export default function SignUp() {
   return (
     <Screen
       title={isAgency ? 'Create your agency account' : role === 'surrogate' ? 'Create your free surrogate account' : 'Create your free intended parent account'}
-      intro={isAgency ? 'Agency accounts are free. After you confirm your email, add your agency details and you can start posting client profiles right away.' : "Your email and password are private. Next you'll build your profile."}
+      intro={isAgency ? 'Agency accounts are free. After you confirm your email, add your agency details and start posting client profiles. Members write to those profiles and you reply; an agency account cannot message members first.' : "Your email and password are private. Next you'll build your profile."}
     >
       {serverError ? <FormMessage kind="error" text={serverError} /> : null}
       {isAgency ? (

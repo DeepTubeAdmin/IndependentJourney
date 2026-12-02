@@ -10,6 +10,9 @@ Added 2026-11-12 (migration 23, `supabase/migrations/20261130000000_agencies.sql
   a short agency card (website, states, services, fee ranges) on the full profile.
 - Messages to a client profile go to the agency's inbox. The agency replies in the client's name and every
   such message is labelled with the agency.
+- **Agencies reply only** (migration 44). An agency profile cannot send the first message to any member.
+  A member writes to the client profile first, then the agency can answer. Conversations that existed
+  before this rule carry on. So posting complete client profiles is the only way an agency is reached.
 - Agency client profiles skip the private health step. Instead they answer whether the surrogate is
   **cleared by an OB** and **cleared by a fertility clinic**, and which clinic.
 - Agencies never see any member's health self-report.
@@ -20,9 +23,8 @@ Added 2026-11-12 (migration 23, `supabase/migrations/20261130000000_agencies.sql
   - **Are you working with an agency?** (Independent / Independent, also with an agency: name shown as
     "Independent · with <agency>").
   - **Who are you open to matching with?** Independent members only / Agency clients only / Independent members or agency clients.
-    **Independent members only** hides agency profiles from that member's browse and homepage, and an agency
-    cannot open a conversation with them (the member can still write to an agency profile first, and
-    the agency can then reply). The other two answers place no restriction.
+    **Independent members only** hides agency profiles from that member's browse and homepage. (No agency
+    can open a conversation with any member; see "Agencies reply only" above.)
 - Browse has **Independent only** and **Agency profiles only** checkboxes.
 
 ## Your part: the Agencies section (admin dashboard)

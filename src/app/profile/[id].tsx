@@ -67,14 +67,17 @@ export default function ProfilePage() {
       if (isAgencyViewer && rows[0]) {
         // Which of my client profiles could write to this member?
         const mine = await myAgency();
+        // Agency profiles reply only, so only a client this member has already written to can answer.
         const eligible = (mine?.profiles ?? []).filter((c) => c.role !== rows[0]!.role && c.is_complete);
-        setClients(eligible);
-        if (eligible[0]) {
-          setAsId(eligible[0].id);
-          setBlocked(await haveBlocked(eligible[0].id, id));
-          setCan(await canMessageAs(eligible[0].id, id));
+        const answers = await Promise.all(eligible.map((c) => canMessageAs(c.id, id)));
+        const open = eligible.filter((_, i) => answers[i] === 'ok');
+        setClients(open);
+        if (open[0]) {
+          setAsId(open[0].id);
+          setBlocked(await haveBlocked(open[0].id, id));
+          setCan('ok');
         } else {
-          setCan('not_available');
+          setCan('agency_reply_only');
         }
       } else {
         setCan(session ? await canMessage(id) : 'sign_in');
@@ -284,13 +287,11 @@ export default function ProfilePage() {
       {isAgencyViewer && !isOwnClient ? (
         clients.length > 0 ? (
           <ChoiceField label="Write as" options={clients.map((c) => ({ value: c.id, label: c.display_name || 'Unnamed profile' }))} value={asId} onChange={(v) => chooseClient(String(v))} help="Messages are sent in this client’s name and labelled with your agency." />
-        ) : (
-          <Text style={styles.note}>To write to this member, first add and complete a {preview.role === 'surrogate' ? 'intended-parent' : 'surrogate'} client profile on your agency dashboard.</Text>
-        )
+        ) : null
       ) : null}
       {!isMine ? (
         <View style={styles.actions}>
-          {can !== 'same_role' ? <Button label="Message" disabled={can !== null && can !== 'ok' && can !== 'sign_in'} onPress={startMessage} /> : null}
+          {can !== 'same_role' && can !== 'agency_reply_only' ? <Button label="Message" disabled={can !== null && can !== 'ok' && can !== 'sign_in'} onPress={startMessage} /> : null}
           <Button label={saved ? 'Saved ✓ (tap to remove)' : 'Save profile'} variant="secondary" onPress={toggleSave} />
         </View>
       ) : null}

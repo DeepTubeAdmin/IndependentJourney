@@ -142,17 +142,34 @@ do $$ declare cid uuid := (select id from t_client); r record; begin
   assert public.my_access_to(cid) = 'full', 'member IP with membership sees the agency surrogate in full';
 end $$;
 
--- 7. Messaging. Agency messages Daniel as Megan; cannot approach Quinn (independent only).
+-- 7. Messaging. An agency profile replies only (migration 44): it cannot open a
+-- conversation with Daniel or Quinn. Daniel writes to Megan first, then the
+-- agency answers as Megan.
+select pg_temp.login('00000000-0000-0000-0000-0000000000c1');
+do $$ declare cid uuid := (select id from t_client); begin
+  assert public.can_message_as(cid, '00000000-0000-0000-0000-0000000000d1') = 'agency_reply_only', 'agency profile cannot start a conversation';
+  assert public.can_message_as(cid, '00000000-0000-0000-0000-0000000000d2') = 'agency_reply_only', 'nor with an independent-only member';
+  assert public.can_message_as('00000000-0000-0000-0000-0000000000d3', '00000000-0000-0000-0000-0000000000d1') = 'not_available', 'cannot send as a profile you do not manage';
+  begin
+    perform public.send_message_as(cid, '00000000-0000-0000-0000-0000000000d1', 'Cold approach');
+    assert false, 'sending a first message must be refused';
+  exception when insufficient_privilege then null; end;
+  assert (select count(*) from public.conversations) = 0, 'no conversation was created';
+end $$;
+select pg_temp.login('00000000-0000-0000-0000-0000000000d1');
+do $$ declare cid uuid := (select id from t_client); res jsonb; begin
+  res := public.send_message(cid, 'Hi Megan, we are Daniel and family');
+  assert res ->> 'status' = 'delivered', 'member opens the conversation';
+end $$;
 select pg_temp.login('00000000-0000-0000-0000-0000000000c1');
 do $$ declare cid uuid := (select id from t_client); res jsonb; begin
-  assert public.can_message_as(cid, '00000000-0000-0000-0000-0000000000d1') = 'ok', 'agency may message a member who allows agencies';
-  assert public.can_message_as(cid, '00000000-0000-0000-0000-0000000000d2') = 'agency_messages_off', 'member who chose independent-only is off limits';
-  assert public.can_message_as('00000000-0000-0000-0000-0000000000d3', '00000000-0000-0000-0000-0000000000d1') = 'not_available', 'cannot send as a profile you do not manage';
+  assert public.can_message_as(cid, '00000000-0000-0000-0000-0000000000d1') = 'ok', 'agency may reply once the member wrote first';
   res := public.send_message_as(cid, '00000000-0000-0000-0000-0000000000d1', 'Hello from Megan via her agency');
   assert res ->> 'status' = 'delivered', 'message delivered';
   assert (select sent_by from public.messages where id = (res ->> 'message_id')::bigint) = '00000000-0000-0000-0000-0000000000c1', 'sent_by records the agency login';
   assert (select count(*) from public.my_conversations() where mine_id = cid and other_id = '00000000-0000-0000-0000-0000000000d1') = 1, 'agency inbox lists the conversation under the client';
   assert (select count(*) from public.my_conversations()) = 1, 'agency inbox has exactly one conversation';
+  perform public.mark_conversation_read((select conversation_id from public.my_conversations() where other_id = '00000000-0000-0000-0000-0000000000d1'));
 end $$;
 
 -- 7b. An agency can save profiles and set email preferences like any member.
@@ -188,7 +205,7 @@ do $$ declare cid uuid := (select id from t_client); begin
   assert public.my_unread_count() = 1, 'one unread for the agency';
   perform public.mark_conversation_read((select conversation_id from public.my_conversations() where other_id = '00000000-0000-0000-0000-0000000000d2'));
   assert public.my_unread_count() = 0, 'marked read';
-  assert (select count(*) from public.messages) = 2, 'agency reads both messages';
+  assert (select count(*) from public.messages) = 3, 'agency reads all three messages';
 end $$;
 
 -- 8. Suspending the agency hides its clients; approving again restores them.

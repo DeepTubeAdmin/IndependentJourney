@@ -54,7 +54,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "Can agencies use Independent Journey?",
-    "Yes. Agencies can create an account and post profiles for the surrogates and intended parents they represent, using the same questionnaire as everyone else. Members choose whether agencies may message them.",
+    "Yes. Agencies can create an account and post profiles for the surrogates and intended parents they represent, using the same questionnaire as everyone else. Agencies cannot message members first: a member writes to an agency profile, and the agency replies.",
   ],
   [
     "How much does it cost?",

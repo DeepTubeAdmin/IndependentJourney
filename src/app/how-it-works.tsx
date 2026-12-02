@@ -39,7 +39,7 @@ export default function HowItWorks() {
       ))}
       <View style={styles.agencyBox}>
         <Text style={styles.stepTitle} accessibilityRole="header" aria-level={2}>For agencies</Text>
-        <Text style={styles.stepText}>Agencies can create an account too. An agency posts profiles for the surrogates and intended parents it represents, using the same questionnaire as everyone else, labelled with the agency’s name and a short agency card (states, services and typical fee ranges). Messages to those profiles go to the agency. Members choose in their own profile whether agencies may write to them. Agency accounts are free.</Text>
+        <Text style={styles.stepText}>Agencies can create an account too. An agency posts profiles for the surrogates and intended parents it represents, using the same questionnaire as everyone else, labelled with the agency’s name and a short agency card (states, services and typical fee ranges). Members who are interested write to those profiles, and the agency replies. An agency cannot send the first message to a member, so posting profiles is how an agency is found here. Agency accounts are free.</Text>
         <Button label="Apply as an agency" variant="secondary" onPress={() => router.push('/sign-up?role=agency')} />
       </View>
       <View style={styles.cta}>
