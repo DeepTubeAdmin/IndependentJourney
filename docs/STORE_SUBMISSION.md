@@ -143,9 +143,15 @@ no advertising, no tracking, no data sold or shared with third parties for
 their own purposes. (The website uses Google Analytics; the apps do not
 include it.)
 
+**Apple asks two questions for every data type. Answer them the same way each time:**
+"Is this data linked to the user's identity?" **Yes.** "Is this data used to track the user?"
+**No.** Tracking means sharing data with advertisers or data brokers, which the app never does.
+Answering Yes makes Apple require a tracking permission prompt and gets the build rejected
+(guideline 5.1.2). The purpose to tick is **App Functionality** only.
+
 | Data | Apple "App Privacy" type | Google "Data safety" category | Notes |
 | --- | --- | --- | --- |
-| Email, phone, first and last name | Contact Info | Personal info | Phone is optional. |
+| Email, phone, first and last name | Contact Info | Personal info | Phone is optional (Apple 5.1.1: city, ZIP and phone must not be required). |
 | Date of birth, age | Other / Sensitive Info | Personal info | Age shown; date of birth private. |
 | City, state, ZIP | Location (Coarse) | Location (Approximate) | ZIP centre-point only, never GPS. |
 | Photos | User Content → Photos or Videos | Photos and videos | Profile photos. |
