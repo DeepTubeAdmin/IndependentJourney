@@ -4,7 +4,8 @@
 -- Apple's App Review asked that the app not require personal details that are
 -- not needed for it to work. City and phone are private, never shown to other
 -- members, and nothing depends on them, so a profile no longer needs them to
--- count as complete. State and ZIP code stay required for US members (ZIP by
+-- count as complete. (The form no longer asks for city at all; the ZIP code
+-- already gives the area. Cities already saved are kept.) State and ZIP code stay required for US members (ZIP by
 -- the form): surrogacy law differs by state, members search by state, and the
 -- ZIP code places a member approximately on the map.
 --
