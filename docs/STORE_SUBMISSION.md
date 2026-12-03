@@ -151,7 +151,7 @@ Answering Yes makes Apple require a tracking permission prompt and gets the buil
 
 | Data | Apple "App Privacy" type | Google "Data safety" category | Notes |
 | --- | --- | --- | --- |
-| Email, phone, first and last name | Contact Info | Personal info | Phone is optional (Apple 5.1.1: city, ZIP and phone must not be required). |
+| Email, phone, first and last name | Contact Info | Personal info | Phone is required (safety team contact). City is no longer asked. |
 | Date of birth, age | Other / Sensitive Info | Personal info | Age shown; date of birth private. |
 | City, state, ZIP | Location (Coarse) | Location (Approximate) | ZIP centre-point only, never GPS. |
 | Photos | User Content → Photos or Videos | Photos and videos | Profile photos. |

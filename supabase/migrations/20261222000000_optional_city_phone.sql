@@ -1,17 +1,14 @@
 -- =============================================================================
--- Migration 45: city and mobile phone are optional.
+-- Migration 45: city is no longer needed for a complete profile.
 --
--- Apple's App Review asked that the app not require personal details that are
--- not needed for it to work. City and phone are private, never shown to other
--- members, and nothing depends on them, so a profile no longer needs them to
--- count as complete. (The form no longer asks for city at all; the ZIP code
--- already gives the area. Cities already saved are kept.) State and ZIP code stay required for US members (ZIP by
--- the form): surrogacy law differs by state, members search by state, and the
--- ZIP code places a member approximately on the map.
+-- The profile form no longer asks for a city: the ZIP code already gives the
+-- area for the map, and city was never shown to anyone. So a profile no longer
+-- needs a city to count as complete. Cities already saved are kept.
+-- State, ZIP code (by the form) and mobile phone stay required.
 --
--- This only removes requirements, so no complete profile becomes incomplete.
--- Profiles that were missing only city or phone become complete. Everything
--- else in the rule is unchanged from migration 39.
+-- This only removes a requirement, so no complete profile becomes incomplete.
+-- Profiles that were missing only a city become complete. Everything else in
+-- the rule is unchanged from migration 39.
 -- Safe to run more than once.
 -- =============================================================================
 
@@ -34,7 +31,8 @@ begin
   if v_photos < 3 then m := array_append(m, 'photos'); end if;
   if coalesce(p.bio, '') = '' then m := array_append(m, 'bio'); end if;
   if coalesce(p.display_name, '') = '' then m := array_append(m, 'display_name'); end if;
-  -- City and phone are optional since migration 45 (ZIP was never required here).
+  -- City is not asked for since migration 45.
+  if not v_managed and coalesce(pp.phone, '') = '' then m := array_append(m, 'phone'); end if;
 
   if p.role = 'surrogate' then
     select * into sd from public.surrogate_details where id = p_id;
@@ -95,6 +93,6 @@ begin
 end $$;
 revoke execute on function public.profile_missing(uuid) from public, anon, authenticated;
 
--- Re-check profiles that were held back only by city or phone.
+-- Re-check profiles that were held back only by a missing city.
 update public.profiles p set is_complete = true
  where not p.is_complete and cardinality(public.profile_missing(p.id)) = 0;
