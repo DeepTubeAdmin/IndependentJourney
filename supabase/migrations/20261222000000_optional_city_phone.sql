@@ -2,11 +2,11 @@
 -- Migration 45: city and mobile phone are optional.
 --
 -- Apple's App Review asked that the app not require personal details that are
--- not needed for it to work. City, ZIP code and phone are private, never shown
--- to other members, and nothing depends on them, so a profile no longer needs
--- city or phone to count as complete. (ZIP was only required by the form, not
--- here; it still places a member on the map when given.) State stays required
--- for US members: surrogacy law differs by state and members search by state.
+-- not needed for it to work. City and phone are private, never shown to other
+-- members, and nothing depends on them, so a profile no longer needs them to
+-- count as complete. State and ZIP code stay required for US members (ZIP by
+-- the form): surrogacy law differs by state, members search by state, and the
+-- ZIP code places a member approximately on the map.
 --
 -- This only removes requirements, so no complete profile becomes incomplete.
 -- Profiles that were missing only city or phone become complete. Everything
