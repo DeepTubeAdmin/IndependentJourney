@@ -147,7 +147,6 @@ export const SURROGATE_STEPS: Step[] = [
       { key: 'vaccinated', table: 'health_self_reports', label: 'Up to date on routine vaccinations?', type: 'single', options: YES_NO_DISCUSS },
       { key: 'vaccines_in_pregnancy', table: 'health_self_reports', label: 'Open to recommended vaccines during pregnancy?', type: 'single', required: true, options: YES_NO_DISCUSS },
       { key: 'c_sections', table: 'health_self_reports', label: 'How many c-sections have you had?', type: 'number', required: true, placeholder: '0' },
-      { key: 'ob_clearance', table: 'health_self_reports', label: 'Current clearance from your OB for surrogacy?', type: 'single', required: true, options: YES_NO_DISCUSS },
       { key: 'condition_affecting_pregnancy', table: 'health_self_reports', label: 'Any condition that could affect a pregnancy?', type: 'single', required: true, options: YES_NO_DISCUSS },
       { key: 'condition_notes', table: 'health_self_reports', label: 'Details (optional)', type: 'textarea', maxLength: 500 },
     ],
@@ -164,6 +163,7 @@ export const SURROGATE_STEPS: Step[] = [
       { key: 'reliable_transportation', table: 'surrogate_details', label: 'Reliable transportation to appointments?', type: 'yesno', boolean: true },
       { key: 'financially_stable', table: 'surrogate_details', label: 'Financially stable (not relying on compensation for basic needs)?', type: 'single', options: [...YES_NO_DISCUSS.slice(0, 2), PREFER_NOT] },
       { key: 'background_check', table: 'surrogate_details', label: 'Able to pass a background check?', type: 'single', required: true, options: YES_NO_DISCUSS },
+      { key: 'ob_cleared', table: 'surrogate_details', label: 'Do you have OB/GYN clearance for surrogacy?', type: 'single', required: true, options: [{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No' }], help: 'Shown on your profile. Answer Yes if your OB/GYN has cleared you to carry a surrogate pregnancy.', headlineTag: (v) => (v === 'yes' ? 'OB cleared' : null) },
     ],
   },
   {
@@ -254,7 +254,7 @@ export const IP_STEPS: Step[] = [
 ];
 
 /** Keys an agency does not answer for a client: the agency is the contact, and labels are automatic. */
-const NOT_FOR_MANAGED = new Set(['phone', 'profile_type', 'agency_name', 'journey_types']);
+const NOT_FOR_MANAGED = new Set(['phone', 'profile_type', 'agency_name', 'journey_types', 'ob_cleared']);
 
 /**
  * The steps for a role. `managed` = an agency-posted profile: no phone, no
