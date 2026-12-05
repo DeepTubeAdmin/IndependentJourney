@@ -6,12 +6,18 @@
  * running our JavaScript, so it only ever saw "independentjourney.com". This
  * Netlify Edge Function runs in front of every /profile/* request:
  *
- *   - a link-preview crawler gets a tiny HTML page whose Open Graph tags carry
- *     the member's first photo, name, state, role and headline tags: the same
- *     information as the homepage card;
+ *   - a known link-preview crawler gets a tiny HTML page whose Open Graph tags
+ *     carry the member's first photo, name, state, role and headline tags: the
+ *     same information as the homepage card;
  *   - the preview image is the member's first photo at /photos/<path>, a cached
  *     address on our own domain (see photo.ts);
- *   - everyone else is passed straight through to the normal page.
+ *   - everyone else gets the normal page with the same tags added to its
+ *     <head>. Facebook reads a link twice: once while the post is being
+ *     written (as "facebookexternalhit") and again when it is published, and
+ *     the second read does not always announce itself as a crawler. When it
+ *     got the plain page with no tags, Facebook dropped the card from the
+ *     published post. With the tags on every copy of the page, no reader can
+ *     miss them.
  *
  * It uses only what a visitor can already see: the public browse_profiles()
  * function and the preview-photo storage rule, with the site's public
@@ -21,7 +27,7 @@
  */
 
 // Apps that fetch links to draw a preview card. Everyone else is a person.
-const CRAWLER = /facebookexternalhit|facebot|twitterbot|linkedinbot|slackbot|whatsapp|telegrambot|discordbot|pinterest|redditbot|embedly|skypeuripreview|snapchat|vkshare|applebot|googlebot|bingbot|duckduckbot|iframely|quora link preview|outbrain|w3c_validator|nuzzel|bitlybot|tumblr|yahoo|flipboard|preview/i;
+const CRAWLER = /facebookexternalhit|facebot|facebookcatalog|meta-external|twitterbot|linkedinbot|slackbot|whatsapp|telegrambot|discordbot|pinterest|redditbot|embedly|skypeuripreview|snapchat|vkshare|applebot|googlebot|bingbot|duckduckbot|iframely|quora link preview|outbrain|w3c_validator|nuzzel|bitlybot|tumblr|yahoo|flipboard|preview/i;
 const SITE_NAME = 'Independent Journey';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -43,8 +49,8 @@ const place = (r: { state: string; country?: string | null }) =>
   r.country && r.country !== 'US' ? (new Intl.DisplayNames(['en'], { type: 'region' }).of(r.country) ?? r.country) : r.state;
 
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-const html = (body: string, status = 200) =>
-  new Response(body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300', 'X-Robots-Tag': 'noindex' } });
+const html = (body: string) =>
+  new Response(body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300', 'X-Robots-Tag': 'noindex' } });
 
 /** Supabase address and public key, from the same variables the website build uses. */
 function supabase(): { url: string; key: string } | null {
@@ -66,18 +72,21 @@ async function loadRow(sb: { url: string; key: string }, id: string): Promise<Ro
   return rows?.[0] ?? null;
 }
 
-/** The Open Graph card. Mirrors the homepage card: photo, name · state · role, type, verified, highlights. */
-export function card(row: Row | null, id: string, origin: string): string {
+/** The Open Graph tags. Mirror the homepage card: photo, name · state · role, type, verified, highlights. */
+export function tags(row: Row | null, id: string, origin: string): { title: string; description: string; pageUrl: string; head: string } {
   if (!row) {
-    return `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<title>${SITE_NAME}</title>
-<meta property="og:site_name" content="${SITE_NAME}">
-<meta property="og:title" content="This profile is not available">
-<meta property="og:description" content="The member may have paused their profile. Independent Journey is where intended parents and surrogates find each other, independently or with an agency.">
+    const pageUrl = `${origin}/profile/${esc(id)}`;
+    const title = 'This profile is not available';
+    const description = 'The member may have paused their profile. Independent Journey is where intended parents and surrogates find each other, independently or with an agency.';
+    return {
+      title, description, pageUrl,
+      head: `<meta property="og:site_name" content="${SITE_NAME}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
 <meta property="og:image" content="${origin}/og-image.png">
-<meta property="og:url" content="${origin}/profile/${esc(id)}">
-<meta name="twitter:card" content="summary_large_image">
-</head><body><p><a href="${origin}/profile/${esc(id)}">Open on ${SITE_NAME}</a></p></body></html>`;
+<meta property="og:url" content="${pageUrl}">
+<meta name="twitter:card" content="summary_large_image">`,
+    };
   }
   const role = row.role === 'surrogate' ? 'Surrogate' : 'Intended parents';
   const roleLong = row.role === 'surrogate' ? 'Gestational surrogate' : 'Intended parents';
@@ -93,9 +102,9 @@ export function card(row: Row | null, id: string, origin: string): string {
   const description = `${bits.join(' · ')}. See the full profile on ${SITE_NAME}.`;
   const pageUrl = `${origin}/profile/${row.id}`;
   const image = row.preview_photo_path ? `${origin}/photos/${row.preview_photo_path.split('/').map(encodeURIComponent).join('/')}` : `${origin}/og-image.png`;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<title>${esc(title)} | ${SITE_NAME}</title>
-<meta name="description" content="${esc(description)}">
+  return {
+    title, description, pageUrl,
+    head: `<meta name="description" content="${esc(description)}">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="${SITE_NAME}">
 <meta property="og:title" content="${esc(title)}">
@@ -108,10 +117,28 @@ export function card(row: Row | null, id: string, origin: string): string {
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${image}">
-<link rel="canonical" href="${pageUrl}">
+<link rel="canonical" href="${pageUrl}">`,
+  };
+}
+
+/** The tiny page known crawlers get: just the tags and a link. */
+export function card(row: Row | null, id: string, origin: string): string {
+  const t = tags(row, id, origin);
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>${row ? `${esc(t.title)} | ${SITE_NAME}` : SITE_NAME}</title>
+${t.head}
 </head><body>
-<h1>${esc(title)}</h1><p>${esc(description)}</p><p><a href="${pageUrl}">Open the profile</a></p>
+<h1>${esc(t.title)}</h1><p>${esc(t.description)}</p><p><a href="${t.pageUrl}">Open the profile</a></p>
 </body></html>`;
+}
+
+/** The normal page with the preview tags added at the top of its <head>. */
+export function withTags(page: string, row: Row | null, id: string, origin: string): string {
+  const t = tags(row, id, origin);
+  if (!/<head[^>]*>/i.test(page)) return page;
+  return page
+    .replace(/<meta name="robots"[^>]*>/i, '') // the X-Robots-Tag header says noindex instead
+    .replace(/<head[^>]*>/i, (m) => `${m}${t.head.replace(/\n/g, '')}`);
 }
 
 export default async (req: Request, context: { next: () => Promise<Response> }) => {
@@ -122,11 +149,25 @@ export default async (req: Request, context: { next: () => Promise<Response> }) 
   const ua = req.headers.get('user-agent') ?? '';
   const isCrawler = CRAWLER.test(ua) || url.searchParams.get('preview') === '1';
 
-  // Not a profile link, or a person opening the page: serve the website as usual.
-  if (!UUID.test(id) || (!isCrawler && !wantsPhoto)) return context.next();
+  // Not a profile link: serve the website as usual.
+  if (!UUID.test(id)) return context.next();
 
   const sb = supabase();
   if (!sb) return wantsPhoto ? Response.redirect(`${url.origin}/og-image.png`, 302) : context.next();
+
+  // Everyone who is not a known crawler: the normal page, with the preview tags added.
+  // The lookup gets 2.5 seconds; if it is slow or fails, the page is served untouched.
+  if (!isCrawler && !wantsPhoto) {
+    const [res, row] = await Promise.all([
+      context.next(),
+      Promise.race([loadRow(sb, id).then((r) => ({ r })), new Promise<null>((done) => setTimeout(() => done(null), 2500))]).catch(() => null),
+    ]);
+    if (!row || res.status !== 200 || !(res.headers.get('content-type') ?? '').includes('text/html')) return res;
+    const headers = new Headers(res.headers);
+    for (const h of ['content-length', 'content-encoding', 'etag', 'last-modified']) headers.delete(h);
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return new Response(withTags(await res.text(), row.r, id, url.origin), { status: 200, headers });
+  }
 
   const row = await loadRow(sb, id);
 
@@ -137,5 +178,6 @@ export default async (req: Request, context: { next: () => Promise<Response> }) 
     return new Response(null, { status: 302, headers: { Location: target, 'Cache-Control': 'public, max-age=3600' } });
   }
 
-  return html(card(row, id, url.origin), row ? 200 : 404);
+  // Always 200: Facebook shows nothing at all for a 404, not even the "not available" card.
+  return html(card(row, id, url.origin));
 };

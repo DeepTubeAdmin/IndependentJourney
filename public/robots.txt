@@ -23,6 +23,8 @@ Disallow: /_sitemap
 # A more specific group replaces the "*" rules for these fetchers entirely.
 User-agent: facebookexternalhit
 User-agent: Facebot
+User-agent: meta-externalfetcher
+User-agent: facebookcatalog
 User-agent: Twitterbot
 User-agent: LinkedInBot
 User-agent: WhatsApp
