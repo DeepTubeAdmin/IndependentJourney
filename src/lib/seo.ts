@@ -21,12 +21,14 @@ type PageMetaOptions = {
   path: string;
   /** True for pages that must never appear in search results. */
   noindex?: boolean;
+  /** Headline for social share cards, when it should differ from the search title. */
+  socialTitle?: string;
 };
 
 /** Social share image (1200x630), generated at build time into public/. */
 export const OG_IMAGE = `${SITE.url}/og-image.png`;
 
-export function pageMeta({ title, description, path, noindex = false }: PageMetaOptions): Metadata {
+export function pageMeta({ title, description, path, noindex = false, socialTitle }: PageMetaOptions): Metadata {
   const url = `${SITE.url}${path === '/' ? '' : path}`;
   const fullTitle = path === '/' ? title : `${title} | ${SITE.name}`;
   return {
@@ -39,12 +41,12 @@ export function pageMeta({ title, description, path, noindex = false }: PageMeta
       type: 'website',
       siteName: SITE.name,
       locale: 'en_US',
-      title: fullTitle,
+      title: socialTitle ?? fullTitle,
       description,
       url,
       images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: `${SITE.name}: ${SITE.tagline}` }],
     },
-    twitter: { card: 'summary_large_image', title: fullTitle, description, images: [OG_IMAGE] },
+    twitter: { card: 'summary_large_image', title: socialTitle ?? fullTitle, description, images: [OG_IMAGE] },
   } as Metadata;
 }
 

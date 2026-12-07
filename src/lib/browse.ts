@@ -238,12 +238,12 @@ const LABEL_OVERRIDES: Record<string, string> = {
   untested_embryos_ok: 'Open to untested embryos',
   international_ips_ok: 'Open to international parents',
   embryos_tested: 'Embryos genetically tested',
-  embryo_transfer_ok: 'Open to transferring embryos elsewhere',
+  embryo_transfer_ok: 'Open to transferring embryos',
   embryo_count_range: 'Number of embryos',
   genetic_material_source: 'Genetic material',
   reason_for_surrogacy: 'Why surrogacy',
   surrogate_location_pref: 'Surrogate location preference',
-  other_preferences: 'Other preferences',
+  other_preferences: "Fertility center's requirements",
 };
 
 /** Columns that are bookkeeping, never shown on a profile. */

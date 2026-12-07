@@ -101,3 +101,18 @@ end $$;
 
 rollback;
 select 'FREE ACCESS AND AGE RULES OK' as result;
+
+-- Migration 47: TBD is an allowed OB/GYN clearance answer and counts as answered.
+do $$
+declare gc uuid; was boolean;
+begin
+  select p.id, p.is_complete into gc, was from public.profiles p join public.surrogate_details sd on sd.id = p.id limit 1;
+  if gc is null then return; end if;
+  update public.surrogate_details set ob_cleared = 'tbd' where id = gc;
+  assert not ('ob_cleared' = any (public.profile_missing(gc))), 'TBD counts as an answer';
+  begin
+    update public.surrogate_details set ob_cleared = 'maybe' where id = gc;
+    assert false, 'unknown answers are refused';
+  exception when check_violation then null;
+  end;
+end $$;
