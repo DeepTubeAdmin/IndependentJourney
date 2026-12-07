@@ -22,9 +22,7 @@ import { isApp } from '@/lib/platform';
 
 export function generateMetadata() {
   return pageMeta({
-    title: `Find a Surrogate With or Without an Agency | ${SITE.name}`,
-    // What Facebook, iMessage and other share cards show as the headline.
-    socialTitle: `${SITE.name}: Surrogates and intended parents, meet directly`,
+    title: `Surrogates and Intended Parents, Meet Directly | ${SITE.name}`,
     description:
       `${SITE.tagline} Free profiles, verified members and direct messaging for independent (private) surrogacy journeys. No match fees.`,
     path: "/",
