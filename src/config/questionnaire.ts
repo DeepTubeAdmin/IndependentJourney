@@ -163,7 +163,7 @@ export const SURROGATE_STEPS: Step[] = [
       { key: 'reliable_transportation', table: 'surrogate_details', label: 'Reliable transportation to appointments?', type: 'yesno', boolean: true },
       { key: 'financially_stable', table: 'surrogate_details', label: 'Financially stable (not relying on compensation for basic needs)?', type: 'single', options: [...YES_NO_DISCUSS.slice(0, 2), PREFER_NOT] },
       { key: 'background_check', table: 'surrogate_details', label: 'Able to pass a background check?', type: 'single', required: true, options: YES_NO_DISCUSS },
-      { key: 'ob_cleared', table: 'surrogate_details', label: 'Do you have OB/GYN clearance for surrogacy?', type: 'single', required: true, options: [{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No' }], help: 'Shown on your profile. Answer Yes if your OB/GYN has cleared you to carry a surrogate pregnancy.', headlineTag: (v) => (v === 'yes' ? 'OB cleared' : null) },
+      { key: 'ob_cleared', table: 'surrogate_details', label: 'Do you have OB/GYN clearance for surrogacy?', type: 'single', required: true, options: [{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No' }, { value: 'tbd', label: 'TBD' }], help: 'Shown on your profile. Answer Yes if your OB/GYN has cleared you to carry a surrogate pregnancy, or TBD if you are still waiting to hear.', headlineTag: (v) => (v === 'yes' ? 'OB cleared' : null) },
     ],
   },
   {
@@ -221,7 +221,7 @@ export const IP_STEPS: Step[] = [
       { key: 'reason_for_surrogacy', table: 'ip_details', label: 'Why surrogacy?', type: 'single', options: [{ value: 'medical', label: 'Medical reasons' }, { value: 'same_sex_couple', label: 'Same-sex couple' }, { value: 'single_parent', label: 'Single parent by choice' }, { value: 'other', label: 'Other' }, PREFER_NOT] },
       { key: 'embryos_status', table: 'ip_details', label: 'Embryos', type: 'single', required: true, options: [{ value: 'created', label: 'Already created' }, { value: 'in_progress', label: 'In progress' }, { value: 'not_yet', label: 'Not yet' }], headlineTag: (v) => (v === 'created' ? 'Embryos ready' : v === 'in_progress' ? 'Embryos in progress' : null) },
       { key: 'embryos_tested', table: 'ip_details', label: 'Embryos are genetically tested?', type: 'single', required: true, options: [{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No' }, { value: 'discuss', label: 'Will discuss' }] },
-      { key: 'embryo_transfer_ok', table: 'ip_details', label: 'Willing to transfer embryos to a different location?', type: 'single', required: true, options: [{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No' }, { value: 'not_sure', label: 'Not sure' }], help: 'For example, shipping embryos to a clinic nearer the surrogate.' },
+      { key: 'embryo_transfer_ok', table: 'ip_details', label: 'Open to transferring embryos?', type: 'single', required: true, options: [{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No' }, { value: 'not_sure', label: 'Not sure' }], help: 'For example, shipping embryos to a clinic nearer the surrogate.' },
       { key: 'genetic_material_source', table: 'ip_details', label: 'Source of genetic material (general)', type: 'single', options: [{ value: 'own', label: 'Our own' }, { value: 'donor_egg', label: 'Donor egg' }, { value: 'donor_sperm', label: 'Donor sperm' }, { value: 'donor_both', label: 'Donor egg and sperm' }, PREFER_NOT] },
       { key: 'clinic_name', table: 'ip_details', label: 'Fertility clinic', type: 'text', required: true, placeholder: 'Clinic name, or "still choosing"' },
       { key: 'clinic_requires_covid_vaccine', table: 'ip_details', label: 'Does your fertility center require the surrogate to have the COVID vaccine?', type: 'single', required: true, options: [{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No' }, { value: 'not_sure', label: 'Not sure' }], help: 'Some clinics require it before a transfer. Choose Not sure if you have not asked yet.' },
@@ -239,7 +239,7 @@ export const IP_STEPS: Step[] = [
       { key: 'relationship_level', table: 'ip_details', label: 'Relationship you hope for', type: 'single', required: true, options: RELATIONSHIP_LEVEL, headlineTag: (v) => RELATIONSHIP_LEVEL.find((o) => o.value === v)?.label ?? null },
       { key: 'termination_comfort', table: 'ip_details', label: 'Views on termination for medical reasons', type: 'single', required: true, options: COMFORT },
       { key: 'reduction_comfort', table: 'ip_details', label: 'Views on selective reduction', type: 'single', options: COMFORT },
-      { key: 'other_preferences', table: 'ip_details', label: 'Anything else that matters to you (optional)', type: 'textarea', maxLength: 800, help: 'For example, pregnancy history, family situation or lifestyle. Shown on your profile so surrogates can see if you are a fit.' },
+      { key: 'other_preferences', table: 'ip_details', label: 'Fertility center\'s requirements (optional)', type: 'textarea', maxLength: 800, help: 'Anything your fertility center requires of a surrogate, for example age or BMI limits, pregnancy history or vaccines. Shown on your profile so surrogates can see if they are a fit.' },
     ],
   },
   {
