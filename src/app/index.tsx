@@ -23,7 +23,7 @@ import { isApp } from '@/lib/platform';
 export function generateMetadata() {
   return pageMeta({
     // Shown under the share image on Facebook and as the search-result title. Seth's wording.
-    title: 'Where surrogates and intended parents find each other. Independently or with an agency.',
+    title: 'Where surrogates and intended parents find each other.',
     description:
       `${SITE.tagline} Free profiles, verified members and direct messaging for independent (private) surrogacy journeys. No match fees.`,
     path: "/",
