@@ -30,7 +30,7 @@ const MEMBER_TABS: Tab[] = [
   { key: 'browse', label: 'Browse', href: '/browse', icon: 'browse', match: starts('/browse', '/profile') },
   { key: 'saved', label: 'Saved', href: '/saved', icon: 'saved', match: starts('/saved') },
   { key: 'messages', label: 'Messages', href: '/messages', icon: 'messages', match: starts('/messages') },
-  { key: 'me', label: 'Me', href: '/me', icon: 'me', match: starts('/me', '/settings', '/membership', '/my-profile', '/how-it-works', '/resources', '/terms', '/privacy', '/disclaimer', '/s') },
+  { key: 'me', label: 'Me', href: '/me', icon: 'me', match: starts('/me', '/settings', '/membership', '/my-profile', '/how-it-works', '/our-story', '/resources', '/terms', '/privacy', '/disclaimer', '/s') },
 ];
 const AGENCY_TABS: Tab[] = [
   { key: 'clients', label: 'Clients', href: '/agency', icon: 'clients', match: starts('/agency') },
@@ -39,7 +39,7 @@ const AGENCY_TABS: Tab[] = [
 const VISITOR_TABS: Tab[] = [
   { key: 'home', label: 'Home', href: '/', icon: 'home', match: (p) => p === '/' },
   { key: 'browse', label: 'Browse', href: '/browse', icon: 'browse', match: starts('/browse', '/profile', '/s') },
-  { key: 'about', label: 'About', href: '/how-it-works', icon: 'about', match: starts('/how-it-works', '/resources', '/terms', '/privacy', '/disclaimer') },
+  { key: 'about', label: 'About', href: '/how-it-works', icon: 'about', match: starts('/how-it-works', '/our-story', '/resources', '/terms', '/privacy', '/disclaimer') },
   { key: 'join', label: 'Join', href: '/join', icon: 'join', match: starts('/join', '/log-in', '/sign-up') },
 ];
 

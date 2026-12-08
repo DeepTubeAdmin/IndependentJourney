@@ -44,6 +44,7 @@ Each guide is written as questions and answers, lists its sources, and shows the
 - [Home](https://independentjourney.com/): what the site is, with a sample of current members.
 - [Browse](https://independentjourney.com/browse): surrogate and intended-parent profiles with filters.
 - [How it works](https://independentjourney.com/how-it-works): joining, profiles, verification and messaging.
+- [Our story](https://independentjourney.com/our-story): the two intended parents and the surrogate and husband who built the site after their own independent journey.
 - [Resources](https://independentjourney.com/resources): safety advice and all guides.
 - [Terms](https://independentjourney.com/terms), [Privacy](https://independentjourney.com/privacy), [Disclaimer](https://independentjourney.com/disclaimer)
 

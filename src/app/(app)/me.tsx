@@ -36,6 +36,7 @@ export default function Me() {
       ];
   const help: Item[] = [
     { label: 'How it works', onPress: go('/how-it-works') },
+    { label: 'Our story', onPress: go('/our-story') },
     { label: 'Resources', onPress: go('/resources') },
     { label: 'Contact support', help: SITE.supportEmail, onPress: () => Linking.openURL(`mailto:${SITE.supportEmail}`) },
   ];
