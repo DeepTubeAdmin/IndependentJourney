@@ -17,6 +17,7 @@ import { colors, fonts, space } from '@/lib/theme';
 const FOOTER_LINKS: { href: Href; label: string }[] = [
   { href: '/browse', label: 'Browse' },
   { href: '/how-it-works', label: 'How it works' },
+  { href: '/our-story', label: 'Our story' },
   { href: '/resources', label: 'Resources' },
   { href: '/surrogacy', label: 'Surrogacy laws by state' },
   { href: '/join', label: 'Join free' },
