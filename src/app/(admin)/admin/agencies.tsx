@@ -84,10 +84,16 @@ export default function Agencies() {
                 .filter(([k, v]) => !SKIP.has(k) && v !== null && v !== '' && !(Array.isArray(v) && v.length === 0))
                 .map(([k, v]) => <KV key={k} k={k.replace(/_/g, ' ')} v={Array.isArray(v) ? v.join(', ') : typeof v === 'boolean' ? (v ? 'Yes' : 'No') : String(v)} />)}
               <Text style={styles.sub}>Client profiles ({(detail.profiles ?? []).length})</Text>
+              {(detail.profiles ?? []).length === 0 ? <Text style={styles.note}>This agency has not posted any profiles yet.</Text> : null}
               {(detail.profiles ?? []).map((p: any) => (
-                <Text key={p.id} style={styles.note} onPress={() => router.push(`/admin/member/${p.id}`)}>
-                  {p.display_name || '(no name)'} · {p.role === 'surrogate' ? 'Surrogate' : 'Intended parents'} · {p.state || '—'} · {p.is_complete ? 'live' : 'incomplete'}
-                </Text>
+                <View key={p.id} style={styles.profileRow}>
+                  <Text style={styles.profileText}>
+                    {p.display_name || '(no name)'} · {p.role === 'surrogate' ? 'Surrogate' : 'Intended parents'} · {p.state || '—'} · {p.is_complete ? 'live' : 'incomplete'} · added {new Date(p.created_at).toLocaleDateString('en-US')}
+                  </Text>
+                  {/* The public page only exists while the profile is live. */}
+                  {p.is_complete && detail.status === 'approved' ? <Text style={styles.link} accessibilityRole="link" onPress={() => router.push(`/profile/${p.id}`)}>View profile</Text> : null}
+                  <Text style={styles.link} accessibilityRole="link" onPress={() => router.push(`/admin/member/${p.id}`)}>Admin details</Text>
+                </View>
               ))}
               <TextField label="Note to the agency (required for reject or suspend)" value={note} onChangeText={setNote} multiline placeholder="e.g. We could not find your agency at the website given." />
               <View style={styles.actions}>
@@ -108,6 +114,8 @@ export default function Agencies() {
 const styles = StyleSheet.create({
   note: { fontFamily: fonts.body, fontSize: 14, color: colors.textMuted, lineHeight: 21 },
   sub: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.text, marginTop: space.sm },
+  profileRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: space.md, rowGap: 4, paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: colors.border },
+  profileText: { fontFamily: fonts.body, fontSize: 14, color: colors.text, lineHeight: 21, flexGrow: 1, flexBasis: 260 },
   link: { fontFamily: fonts.bodyMedium, fontSize: 14, color: colors.secondary, textDecorationLine: 'underline' },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.sm },
 });
