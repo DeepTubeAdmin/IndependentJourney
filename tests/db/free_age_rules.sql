@@ -116,3 +116,24 @@ begin
   exception when check_violation then null;
   end;
 end $$;
+
+-- Migration 48: the "First child" highlight is removed without touching completeness.
+do $$
+declare pid uuid; was boolean; now_complete boolean;
+begin
+  select id into pid from public.profiles limit 1;
+  if pid is null then return; end if;
+  alter table public.profiles disable trigger user;
+  update public.profiles set headline_tags = array['First child', 'Open to twins'], is_complete = not is_complete where id = pid returning is_complete into was;
+  alter table public.profiles enable trigger user;
+  -- the migration's own statement
+  alter table public.profiles disable trigger user;
+  update public.profiles set headline_tags = array_remove(headline_tags, 'First child') where 'First child' = any (headline_tags);
+  alter table public.profiles enable trigger user;
+  select is_complete into now_complete from public.profiles where id = pid;
+  assert now_complete = was, 'complete status is left exactly as it was';
+  assert (select headline_tags from public.profiles where id = pid) = array['Open to twins'], 'only that highlight is removed';
+  alter table public.profiles disable trigger user;
+  update public.profiles set is_complete = not was where id = pid;
+  alter table public.profiles enable trigger user;
+end $$;
