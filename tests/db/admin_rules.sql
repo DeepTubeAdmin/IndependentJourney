@@ -151,3 +151,26 @@ end $$;
 
 select 'ADMIN RULES OK' as result;
 rollback;
+
+-- Migration 49: crash reports. Anyone may log one; only admins may read them.
+do $$
+declare n int;
+begin
+  perform set_config('request.jwt.claims', '{"role":"anon"}', true);
+  set local role anon;
+  perform public.log_client_error(repeat('x', 5000), 'stack', '/profile/abc', 'test');
+  begin
+    select count(*) into n from public.client_errors;
+    assert n = 0, 'visitors cannot read crash reports';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    perform * from public.admin_client_errors(10);
+    assert false, 'visitors cannot list crash reports';
+  exception when others then null;
+  end;
+  reset role;
+  select count(*) into n from public.client_errors where path = '/profile/abc' and length(message) = 1000;
+  assert n = 1, 'the crash is stored, with its text capped';
+  delete from public.client_errors;
+end $$;

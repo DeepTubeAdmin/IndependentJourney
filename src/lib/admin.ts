@@ -122,7 +122,10 @@ export type AgencyRow = {
   profile_count: number;
 };
 
+export type ClientErrorRow = { id: number; created_at: string; user_id: string | null; member: string; path: string; platform: string; message: string; stack: string };
+
 export const admin = {
+  listClientErrors: (limit: number) => rpc<ClientErrorRow[]>('admin_client_errors', { p_limit: limit }),
   amICandidate: () => rpc<boolean>('am_i_admin_candidate'),
   overview: () => rpc<Record<string, number>>('admin_overview'),
   stats: () => rpc<Record<string, any>>('admin_stats'),

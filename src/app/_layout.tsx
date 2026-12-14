@@ -9,6 +9,7 @@ import { Lora_600SemiBold } from '@expo-google-fonts/lora/600SemiBold';
 import { useFonts } from 'expo-font';
 import { router, Stack, type ErrorBoundaryProps } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -16,6 +17,7 @@ import { AppTabBar } from '@/components/AppTabBar';
 import { BetaWelcome } from '@/components/BetaWelcome';
 import { PushManager } from '@/components/PushManager';
 import { SessionProvider } from '@/lib/auth';
+import { supabase } from '@/lib/supabase';
 import { colors, fonts, space } from '@/lib/theme';
 import { isApp } from '@/lib/platform';
 
@@ -61,10 +63,19 @@ export default function RootLayout() {
 /** Shown instead of a blank screen if a page throws. Expo Router picks this up by name. */
 export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
   console.error(error);
+  // Tell us about it (once per crash), so it shows in Admin → Errors and can be fixed.
+  useEffect(() => {
+    const where = Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.pathname : '';
+    const device = Platform.OS === 'web' && typeof navigator !== 'undefined' ? navigator.userAgent : `${Platform.OS} app ${String(Platform.Version)}`;
+    supabase
+      ?.rpc('log_client_error', { p_message: String(error?.message ?? error), p_stack: String(error?.stack ?? ''), p_path: where, p_platform: device })
+      .then(() => undefined, () => undefined);
+  }, [error]);
   return (
     <View style={eb.page}>
       <Text style={eb.title}>Something went wrong</Text>
       <Text style={eb.text}>Sorry about that. Nothing you did caused it. Try again, or go back to the homepage.</Text>
+      <Text style={eb.detail} selectable>Details for support: {String(error?.message ?? error).slice(0, 200)}</Text>
       <View style={eb.row}>
         <Pressable onPress={retry} accessibilityRole="button" style={eb.btn}><Text style={eb.btnText}>Try again</Text></Pressable>
         <Pressable onPress={() => { if (Platform.OS === 'web') window.location.assign('/'); else router.replace('/'); }} accessibilityRole="button" style={[eb.btn, eb.btnSecondary]}><Text style={[eb.btnText, { color: colors.primary }]}>Homepage</Text></Pressable>
@@ -77,6 +88,7 @@ const eb = StyleSheet.create({
   page: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space.lg, gap: space.sm, backgroundColor: colors.background },
   title: { fontFamily: fonts.heading, fontSize: 26, color: colors.text, textAlign: 'center' },
   text: { fontFamily: fonts.body, fontSize: 16, color: colors.textMuted, textAlign: 'center', maxWidth: 420 },
+  detail: { fontFamily: fonts.body, fontSize: 12, color: colors.textSubtle, textAlign: 'center', maxWidth: 420 },
   row: { flexDirection: 'row', gap: space.sm, marginTop: space.sm },
   btn: { backgroundColor: colors.primary, paddingVertical: 12, paddingHorizontal: 20, borderRadius: 10 },
   btnSecondary: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.primary },
