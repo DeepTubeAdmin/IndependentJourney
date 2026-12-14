@@ -15,6 +15,7 @@ const LINKS = [
   { href: '/admin/messages', label: 'Messages' },
   { href: '/admin/reports', label: 'Reports' },
   { href: '/admin/flags', label: 'Flags' },
+  { href: '/admin/errors', label: 'Errors' },
   { href: '/admin/audit', label: 'Audit log' },
   { href: '/admin/settings', label: 'Settings' },
   { href: '/admin/security', label: 'Security' },
