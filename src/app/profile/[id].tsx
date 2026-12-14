@@ -291,11 +291,22 @@ export default function ProfilePage() {
       ) : null}
       {!isMine ? (
         <View style={styles.actions}>
-          {can !== 'same_role' && can !== 'agency_reply_only' ? <Button label="Message" disabled={can !== null && can !== 'ok' && can !== 'sign_in'} onPress={startMessage} /> : null}
+          {/* Always shown, so every member sees the same thing. Greyed out when messaging is not possible; the line below says why. */}
+          <Button label="Message" disabled={can !== null && can !== 'ok' && can !== 'sign_in' && can !== 'profile_incomplete'} onPress={startMessage} />
           <Button label={saved ? 'Saved ✓ (tap to remove)' : 'Save profile'} variant="secondary" onPress={toggleSave} />
         </View>
       ) : null}
-      {!isMine && can && can !== 'ok' ? <Text style={styles.note}>{CAN_MESSAGE_TEXT[can]}</Text> : null}
+      {!isMine && can && can !== 'ok' && !(can === 'profile_incomplete' && composing) ? <Text style={styles.note}>{CAN_MESSAGE_TEXT[can]}</Text> : null}
+      {!isMine && composing && can === 'profile_incomplete' ? (
+        <View style={styles.reportBox}>
+          <Text style={styles.wallTitle}>Finish your profile to send messages</Text>
+          <Text style={styles.note}>Everyone completes their own profile before writing to anyone, so {preview.display_name} can see who the message is from. It takes a few minutes, and you can come straight back here.</Text>
+          <View style={styles.actions}>
+            <Button label="Finish my profile" onPress={() => router.push('/home')} />
+            <Button label="Not now" variant="secondary" onPress={() => setComposing(false)} />
+          </View>
+        </View>
+      ) : null}
       {!isMine && composing && (can === 'ok' || can === 'sign_in') ? (
         <View style={styles.reportBox}>
           <TextField label={`Message to ${preview.display_name}`} value={draft} onChangeText={setDraft} multiline maxLength={4000} placeholder="Say hello: who you are, what drew you to this profile, and what you hope for. Leave out contact details for now." />
