@@ -60,6 +60,36 @@ export default function RootLayout() {
   );
 }
 
+/**
+ * Website only. Reloads the page (at most once a minute, so it can never loop)
+ * when a crash comes from an out-of-date tab: either a page file failed to
+ * load, or the site's main script has changed since this tab was opened.
+ */
+async function reloadIfSiteWasUpdated(message: string) {
+  if (Platform.OS !== 'web' || typeof window === 'undefined') return;
+  try {
+    const KEY = 'ij_reloaded_at';
+    const last = Number(window.sessionStorage.getItem(KEY) ?? 0);
+    if (Date.now() - last < 60_000) return;
+    let stale = /Loading module .* failed|AsyncRequireError|Requiring unknown module/i.test(message);
+    if (!stale) {
+      // The main script's file name changes with every update we publish.
+      const el = document.querySelector('script[src*="/_expo/static/js/web/entry-"]') as HTMLScriptElement | null;
+      if (el) {
+        const mine = new URL(el.src).pathname;
+        const html = await (await fetch('/', { cache: 'no-store' })).text();
+        const live: string[] = html.match(/\/_expo\/static\/js\/web\/entry-[^"']+\.js/g) ?? [];
+        stale = live.length > 0 && !live.includes(mine);
+      }
+    }
+    if (!stale) return;
+    window.sessionStorage.setItem(KEY, String(Date.now()));
+    window.location.reload();
+  } catch {
+    /* leave the error page showing */
+  }
+}
+
 /** Shown instead of a blank screen if a page throws. Expo Router picks this up by name. */
 export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
   console.error(error);
@@ -70,6 +100,10 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
     supabase
       ?.rpc('log_client_error', { p_message: String(error?.message ?? error), p_stack: String(error?.stack ?? ''), p_path: where, p_platform: device })
       .then(() => undefined, () => undefined);
+    // The most common cause on the website: the member's tab was opened before
+    // we published an update, so the page they just asked for no longer exists
+    // under its old file name. A fresh load fixes that, so do it for them.
+    void reloadIfSiteWasUpdated(String(error?.message ?? error));
   }, [error]);
   return (
     <View style={eb.page}>
