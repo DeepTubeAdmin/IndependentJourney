@@ -3,7 +3,7 @@
  * (verify, suspend, ban, flag). Every action asks for a short reason,
  * which goes into the audit log.
  */
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 
@@ -71,6 +71,13 @@ export default function MemberDetail() {
       ) : null}
 
       {msg ? <FormMessage kind={msg.kind} text={msg.text} /> : null}
+
+      <Panel title="Messages">
+        <Text style={styles.note}>See every message this member has sent or received, newest first. Opening the list is recorded in the audit log.</Text>
+        <View style={styles.actions}>
+          <Button label="View messages" variant="secondary" size="sm" onPress={() => router.push(`/admin/messages?member=${p.id}`)} />
+        </View>
+      </Panel>
 
       <Panel title="Actions">
         <TextField label="Reason (required, goes in the audit log)" value={reason} onChangeText={setReason} placeholder="e.g. ID checked by video call on Nov 12" />

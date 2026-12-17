@@ -24,7 +24,7 @@ export default function AdminMessages() {
   const [member, setMember] = useState(params.member ?? '');
   const [flagged, setFlagged] = useState(params.flagged === '1');
   const [applied, setApplied] = useState({ q: '', member: params.member ?? '', flagged: params.flagged === '1' });
-  const { data, error } = useAdminData(() => admin.searchMessages(applied.q, applied.member.trim() || null, applied.flagged), [applied]);
+  const { data, error } = useAdminData(() => admin.searchMessages(applied.q, applied.member.trim() || null, applied.flagged, applied.member.trim() ? 200 : 50), [applied]);
 
   return (
     <AdminShell title="Message review" intro="For safety and fraud prevention only. Each search and each conversation you open is recorded in the audit log.">
@@ -39,6 +39,7 @@ export default function AdminMessages() {
         <Button label="Search" size="sm" onPress={() => setApplied({ q, member, flagged })} />
       </View>
       {error ? <FormMessage kind="error" text={error} /> : null}
+      {applied.member.trim() ? <Text style={styles.note}>Showing messages sent and received by one member (up to the 200 newest). The “From → To” column shows who wrote each one.</Text> : null}
       <Table<AdminMessageRow>
         cols={[
           { key: 'when', label: 'When', flex: 1.2, render: (r) => new Date(r.created_at).toLocaleString() },
