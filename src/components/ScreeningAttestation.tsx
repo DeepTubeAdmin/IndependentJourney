@@ -10,12 +10,12 @@ import { Checkbox } from '@/components/form';
 import type { Role } from '@/lib/auth';
 
 export const SURROGATE_GUIDELINES = [
-  'I am 21 to 45 years old (preferred range)',
+  'I am at least 21 years old (ASRM prefers ages 21 to 45)',
   'I have had at least one full-term, uncomplicated pregnancy of my own',
   'I have had no more than 5 previous deliveries',
   'I have had no more than 3 C-sections',
   'I have a stable home life with good support',
-  'I am negative for HIV, hepatitis B and hepatitis C',
+  'I expect to pass a physical exam, infectious disease testing, drug screening and a mental health evaluation',
 ];
 
 export function ScreeningAttestation({ role, checked, onChange, error }: { role: Role; checked: boolean; onChange: (v: boolean) => void; error?: string }) {
