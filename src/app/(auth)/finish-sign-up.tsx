@@ -11,6 +11,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/components/Button';
 import { Checkbox, FormMessage, TextField } from '@/components/form';
 import { Screen } from '@/components/Screen';
+import { ScreeningAttestation } from '@/components/ScreeningAttestation';
 import { LEGAL_VERSION } from '@/config/settings';
 import { type Role, useSession } from '@/lib/auth';
 import { privateMeta } from '@/lib/seo';
@@ -30,6 +31,7 @@ export default function FinishSignUp() {
   const [ageOk, setAgeOk] = useState(false);
   const [termsOk, setTermsOk] = useState(false);
   const [individualOk, setIndividualOk] = useState(false);
+  const [screeningOk, setScreeningOk] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [serverError, setServerError] = useState('');
@@ -65,6 +67,7 @@ export default function FinishSignUp() {
     } else if (!ageOk) e.age = `Please confirm you are ${minAge} or older.`;
     if (!termsOk) e.terms = 'Please agree to continue.';
     if (!individualOk) e.individual = 'Please confirm to continue.';
+    if (!isAgency && !screeningOk) e.screening = 'Please confirm to continue.';
     setErrors(e);
     if (Object.keys(e).length || !role) return;
     setBusy(true);
@@ -117,6 +120,7 @@ export default function FinishSignUp() {
           ? 'I am authorized to act for this agency. We will only post profiles for clients who have given us written consent to be listed, and every profile we post will be labelled as an agency profile.'
           : 'I am an individual joining for my own journey. I am not an agency, broker, recruiter or business.'}
       />
+      {role && role !== 'agency' ? <ScreeningAttestation role={role} checked={screeningOk} onChange={setScreeningOk} error={errors.screening} /> : null}
       <Button label={busy ? 'Setting up…' : 'Finish creating my account'} onPress={submit} disabled={busy} />
       <Text style={styles.footer}>
         Changed your mind?{' '}
