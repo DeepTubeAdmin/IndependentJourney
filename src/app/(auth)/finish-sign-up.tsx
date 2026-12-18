@@ -64,7 +64,7 @@ export default function FinishSignUp() {
       if (!agencyName.trim()) e.agencyName = 'Enter your agency name.';
       if (!/^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(agencyWebsite.trim())) e.agencyWebsite = 'Enter your website, like www.youragency.com.';
       if (!contactName.trim()) e.contactName = 'Enter your name.';
-    } else if (!ageOk) e.age = `Please confirm you are ${minAge} or older.`;
+    } else if (role !== 'surrogate' && !ageOk) e.age = `Please confirm you are ${minAge} or older.`;
     if (!termsOk) e.terms = 'Please agree to continue.';
     if (!individualOk) e.individual = 'Please confirm to continue.';
     if (!isAgency && !screeningOk) e.screening = 'Please confirm to continue.';
@@ -96,6 +96,9 @@ export default function FinishSignUp() {
           <TextField label="Agency website" required value={agencyWebsite} onChangeText={setAgencyWebsite} error={errors.agencyWebsite} placeholder="https://www.youragency.com" autoCapitalize="none" keyboardType="url" maxLength={200} />
           <TextField label="Your name" required value={contactName} onChangeText={setContactName} error={errors.contactName} maxLength={80} />
         </>
+      ) : role === 'surrogate' ? (
+        // The ASRM attestation comes first and already covers age.
+        <ScreeningAttestation role={role} checked={screeningOk} onChange={setScreeningOk} error={errors.screening} />
       ) : (
         <Checkbox checked={ageOk} onChange={setAgeOk} error={errors.age} label={`I am ${minAge} years of age or older.`} />
       )}
@@ -120,7 +123,7 @@ export default function FinishSignUp() {
           ? 'I am authorized to act for this agency. We will only post profiles for clients who have given us written consent to be listed, and every profile we post will be labelled as an agency profile.'
           : 'I am an individual joining for my own journey. I am not an agency, broker, recruiter or business.'}
       />
-      {role && role !== 'agency' ? <ScreeningAttestation role={role} checked={screeningOk} onChange={setScreeningOk} error={errors.screening} /> : null}
+      {role === 'intended_parent' ? <ScreeningAttestation role={role} checked={screeningOk} onChange={setScreeningOk} error={errors.screening} /> : null}
       <Button label={busy ? 'Setting up…' : 'Finish creating my account'} onPress={submit} disabled={busy} />
       <Text style={styles.footer}>
         Changed your mind?{' '}

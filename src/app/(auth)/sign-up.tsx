@@ -65,7 +65,7 @@ export default function SignUp() {
       if (!individualOk) e.individual = 'Please confirm to continue.';
       return e;
     }
-    if (!ageOk) e.age = `Please confirm you are ${minAge} or older.`;
+    if (role !== 'surrogate' && !ageOk) e.age = `Please confirm you are ${minAge} or older.`;
     if (!termsOk) e.terms = 'Please agree to continue.';
     if (!individualOk) e.individual = 'Please confirm to continue.';
     if (!screeningOk) e.screening = 'Please confirm to continue.';
@@ -155,7 +155,9 @@ export default function SignUp() {
         autoComplete="new-password"
         textContentType="newPassword"
       />
-      {!isAgency ? <Checkbox checked={ageOk} onChange={setAgeOk} error={errors.age} label={`I am ${minAge} years of age or older.`} /> : null}
+      {/* Surrogates: the ASRM attestation comes first and already covers age, so there is no separate age box. */}
+      {!isAgency && role === 'surrogate' ? <ScreeningAttestation role={role} checked={screeningOk} onChange={setScreeningOk} error={errors.screening} /> : null}
+      {!isAgency && role !== 'surrogate' ? <Checkbox checked={ageOk} onChange={setAgeOk} error={errors.age} label={`I am ${minAge} years of age or older.`} /> : null}
       <Checkbox
         checked={termsOk}
         onChange={setTermsOk}
@@ -177,9 +179,9 @@ export default function SignUp() {
           ? 'I am authorized to act for this agency. We will only post profiles for clients who have given us written consent to be listed, and every profile we post will be labelled as an agency profile.'
           : 'I am an individual joining for my own journey. I am not an agency, broker, recruiter or business.'}
       />
-      {!isAgency ? <ScreeningAttestation role={role} checked={screeningOk} onChange={setScreeningOk} error={errors.screening} /> : null}
+      {!isAgency && role !== 'surrogate' ? <ScreeningAttestation role={role} checked={screeningOk} onChange={setScreeningOk} error={errors.screening} /> : null}
       <Button label={busy ? 'Creating your account…' : 'Create account'} onPress={submit} disabled={busy} />
-      <SocialButtons onBeforeStart={beforeSocial} ready={(isAgency || (ageOk && screeningOk)) && termsOk && individualOk} caption="Or, after ticking the boxes above, continue with" />
+      <SocialButtons onBeforeStart={beforeSocial} ready={(isAgency || ((ageOk || role === 'surrogate') && screeningOk)) && termsOk && individualOk} caption="Or, after ticking the boxes above, continue with" />
       <Text style={styles.footer}>
         Already have an account?{' '}
         <Link href="/log-in" style={styles.link}>
