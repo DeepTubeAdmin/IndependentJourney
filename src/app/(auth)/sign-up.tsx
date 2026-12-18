@@ -17,6 +17,7 @@ import { Button } from '@/components/Button';
 import { Checkbox, FormMessage, TextField } from '@/components/form';
 import { Screen } from '@/components/Screen';
 import { SocialButtons } from '@/components/SocialButtons';
+import { ScreeningAttestation } from '@/components/ScreeningAttestation';
 import { LEGAL_VERSION } from '@/config/settings';
 import { friendlyAuthError, type Role } from '@/lib/auth';
 import { rememberPendingSignup } from '@/lib/social';
@@ -48,6 +49,7 @@ export default function SignUp() {
   const [ageOk, setAgeOk] = useState(false);
   const [termsOk, setTermsOk] = useState(false);
   const [individualOk, setIndividualOk] = useState(false);
+  const [screeningOk, setScreeningOk] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [serverError, setServerError] = useState('');
@@ -66,6 +68,7 @@ export default function SignUp() {
     if (!ageOk) e.age = `Please confirm you are ${minAge} or older.`;
     if (!termsOk) e.terms = 'Please agree to continue.';
     if (!individualOk) e.individual = 'Please confirm to continue.';
+    if (!screeningOk) e.screening = 'Please confirm to continue.';
     return e;
   }
 
@@ -104,7 +107,7 @@ export default function SignUp() {
       options: {
         data: isAgency
           ? { role: 'agency', agency_name: agencyName.trim(), agency_website: agencyWebsite.trim(), contact_name: contactName.trim(), legal_version: LEGAL_VERSION }
-          : { role, attested_individual: true, attested_age: true, legal_version: LEGAL_VERSION },
+          : { role, attested_individual: true, attested_age: true, attested_screening: true, legal_version: LEGAL_VERSION },
         emailRedirectTo: typeof window !== 'undefined' ? `${window.location.origin}/welcome` : undefined,
       },
     });
@@ -174,8 +177,9 @@ export default function SignUp() {
           ? 'I am authorized to act for this agency. We will only post profiles for clients who have given us written consent to be listed, and every profile we post will be labelled as an agency profile.'
           : 'I am an individual joining for my own journey. I am not an agency, broker, recruiter or business.'}
       />
+      {!isAgency ? <ScreeningAttestation role={role} checked={screeningOk} onChange={setScreeningOk} error={errors.screening} /> : null}
       <Button label={busy ? 'Creating your account…' : 'Create account'} onPress={submit} disabled={busy} />
-      <SocialButtons onBeforeStart={beforeSocial} ready={(isAgency || ageOk) && termsOk && individualOk} caption="Or, after ticking the boxes above, continue with" />
+      <SocialButtons onBeforeStart={beforeSocial} ready={(isAgency || (ageOk && screeningOk)) && termsOk && individualOk} caption="Or, after ticking the boxes above, continue with" />
       <Text style={styles.footer}>
         Already have an account?{' '}
         <Link href="/log-in" style={styles.link}>
