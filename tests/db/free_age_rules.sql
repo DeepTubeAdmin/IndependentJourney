@@ -83,6 +83,21 @@ begin
   update public.app_settings set value = '"infinity"' where key = 'ob_cleared_required_from';
 end $$;
 
+-- Migration 50: the government assistance question is required only for surrogates who join after it was added,
+-- and an existing complete profile stays complete.
+do $$
+declare gc uuid := '00000000-0000-0000-0000-0000000000a1';
+begin
+  update public.app_settings set value = '"infinity"' where key = 'government_assistance_required_from';
+  assert not ('government_assistance' = any (public.profile_missing(gc))), 'earlier surrogates are not asked';
+  assert (select is_complete from public.profiles where id = gc), 'existing profile stays complete';
+  update public.app_settings set value = '"2000-01-01T00:00:00Z"' where key = 'government_assistance_required_from';
+  assert 'government_assistance' = any (public.profile_missing(gc)), 'new surrogates must answer';
+  update public.surrogate_details set government_assistance = 'discuss_later' where id = gc;
+  assert not ('government_assistance' = any (public.profile_missing(gc))), 'answered: no longer missing';
+  update public.app_settings set value = '"infinity"' where key = 'government_assistance_required_from';
+end $$;
+
 -- Migration 40: public state pages show two numbers per state and nothing else.
 do $$
 declare r record; base record;

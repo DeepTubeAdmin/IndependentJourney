@@ -223,6 +223,7 @@ const LABEL_OVERRIDES: Record<string, string> = {
   journey_types: 'Open to matching with',
   profile_type: 'Already works with an agency',
   background_check: 'Can pass a background check',
+  government_assistance: 'On government assistance or insurance',
   ob_cleared: 'OB clearance',
   clinic_cleared: 'Clinic clearance',
   clearance_clinic: 'Clinic',
