@@ -24,4 +24,6 @@ psql -q -d "$DB" -v ON_ERROR_STOP=1 -c "update public.app_settings set value = '
 # And for the OB/GYN clearance question (migration 46): required only for
 # surrogates who join later; free_age_rules.sql checks it.
 psql -q -d "$DB" -v ON_ERROR_STOP=1 -c "update public.app_settings set value = '\"infinity\"' where key = 'ob_cleared_required_from'"
+# And for the government assistance question (migration 50).
+psql -q -d "$DB" -v ON_ERROR_STOP=1 -c "update public.app_settings set value = '\"infinity\"' where key = 'government_assistance_required_from'"
 for t in tests/db/*_rules.sql; do psql -q -d "$DB" -v ON_ERROR_STOP=1 -f "$t"; done
