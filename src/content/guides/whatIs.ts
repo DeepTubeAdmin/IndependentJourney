@@ -53,7 +53,7 @@ export const WHAT_IS: Guide = {
     { kind: 'h2', text: 'What stays the same?' },
     {
       kind: 'p',
-      text: 'The safeguards. The American Society for Reproductive Medicine (ASRM) says every gestational carrier arrangement needs medical screening, a psychological evaluation of the carrier and her partner, counseling for the intended parents, a joint session, and independent legal counsel for each side. Private does not mean informal, and it does not mean skipping any of these.',
+      text: 'The safeguards. The American Society for Reproductive Medicine (ASRM) says every gestational carrier arrangement needs medical screening, a psychological evaluation of the carrier and her partner, counseling for the intended parents, a joint session, and independent legal counsel for each side. Going private does not let you skip any of them.',
     },
 
     { kind: 'h2', text: 'Is private surrogacy legal?' },
@@ -84,6 +84,8 @@ export const WHAT_IS: Guide = {
       kind: 'p',
       text: 'It tends to suit people who already know their surrogate or intended parents, who have done a journey before, who are organised and comfortable with direct conversations, or who cannot afford an agency fee. First-timers who want guidance, or anyone who would rather have a professional between the two sides, may prefer an agency.',
     },
+
+    { kind: 'story', text: 'We came to surrogacy after more than three years of trying, with three healthy embryos and a cancer diagnosis that meant Jenn could not carry a pregnancy. We went independent, met Kellea and Jake through a Facebook surrogacy group, and our baby was born in April 2026.' },
 
     { kind: 'h2', text: 'Where do you start?' },
     {

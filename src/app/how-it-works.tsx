@@ -1,5 +1,5 @@
 /** Plain-English walkthrough of the platform for both sides. */
-import { router } from 'expo-router';
+import { type Href, Link, router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
@@ -25,6 +25,15 @@ const STEPS = [
   { n: '5', title: 'Take the next step off the platform', body: 'We make introductions, nothing more. Your clinic handles medical screening, and reproductive attorneys for both sides draw up the agreement and manage any payments through escrow. Never send money to anyone you meet here.' },
 ];
 
+const GUIDES: [string, string][] = [
+  ['How to find a surrogate without an agency', '/resources/find-a-surrogate-without-an-agency'],
+  ['How to become an independent surrogate', '/resources/become-an-independent-surrogate'],
+  ['The first conversation: what to ask before you match', '/resources/first-conversation'],
+  ['After the match: the steps of an independent journey', '/resources/after-the-match'],
+  ['The legal steps of a surrogacy journey', '/resources/surrogacy-legal-steps'],
+  ['Surrogacy laws by state', '/surrogacy'],
+];
+
 export default function HowItWorks() {
   return (
     <Screen width={760} title="How it works" intro="A calm way for intended parents and gestational surrogates to find each other, whether you are going independent or working with an agency.">
@@ -41,6 +50,12 @@ export default function HowItWorks() {
         <Text style={styles.stepTitle} accessibilityRole="header" aria-level={2}>For agencies</Text>
         <Text style={styles.stepText}>Agencies can create an account too. An agency posts profiles for the surrogates and intended parents it represents, using the same questionnaire as everyone else, labelled with the agency’s name and a short agency card (states, services and typical fee ranges). Members who are interested write to those profiles, and the agency replies. An agency cannot send the first message to a member, so posting profiles is how an agency is found here. Agency accounts are free.</Text>
         <Button label="Apply as an agency" variant="secondary" onPress={() => router.push('/sign-up?role=agency')} />
+      </View>
+      <View style={styles.guides}>
+        <Text style={styles.stepTitle} accessibilityRole="header" aria-level={2}>Going independent? Start with these</Text>
+        {GUIDES.map(([label, path]) => (
+          <Link key={path} href={path as Href} style={styles.guideLink}>{label}</Link>
+        ))}
       </View>
       <View style={styles.cta}>
         <Button label="Join free" onPress={() => router.push('/join')} />
@@ -59,5 +74,7 @@ const styles = StyleSheet.create({
   stepTitle: { fontFamily: fonts.heading, fontSize: 20, color: colors.text },
   stepText: { fontFamily: fonts.body, fontSize: 15, lineHeight: 23, color: colors.textMuted },
   cta: { flexDirection: 'row', gap: space.sm, flexWrap: 'wrap' },
+  guides: { gap: space.sm },
+  guideLink: { fontFamily: fonts.body, fontSize: 15, lineHeight: 23, color: colors.primary, textDecorationLine: 'underline' },
   agencyBox: { gap: space.sm, backgroundColor: colors.surfaceSoft, borderRadius: radius.lg, padding: space.md, alignItems: 'flex-start' },
 });

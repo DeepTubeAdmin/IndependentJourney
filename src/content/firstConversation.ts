@@ -15,6 +15,8 @@ export type ArticleBlock =
   | { kind: 'h3'; text: string }
   | { kind: 'p'; text: string }
   | { kind: 'note'; text: string }
+  /** A first-hand note from the people who built the site (see Our Story). Only facts they have shared. */
+  | { kind: 'story'; text: string }
   | { kind: 'bullets'; items: string[] }
   | { kind: 'numbered'; items: string[] }
   | { kind: 'table'; header: string[]; rows: string[][] }

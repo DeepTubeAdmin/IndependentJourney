@@ -52,7 +52,7 @@ export const VERSUS: Guide = {
     { kind: 'h2', text: 'What stays the same either way?' },
     {
       kind: 'p',
-      text: 'The safeguards. The American Society for Reproductive Medicine (ASRM) says every gestational carrier arrangement needs medical screening, a psychological evaluation of the carrier and her partner, counseling for the intended parents, a joint session, and independent legal counsel for each side. An agency can organise those steps. It cannot replace them, and skipping them is not what independent means.',
+      text: 'The safeguards. The American Society for Reproductive Medicine (ASRM) says every gestational carrier arrangement needs medical screening, a psychological evaluation of the carrier and her partner, counseling for the intended parents, a joint session, and independent legal counsel for each side. An agency can book those steps for you. Going independent means you book them yourselves, not that you skip them.',
     },
 
     { kind: 'h2', text: 'What are the risks of going independent?' },
@@ -74,6 +74,8 @@ export const VERSUS: Guide = {
         'There is a middle route. Some agencies offer a reduced service to families who bring their own surrogate. The Bump reported one center charging $10,000 for that in 2022, against $25,000 for a full match.',
       ],
     },
+
+    { kind: 'story', text: 'Seth spent many hours comparing agencies with going independent before deciding we would look for a surrogate on our own. Jenn thought he was crazy. It worked for us, and it still took hours of video calls and medical clearances before the four of us met in person.' },
 
     { kind: 'h2', text: 'Can you look at both?' },
     {

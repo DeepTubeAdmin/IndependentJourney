@@ -16,6 +16,7 @@ import { Button } from '@/components/Button';
 import { ProfileCard } from '@/components/ProfileCard';
 import type { ArticleBlock } from '@/content/firstConversation';
 import { RELATED } from '@/content/guides/shared';
+import { STATE_DETAILS_REVIEWED, stateDetail } from '@/content/stateDetails';
 import { SOURCE_AAAA, SOURCE_ASRM, SOURCE_S360, STATE_LAWS, STATE_LAWS_REVIEWED, STATUS_LABEL, type StateLaw, stateBySlug } from '@/content/stateLaws';
 import { browseProfiles, placeLabel, profileTypeLabel, verifiedLabel, type PreviewRow } from '@/lib/browse';
 import { pageMeta } from '@/lib/seo';
@@ -59,8 +60,13 @@ function lawBlocks(s: StateLaw): ArticleBlock[] {
     { kind: 'bullets', items: s.s360 },
     { kind: 'h3', text: `What the ASRM legal group reports (${asrmDate})` },
     { kind: 'bullets', items: s.asrm },
+    ...detailBlocks(s),
     { kind: 'h2', text: `Which state’s law applies to my journey?` },
     { kind: 'p', text: `Usually the law of the state where the baby will be born, which is normally where the surrogate lives. If the surrogate lives in ${s.name}, ${s.name} law is likely to govern how the intended parents become the legal parents, wherever they live. Intended parents who live in ${s.name} and match with a surrogate elsewhere should also check how their home state recognises the parentage order.` },
+    { kind: 'story', text: 'Our surrogate lived one state away from us, so our own journey crossed a state line. If yours does too, ask your attorneys about both states before anyone signs anything.' },
+    { kind: 'h2', text: `Finding a surrogacy lawyer in ${s.name}` },
+    { kind: 'p', text: `You need a reproductive (fertility) attorney licensed in ${s.name}, and the surrogate and the intended parents each need their own. A family lawyer who does divorces is not the same thing. Ask how many gestational surrogacy agreements they have handled in the last year, whether they have obtained parentage orders in the county where the baby will likely be born, and what they charge as a flat fee for the contract and the court order.` },
+    { kind: 'p', text: `The Academy of Adoption & Assisted Reproduction Attorneys keeps a directory you can search by state. Your fertility clinic will usually know which ${s.name} attorneys it works with, and independent surrogates who have carried before are often the best referral of all.` },
     { kind: 'h2', text: `What should I do before matching in ${s.name}?` },
     {
       kind: 'numbered',
@@ -90,9 +96,22 @@ function lawBlocks(s: StateLaw): ArticleBlock[] {
       text: `Independent Journey is an introduction platform, not a law firm, and nothing on this page is legal advice. The points above report what two outside organisations have published; we have not independently verified them against ${s.name} statutes or court decisions, and they may be out of date or incomplete. Always confirm the current law with an attorney licensed in ${s.name}.`,
     },
     { kind: 'h2', text: 'Sources' },
-    { kind: 'sources', items: [SOURCE_S360, SOURCE_ASRM, SOURCE_AAAA] },
+    { kind: 'sources', items: [SOURCE_S360, SOURCE_ASRM, SOURCE_AAAA, ...(stateDetail(s.code)?.sources ?? [])] },
   );
   return blocks;
+}
+
+/** The extra detail for the states in src/content/stateDetails.ts, straight from the statute. */
+function detailBlocks(s: StateLaw): ArticleBlock[] {
+  const d = stateDetail(s.code);
+  if (!d) return [];
+  const out: ArticleBlock[] = [{ kind: 'h2', text: `${s.name} surrogacy law in more detail` }, { kind: 'p', text: d.law }];
+  if (d.surrogate) out.push({ kind: 'h3', text: `Who can be a surrogate in ${s.name}` }, { kind: 'bullets', items: d.surrogate });
+  if (d.parents) out.push({ kind: 'h3', text: 'Who can be an intended parent' }, { kind: 'bullets', items: d.parents });
+  if (d.agreement) out.push({ kind: 'h3', text: 'What the agreement needs' }, { kind: 'bullets', items: d.agreement });
+  if (d.extra) out.push(...d.extra);
+  out.push({ kind: 'p', text: `Checked against the sources listed at the bottom of this page in ${STATE_DETAILS_REVIEWED}. Laws change, so confirm with an attorney licensed in ${s.name}.` });
+  return out;
 }
 
 export default function StatePage() {

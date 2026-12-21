@@ -51,7 +51,7 @@ export const MATCHING_SITES: Guide = {
     },
     {
       kind: 'p',
-      text: 'That does not make an online match unsafe. It changes who arranges the screening. The fertility clinic still reviews the surrogate’s records and examines her, and the American Society for Reproductive Medicine (ASRM) calls for a psychological evaluation and independent legal counsel for each side in every arrangement, whoever introduced the parties. Without an agency, you book those steps yourselves, so book them early.',
+      text: 'An online match is not unsafe because of that. You just arrange the screening yourselves. The fertility clinic still reviews the surrogate’s records and examines her, and the American Society for Reproductive Medicine (ASRM) calls for a psychological evaluation and independent legal counsel for each side in every arrangement, whoever introduced the parties. Without an agency, you book those steps yourselves, so book them early.',
     },
 
     { kind: 'h2', text: 'What should you ask before joining a matching site?' },

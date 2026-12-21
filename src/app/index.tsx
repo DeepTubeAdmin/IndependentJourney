@@ -4,7 +4,7 @@
  * The profile row shows real members (both roles). While they load it shows
  * blank placeholder cards, never sample content.
  */
-import { Redirect, router, useLocalSearchParams } from 'expo-router';
+import { type Href, Link, Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 
@@ -22,8 +22,10 @@ import { isApp } from '@/lib/platform';
 
 export function generateMetadata() {
   return pageMeta({
-    // Shown under the share image on Facebook and as the search-result title. Seth's wording.
-    title: 'Where surrogates and intended parents find each other.',
+    // Search-result title, Seth's wording (2026-12-21). The share card on
+    // Facebook keeps his earlier headline through socialTitle.
+    title: 'Independent Surrogacy Matching Without an Agency',
+    socialTitle: 'Where surrogates and intended parents find each other.',
     description:
       `${SITE.tagline} Free profiles, verified members and direct messaging for independent (private) surrogacy journeys. No match fees.`,
     path: "/",
@@ -73,6 +75,19 @@ const FAQ: [string, string][] = [
     "Can surrogates message intended parents directly?",
     "Yes. Once a surrogate's profile is complete she can write to any intended parent, and intended parents can write to any surrogate the same way. Messaging is free for everyone.",
   ],
+];
+
+// Plain links (real <a href> tags) so search engines find the guides from the
+// homepage, which is the page Google trusts most on a new site.
+const GUIDES: [string, string][] = [
+  ["How to find a surrogate without an agency", "/resources/find-a-surrogate-without-an-agency"],
+  ["How to become an independent surrogate", "/resources/become-an-independent-surrogate"],
+  ["What independent surrogacy costs compared with an agency", "/resources/independent-surrogacy-cost"],
+  ["Independent surrogacy versus an agency", "/resources/independent-vs-agency-surrogacy"],
+  ["How to find intended parents as a surrogate", "/resources/how-to-find-intended-parents"],
+  ["What is a surrogate, and how does surrogacy work?", "/resources/what-is-a-surrogate"],
+  ["The independent surrogacy checklist", "/resources/independent-surrogacy-checklist"],
+  ["Surrogacy laws by state", "/surrogacy"],
 ];
 
 const STEPS = [
@@ -202,6 +217,21 @@ export default function Home() {
               <Text style={styles.stepBody}>{body}</Text>
             </View>
           ))}
+        </View>
+
+        <View style={styles.guides}>
+          <Text style={styles.h2} accessibilityRole="header" aria-level={2}>
+            Guides to surrogacy without an agency
+          </Text>
+          <Text style={styles.sectionNote}>
+            What we wish we had known when we went independent: the steps, the costs, the law in your state, and how to stay safe.
+          </Text>
+          <View style={styles.guideGrid}>
+            {GUIDES.map(([label, path]) => (
+              <Link key={path} href={path as Href} style={styles.guideLink}>{label}</Link>
+            ))}
+          </View>
+          <Link href="/resources" style={styles.allGuides}>All guides and resources</Link>
         </View>
 
         <View style={styles.faq}>
@@ -346,6 +376,23 @@ const styles = StyleSheet.create({
     lineHeight: 23,
     color: colors.textMuted,
   },
+  guides: { gap: space.sm, paddingBottom: space.xl, maxWidth: 980 },
+  guideGrid: { flexDirection: "row", flexWrap: "wrap", gap: space.sm },
+  guideLink: {
+    flexGrow: 1,
+    flexBasis: 280,
+    fontFamily: fonts.bodyMedium,
+    fontSize: 15,
+    lineHeight: 22,
+    color: colors.primary,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.md,
+    paddingHorizontal: space.md,
+    paddingVertical: 12,
+  },
+  allGuides: { fontFamily: fonts.body, fontSize: 15, color: colors.primary, textDecorationLine: "underline" },
   faq: { gap: space.md, paddingBottom: space.xl, maxWidth: 820 },
   faqItem: { gap: 4 },
   faqQ: { fontFamily: fonts.bodyBold, fontSize: 17, color: colors.text },

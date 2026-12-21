@@ -53,6 +53,8 @@ export const SURROGATE_MOTHER: Guide = {
       text: 'Progyny, a fertility-benefits company, puts it this way: you may consider surrogacy if you have experienced infertility, have a medical reason you cannot carry a pregnancy, are part of the LGBTQ+ community, or are planning to have a child as a single parent.',
     },
 
+    { kind: 'story', text: 'For us it was medical. After more than three years of trying, and while we were preparing for our second embryo transfer, Jenn was diagnosed with breast cancer and told she would not be able to carry a pregnancy. We still had three healthy embryos. Kellea carried our baby, who was born in April 2026.' },
+
     { kind: 'h2', text: 'How does surrogacy work, step by step?' },
     {
       kind: 'p',
