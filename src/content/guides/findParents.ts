@@ -23,6 +23,8 @@ export const FIND_PARENTS: Guide = {
       ],
     },
 
+    { kind: 'story', text: 'Kellea had planned to go through an agency and was waiting to hear back when she came across our post in a Facebook surrogacy group. Something in it felt right, so she wrote to us first. You do not have to wait to be chosen. If a family’s story speaks to you, send the message.' },
+
     { kind: 'h2', text: 'What should you settle before you look?' },
     {
       kind: 'bullets',
@@ -87,7 +89,7 @@ export const FIND_PARENTS: Guide = {
     },
     {
       kind: 'p',
-      text: 'Agreeing to match is not the legal agreement. The commitments on both sides are made in the contract your attorneys draft, so do not start medication, travel at your own cost or turn down other families on the strength of a promise.',
+      text: 'Saying yes to each other is not the legal agreement. The commitments on both sides are made in the contract your attorneys draft, so do not start medication, travel at your own cost or turn down other families on the strength of a promise.',
     },
 
     { kind: 'h2', text: 'What are the warning signs?' },

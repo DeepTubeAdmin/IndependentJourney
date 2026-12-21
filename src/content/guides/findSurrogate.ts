@@ -14,7 +14,7 @@ export const FIND_SURROGATE: Guide = {
     },
     {
       kind: 'p',
-      text: 'Independent does not mean informal. The medical screening, the psychological evaluation, the legal contract and the court steps are the same whether or not an agency is involved.',
+      text: 'None of the safety steps go away. The medical screening, the psychological evaluation, the legal contract and the court steps are the same whether or not an agency is involved.',
     },
 
     { kind: 'h2', text: 'Where do you find a surrogate on your own?' },
@@ -27,6 +27,8 @@ export const FIND_SURROGATE: Guide = {
         'Referrals. Fertility clinics and reproductive attorneys sometimes know surrogates who have completed a journey and want to do another.',
       ],
     },
+
+    { kind: 'story', text: 'We found our surrogate through a Facebook surrogacy group. Seth posted our story, and Kellea, who lived one state away, saw it while she was still waiting to hear back from agencies. She sent us a message. It worked, but it was luck, and it is the reason we built a place where surrogates and intended parents can look for each other on purpose.' },
 
     { kind: 'h2', text: 'Is there a free way to find a surrogate?' },
     {
@@ -54,11 +56,11 @@ export const FIND_SURROGATE: Guide = {
       text: 'Beyond eligibility, you are looking for agreement on the questions that end matches later: views on termination and selective reduction, how many embryos to transfer, how much contact everyone wants, compensation, and where she would deliver.',
     },
 
-    { kind: 'h2', text: 'What are the steps after you find someone?' },
+    { kind: 'h2', text: 'After you find someone: the steps, in order' },
     {
       kind: 'numbered',
       items: [
-        'Talk, more than once. Start with messages, then a video call. Cover the hard subjects early.',
+        'Talk, more than once. Start with messages, then video calls. Bring up termination, embryo count and money early, while it is still easy to walk away.',
         'Confirm identity. Meet on live video, and expect to confirm details through each other’s clinic or attorney. A Verified label on a profile means a photo ID was checked; it is not a background check and it does not replace your own checks.',
         'Each side hires a reproductive attorney licensed in the right state. ASRM says each party must have independent legal counsel.',
         'Clinic screening. The clinic reviews her records and examines her. ASRM requires a psychological evaluation of the surrogate and her partner, counseling for the intended parents, and a joint session before treatment.',
@@ -83,7 +85,7 @@ export const FIND_SURROGATE: Guide = {
     { kind: 'h2', text: 'What are the risks of going without an agency?' },
     {
       kind: 'p',
-      text: 'You are the coordinator, so the things an agency would catch are yours to catch. A surrogacy-center director quoted by The Bump put the main risk this way: if medical tests or legal agreements are not finished before the embryo transfer, the arrangement can fall apart. An attorney quoted in the same article advised staying cautiously optimistic until every clearance is complete.',
+      text: 'Without an agency, you are the coordinator, so anything an agency would have caught is now yours to catch. A surrogacy-center director quoted by The Bump put the main risk this way: if medical tests or legal agreements are not finished before the embryo transfer, the arrangement can fall apart. An attorney quoted in the same article advised staying cautiously optimistic until every clearance is complete.',
     },
     {
       kind: 'bullets',

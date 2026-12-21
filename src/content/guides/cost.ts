@@ -17,7 +17,7 @@ export const COST: Guide = {
     { kind: 'h2', text: 'What are the main costs?' },
     {
       kind: 'p',
-      text: 'The table shows what two independent publications and one agency have published. The ranges do not match each other, which is the honest picture: costs depend on the clinic, the state, the surrogate, and how many transfers are needed.',
+      text: 'The table shows what two independent publications and one agency have published. The ranges do not match each other, and that is normal: costs depend on the clinic, the state, the surrogate, and how many transfers are needed.',
     },
     {
       kind: 'table',
@@ -38,7 +38,7 @@ export const COST: Guide = {
     { kind: 'h2', text: 'What does going independent remove?' },
     {
       kind: 'p',
-      text: 'The agency fee. That is the one large line that disappears, and on the published figures above it is somewhere between $15,000 and $50,000. Axios notes that working with a surrogate you already know can eliminate fees, while bringing emotional and legal complexities of its own.',
+      text: 'The agency fee. It is the only large line that disappears, and on the published figures above it is somewhere between $15,000 and $50,000. Axios notes that working with a surrogate you already know can eliminate fees, while bringing emotional and legal complexities of its own.',
     },
     {
       kind: 'p',

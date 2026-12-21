@@ -188,7 +188,7 @@ export const STATE_LAWS: StateLaw[] = [
   st('OR', 'Oregon', 'statute', 'June 2024',
     ['Gestational agreements are regulated by a new statute and are enforceable, and compensation beyond costs is allowed.', 'Intended parents do not have to be married, and must pay for the surrogate’s own attorney.', 'The surrogate makes all decisions about her health and the pregnancy.'],
     ['Written before the new law: no statute, with surrogacy described as an accepted practice and pre-birth orders usually granted when one intended parent is genetically related.'],
-    'Oregon enacted a surrogacy statute in 2026. The ASRM overview for Oregon was last updated in June 2024, before that law, so rely on a current Oregon attorney for the details.'),
+    'Oregon passed a surrogacy statute in 2025 (Senate Bill 163), which applies to agreements signed on or after September 26, 2025. The ASRM overview for Oregon was last updated in June 2024, before that law, so rely on a current Oregon attorney for the details.'),
   st('PA', 'Pennsylvania', 'unaddressed', 'April 2024',
     ['State law does not address surrogacy agreements.', 'An adoption after the birth may be required, although court orders have been reported where both intended parents are genetic parents.'],
     ['No statute or published court decision permits or prohibits surrogacy.', 'Most counties grant pre-birth orders, with procedures that vary by county and judge.']),

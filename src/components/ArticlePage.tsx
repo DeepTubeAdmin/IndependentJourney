@@ -36,6 +36,14 @@ function Block({ block }: { block: ArticleBlock }) {
           <Text style={styles.noteText}>{block.text}</Text>
         </View>
       );
+    case 'story':
+      return (
+        <View style={styles.story}>
+          <Text style={styles.storyLabel}>From our own journey</Text>
+          <Text style={styles.storyText}>{block.text}</Text>
+          <Link href="/our-story" style={[styles.storySign, styles.link]}>Jenn, Seth, Kellea and Jake · read our story</Link>
+        </View>
+      );
     case 'bullets':
       return (
         <View style={styles.list}>
@@ -136,6 +144,10 @@ export function ArticlePage({ title, intro, blocks, reviewed, notice, children, 
 }
 
 const styles = StyleSheet.create({
+  story: { borderLeftWidth: 4, borderLeftColor: colors.accent, backgroundColor: colors.surface, borderRadius: radius.md, padding: space.md, gap: 6 },
+  storyLabel: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.secondary, textTransform: 'uppercase', letterSpacing: 0.5 },
+  storyText: { fontFamily: fonts.body, fontSize: 16, lineHeight: 25, color: colors.text, fontStyle: 'italic' },
+  storySign: { fontFamily: fonts.body, fontSize: 14 },
   article: { gap: space.sm },
   h2: { fontFamily: fonts.heading, fontSize: 24, lineHeight: 30, color: colors.text, marginTop: space.lg, marginBottom: 2 },
   h3: { fontFamily: fonts.heading, fontSize: 18, lineHeight: 24, color: colors.text, marginTop: space.sm },

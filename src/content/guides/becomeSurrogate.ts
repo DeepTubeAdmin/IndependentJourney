@@ -48,7 +48,7 @@ export const BECOME_SURROGATE: Guide = {
       text: 'It depends on your whole pregnancy history, not only on surrogacy journeys. ASRM’s recommendation is that a carrier should ideally have had no more than five previous deliveries in total, counting her own children, and no more than three by cesarean section. So someone with two children of her own and vaginal deliveries has more room than someone with four children or two cesareans. The clinic makes the decision after reviewing your records.',
     },
 
-    { kind: 'h2', text: 'What are the steps?' },
+    { kind: 'h2', text: 'The steps, from first message to transfer' },
     {
       kind: 'numbered',
       items: [
@@ -61,6 +61,8 @@ export const BECOME_SURROGATE: Guide = {
         'Escrow is funded, insurance is confirmed, and the medication cycle and embryo transfer follow.',
       ],
     },
+
+    { kind: 'story', text: 'Kellea and Jake decided together, as a family, to start a surrogacy journey. Kellea had worked in the adoption world and had always cared about the different ways people become parents. When we finally met in person, after hours of video calls and medical clearances, it was scarier than any first date. All four of us walked away knowing we had found our match.' },
 
     { kind: 'h2', text: 'How do I stay safe without an agency?' },
     {
