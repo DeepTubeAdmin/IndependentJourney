@@ -49,7 +49,7 @@ export function BetaWelcome() {
           <Text style={styles.eyebrow}>Just launched · beta</Text>
           <Text style={styles.title}>You found us early</Text>
           <Text style={styles.body}>
-            Independent Journey is brand new, and we are growing it one family at a time. It is free for surrogates and for intended parents.
+            Independent Journey is brand new, and we are growing it one family at a time. Surrogates always have free access. Intended parents can join and browse for free. Messaging is currently free for everyone.
           </Text>
           <Text style={styles.body}>
             Every profile created now makes it easier for the next surrogate or family to find their match. We would love for yours to be one of the first.

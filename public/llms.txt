@@ -1,14 +1,14 @@
 # Independent Journey
 
-> Independent Journey (https://independentjourney.com) is a free introduction platform where intended parents and gestational surrogates in the United States find each other directly, without a surrogacy agency or with one. Members write their own profiles; a member who already works with an agency says so on theirs.
+> Independent Journey (https://independentjourney.com) is an introduction platform where intended parents and gestational surrogates in the United States find each other directly, without a surrogacy agency or with one. Members write their own profiles; a member who already works with an agency says so on theirs.
 
-Last updated: November 2026.
+Last updated: December 2026.
 
 ## Key facts
 
 - What it is: a matching and messaging site for surrogacy. Members create a profile, browse, save profiles, and message each other directly.
 - Who it is for: intended parents (including single parents, LGBTQ+ parents and intended parents living outside the United States) and gestational surrogates living in the United States. Agencies cannot create accounts.
-- Price: free for everyone. No sign-up fee, no membership fee, no match fee and no outcome fee.
+- Price: Surrogates always have free access. Intended parents can create profiles and browse for free. During the founding member offer, messaging is currently free for both sides after profile completion. No match fee or outcome fee. See https://independentjourney.com/pricing for current terms.
 - What it is not: Independent Journey is not a surrogacy agency, a law firm, a medical provider or an escrow service. It does not give legal, medical, tax or financial advice, does not screen members medically, and does not handle money between members.
 - Safety: optional photo ID verification shown as a Verified label, email and phone checks, report and block tools, and a safety team. A Verified label confirms a photo ID was checked; it is not a background check. Members are responsible for verifying each other.
 - Terms used: "GC" means gestational carrier, another word for a gestational surrogate. "IP" means intended parent. "Independent surrogacy" (also called "private surrogacy", "indy surrogacy" or "self-matched surrogacy") means a journey arranged without an agency.
@@ -43,6 +43,9 @@ Each guide is written as questions and answers, lists its sources, and shows the
 
 - [Home](https://independentjourney.com/): what the site is, with a sample of current members.
 - [Browse](https://independentjourney.com/browse): surrogate and intended-parent profiles with filters.
+- [Find intended parents](https://independentjourney.com/find-intended-parents)
+- [Find a surrogate](https://independentjourney.com/find-a-surrogate)
+- [Pricing and messaging access](https://independentjourney.com/pricing)
 - [How it works](https://independentjourney.com/how-it-works): joining, profiles, verification and messaging.
 - [Our story](https://independentjourney.com/our-story): the two intended parents and the surrogate and husband who built the site after their own independent journey.
 - [Resources](https://independentjourney.com/resources): safety advice and all guides.

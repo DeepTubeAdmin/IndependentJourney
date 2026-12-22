@@ -1,3 +1,4 @@
+import { marketingEvent } from '@/lib/marketing';
 /**
  * Sign-up with email and password.
  *
@@ -116,6 +117,7 @@ export default function SignUp() {
       setServerError(friendlyAuthError(error.message));
       return;
     }
+    if (!isAgency) marketingEvent('signup_submitted');
     // With email confirmation on, there is no session yet: send them to check their inbox.
     router.replace({ pathname: '/verify-email', params: { email: email.trim().toLowerCase(), pending: data.session ? '0' : '1' } });
   }

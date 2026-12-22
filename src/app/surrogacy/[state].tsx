@@ -32,8 +32,8 @@ export function generateMetadata(_request: unknown, params: Record<string, strin
   if (!s) return pageMeta({ title: 'Surrogacy by State', description: 'Surrogacy law in brief for every state.', path: '/surrogacy' });
   return pageMeta({
     // Kept under about 70 characters with the site name, so search results show it whole.
-    title: `Surrogacy in ${s.code === 'DC' ? 'Washington, DC' : s.name}: Find a Surrogate`,
-    description: `Surrogates and intended parents in ${s.name} with live profiles on Independent Journey, free to browse and message, plus ${s.name} surrogacy law in brief. Not legal advice.`,
+    title: `Surrogacy in ${s.code === 'DC' ? 'Washington, DC' : s.name}: Match Directly`,
+    description: `Find a surrogate or intended parents in ${s.name}. Browse profiles for free, explore local resources and prepare questions about ${s.name} surrogacy law.`,
     path: `/surrogacy/${s.slug}`,
   });
 }
@@ -65,6 +65,7 @@ function lawBlocks(s: StateLaw): ArticleBlock[] {
     { kind: 'p', text: `Usually the law of the state where the baby will be born, which is normally where the surrogate lives. If the surrogate lives in ${s.name}, ${s.name} law is likely to govern how the intended parents become the legal parents, wherever they live. Intended parents who live in ${s.name} and match with a surrogate elsewhere should also check how their home state recognises the parentage order.` },
     { kind: 'story', text: 'Our surrogate lived one state away from us, so our own journey crossed a state line. If yours does too, ask your attorneys about both states before anyone signs anything.' },
     { kind: 'h2', text: `Finding a surrogacy lawyer in ${s.name}` },
+    ...(s.code === 'MN' ? [{ kind: 'sources' as const, items: [{ label: 'Minnesota attorney directory · Academy of Adoption & Assisted Reproduction Attorneys', url: 'https://adoptionart.org/adoption-attorney-minnesota/' }] }] : []),
     { kind: 'p', text: `You need a reproductive (fertility) attorney licensed in ${s.name}, and the surrogate and the intended parents each need their own. A family lawyer who does divorces is not the same thing. Ask how many gestational surrogacy agreements they have handled in the last year, whether they have obtained parentage orders in the county where the baby will likely be born, and what they charge as a flat fee for the contract and the court order.` },
     { kind: 'p', text: `The Academy of Adoption & Assisted Reproduction Attorneys keeps a directory you can search by state. Your fertility clinic will usually know which ${s.name} attorneys it works with, and independent surrogates who have carried before are often the best referral of all.` },
     { kind: 'h2', text: `What should I do before matching in ${s.name}?` },
@@ -90,7 +91,7 @@ function lawBlocks(s: StateLaw): ArticleBlock[] {
       ],
     },
     { kind: 'h2', text: 'Related guides' },
-    { kind: 'links', items: [RELATED.legal, RELATED.find, RELATED.become, RELATED.pay, RELATED.checklist] },
+    { kind: 'links', items: [RELATED.findParents, RELATED.find, RELATED.legal, RELATED.become, RELATED.pay, RELATED.checklist] },
     {
       kind: 'note',
       text: `Independent Journey is an introduction platform, not a law firm, and nothing on this page is legal advice. The points above report what two outside organisations have published; we have not independently verified them against ${s.name} statutes or court decisions, and they may be out of date or incomplete. Always confirm the current law with an attorney licensed in ${s.name}.`,
@@ -148,7 +149,7 @@ export default function StatePage() {
   const total = counts ? counts.surrogates + counts.intended_parents : 0;
   return (
     <ArticlePage
-      title={`Find a Surrogate in ${s.name}`}
+      title={`Find a surrogate or intended parents in ${s.name}`}
       intro={`Surrogates and intended parents in ${s.name} on Independent Journey, and ${s.name} surrogacy law in brief.`}
       blocks={lawBlocks(s)}
       reviewed={STATE_LAWS_REVIEWED}
@@ -173,9 +174,10 @@ export default function StatePage() {
             Browse surrogates and intended parents on Independent Journey.
           </Text>
         )}
-        <Text style={styles.cardSmall}>Free to join, browse and message. No match fees. The Browse button opens the list filtered to {s.name}.</Text>
+        <Text style={styles.cardSmall}>Joining and browsing are free. Surrogates always have free access. Messaging is currently free for everyone.</Text>
         <View style={styles.row}>
-          <Button label="Browse profiles" onPress={() => router.push(`/browse?state=${s.code}`)} />
+          <Link style={styles.link} href={`/browse?state=${s.code}&role=intended_parent`}>Find intended parents in {s.name}</Link>
+          <Link style={styles.link} href={`/browse?state=${s.code}&role=surrogate`}>Find a surrogate in {s.name}</Link>
           <Button label="Join free" variant="secondary" onPress={() => router.push('/join')} />
         </View>
         <Link href="/how-it-works" style={styles.link}>How Independent Journey works</Link>
@@ -186,7 +188,8 @@ export default function StatePage() {
         empty={`No surrogate in ${s.name} has a live profile yet. Surrogates in nearby states are often open to matching across state lines.`}
         rows={surrogates}
         loaded={counts !== null}
-        more={{ label: `See all surrogates in ${s.name}`, href: `/browse?state=${s.code}` }}
+        role="surrogate"
+        more={{ label: `See all surrogates in ${s.name}`, href: `/browse?state=${s.code}&role=surrogate` }}
       />
       <StateProfiles
         title={`Intended parents in ${s.name}`}
@@ -194,6 +197,7 @@ export default function StatePage() {
         empty={`No intended parents in ${s.name} have a live profile yet. Many intended parents are open to a surrogate in another state.`}
         rows={parents}
         loaded={counts !== null}
+        role="intended_parent"
         more={{ label: `See all intended parents in ${s.name}`, href: `/browse?state=${s.code}&role=intended_parent` }}
       />
     </ArticlePage>
@@ -201,7 +205,7 @@ export default function StatePage() {
 }
 
 /** Up to SHOWN live profile cards from one state, under a plain heading that names the state. */
-function StateProfiles({ title, text, empty, rows, loaded, more }: { title: string; text: string; empty: string; rows: PreviewRow[]; loaded: boolean; more: { label: string; href: string } }) {
+function StateProfiles({ title, text, empty, rows, loaded, more, role }: { role: PreviewRow['role']; title: string; text: string; empty: string; rows: PreviewRow[]; loaded: boolean; more: { label: string; href: string } }) {
   return (
     <View style={styles.section}>
       <Text style={styles.sectionTitle} accessibilityRole="header" aria-level={2}>
@@ -227,7 +231,7 @@ function StateProfiles({ title, text, empty, rows, loaded, more }: { title: stri
           ))}
         </View>
       ) : null}
-      <Link href={more.href as never} style={styles.link}>{rows.length > 0 ? more.label : 'Browse profiles in every state'}</Link>
+      <Link href={(rows.length ? more.href : `/browse?role=${role}`) as never} style={styles.link}>{rows.length > 0 ? more.label : 'Browse profiles in every state'}</Link>
     </View>
   );
 }

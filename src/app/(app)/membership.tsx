@@ -46,7 +46,7 @@ export default function MembershipPage() {
   if (!profile) return null;
   if (profile.role === 'surrogate') {
     return (
-      <Screen width={640} title="Your access" intro="Independent Journey is free for everyone. There is nothing to pay.">
+      <Screen width={640} title="Your access" intro="Messaging is currently free for everyone. There is nothing to pay.">
         <Button label="Back to home" variant="secondary" onPress={() => router.replace('/home')} />
       </Screen>
     );
@@ -55,7 +55,7 @@ export default function MembershipPage() {
   // Everything is free (migration 38): no price, no checkout, nothing to renew.
   if (!m || m.free) {
     return (
-      <Screen width={640} title="Your access" intro="Independent Journey is free for everyone. There is nothing to pay.">
+      <Screen width={640} title="Your access" intro="Messaging is currently free for everyone. There is nothing to pay.">
         <View style={styles.card}>
           <Text style={styles.cardTitle}>{m ? 'You have full access' : 'Checking…'}</Text>
           <Text style={styles.item}>• Full surrogate profiles with every photo and answer</Text>

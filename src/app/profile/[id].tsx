@@ -1,3 +1,4 @@
+import { marketingEvent } from '@/lib/marketing';
 /**
  * One member's page. The database says whether the viewer gets the limited
  * preview or the full profile; this screen shows the right one and explains
@@ -165,6 +166,7 @@ export default function ProfilePage() {
     const r = await sendMessageAs(fromId, id, draft.trim());
     setSending(false);
     if (r.error) return setMsg({ kind: 'error', text: r.error });
+    marketingEvent('profile_message_sent');
     clearDraft(id);
     if (r.status === 'locked') setMsg({ kind: 'info', text: `Delivered. ${preview!.display_name} will see your message the next time they have access to their messages.` });
     router.push(`/messages/${r.conversationId}`);
@@ -221,7 +223,7 @@ export default function ProfilePage() {
             <Text style={styles.wallText}>
               {!session
                 ? guest && guest.limit > 0
-                  ? 'Join free in a minute to keep reading full profiles. Independent Journey is free for everyone.'
+                  ? 'Join free in a minute to keep reading full profiles. Joining and browsing are free.'
                   : 'Members read full profiles. Joining is free for everyone and takes a minute.'
                 : isIpViewer
                   ? 'Full surrogate profiles are not open on your account right now. Open your access page to see why.'

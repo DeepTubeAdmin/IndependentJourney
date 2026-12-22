@@ -29,7 +29,7 @@ export const SITE = {
   url: 'https://independentjourney.com',
   // Where members, visitors and the app stores' reviewers can reach us.
   supportEmail: 'support@independentjourney.com',
-  tagline: 'Surrogates and intended parents, meet directly. Free to join, with or without an agency.',
+  tagline: 'Free profiles and browsing for both sides. Always free for surrogates.',
 } as const;
 
 /**

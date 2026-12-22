@@ -5,7 +5,6 @@
 import { Link, router, useNavigation, usePathname } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
 import { Logo } from '@/components/Logo';
@@ -18,6 +17,7 @@ import { isApp } from '@/lib/platform';
 const NAV = [
   { href: '/browse', label: 'Browse' },
   { href: '/how-it-works', label: 'How it works' },
+  { href: '/pricing', label: 'Pricing' },
   { href: '/resources', label: 'Resources' },
 ] as const;
 
@@ -30,7 +30,6 @@ export function SiteHeader() {
   const path = usePathname();
   // Unread messages: a dot on the account button and a count next to "Messages".
   const unread = useUnread(open);
-  const insets = useSafeAreaInsets();
   const navigation = useNavigation();
   // In the phone apps the bottom bar does the navigating, so the top bar is
   // just a Back arrow and the name. No buttons here: Join, Log in and the

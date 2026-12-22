@@ -85,7 +85,7 @@ export const FINANCIAL_HELP: Guide = {
     },
     {
       kind: 'p',
-      text: 'Independent Journey is one way to do the first of these. It is free for intended parents and for surrogates, with no match fee.',
+      text: 'Independent Journey is one way to do the first of these. Profiles and browsing are free, with no match fee.',
     },
 
     { kind: 'h2', text: 'Related guides' },

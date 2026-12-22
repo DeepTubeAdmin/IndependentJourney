@@ -110,7 +110,7 @@ export const SURROGATE_MOTHER: Guide = {
     },
     {
       kind: 'p',
-      text: 'Independent Journey is a free place to do the finding. Surrogates and intended parents create profiles, browse and message each other directly.',
+      text: 'Independent Journey offers free profiles and browsing. Surrogates and intended parents create profiles, browse and message each other directly.',
     },
 
     { kind: 'h2', text: 'Related guides' },

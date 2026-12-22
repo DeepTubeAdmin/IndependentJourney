@@ -44,6 +44,9 @@ export const FIRST_CONVERSATION: ArticleBlock[] = [
     text: 'This guide is a conversation checklist, not a script and not advice. You will not get through all of it in one call, and you should not try. Pick the sections that matter most to you, write down the answers, and bring the rest to a second call. Your attorneys and clinic will turn what you agree on into a contract and a treatment plan.',
   },
 
+  { kind: 'h2', text: 'How can I start the conversation?' },
+  { kind: 'p', text: 'An illustrative first message from a surrogate might be “I saw that you hope to stay in touch after the birth. I’d love to hear what you imagine that looking like.” It gives the other person a specific, low-pressure question.' },
+  { kind: 'p', text: 'An intended parent could reply “We’d love to send photos and updates if that feels comfortable. What would you prefer?” This leaves room for both people to decide together.' },
   { kind: 'h2', text: 'Setting up the call' },
   {
     kind: 'p',

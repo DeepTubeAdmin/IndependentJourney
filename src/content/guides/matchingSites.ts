@@ -3,11 +3,32 @@ import { CLOSING_NOTE, type Guide, RELATED, SRC } from './shared';
 export const MATCHING_SITES: Guide = {
   slug: 'surrogate-matching-websites',
   title: 'Surrogate Matching Websites: How They Work and How to Compare Them',
-  seoTitle: 'Surrogate Matching Websites Compared',
+  seoTitle: 'Surrogate Matching Websites Compared: Fees & Messaging',
   intro: 'The kinds of websites where intended parents and surrogates find each other, what each kind does and does not check, and the questions to ask before you join one.',
   description:
-    'Surrogate websites compared: agencies, matching platforms, classifieds and social media groups. What each checks, what to ask before joining, and how to stay safe.',
+    'Compare Independent Journey, Matching Day, MySurrogateMom, FindSurrogate and Surrogacy Place. See who can browse and what to check before messaging.',
   blocks: [
+    { kind: 'h2', text: 'Which matching site fits your search?' },
+    { kind: 'p', text: 'Independent Journey publishes this comparison and is one of the services listed. We checked public descriptions on December 22, 2026. Features can change. Confirm current terms for your role before paying.' },
+    {
+      kind: 'table',
+      header: ['Website', 'Who you can meet', 'Access and messaging'],
+      rows: [
+        ['FindSurrogate', 'Parents, surrogates and agencies', 'Private matching. Check your role’s plan for full profile access and messaging.'],
+        ['Independent Journey', 'US surrogates and intended parents worldwide', 'Free profiles and browsing. Messaging is currently free after profile completion. Always free for surrogates. Optional photo ID check.'],
+        ['Matching Day', 'Intended parents sharing their stories', 'Surrogates can read parent profiles for free without an account. Check parent listing terms.'],
+        ['MySurrogateMom', 'Surrogates and parents in the US and Canada', 'Advertises free connections. Its terms also describe unlimited messaging with premium access. Confirm free limits before joining.'],
+        ['Surrogacy Place', 'US surrogates and US or international parents', 'Members choose whom to contact. Check current messaging fees before committing.'],
+      ],
+    },
+    { kind: 'links', items: [{ label: 'Independent Journey pricing and profile access', path: '/pricing' }] },
+    { kind: 'sources', items: [
+      { label: 'FindSurrogate • how matching works', url: 'https://findsurrogate.com/' },
+      { label: 'Matching Day • intended parent profiles', url: 'https://matchingday.com/' },
+      { label: 'MySurrogateMom • joining', url: 'https://www.mysurrogatemom.com/' },
+      { label: 'MySurrogateMom • premium terms', url: 'https://www.mysurrogatemom.com/terms-and-conditions/' },
+      { label: 'Surrogacy Place • who can participate', url: 'https://surrogacyplace.com/about/' },
+    ] },
     { kind: 'h2', text: 'What kinds of surrogate websites are there?' },
     {
       kind: 'p',
@@ -99,7 +120,7 @@ export const MATCHING_SITES: Guide = {
     { kind: 'h2', text: 'Where does Independent Journey fit?' },
     {
       kind: 'p',
-      text: 'Independent Journey is a matching platform, and a free alternative to surrogate classifieds. It is free for intended parents and for surrogates, with no membership fee and no match fee. Visitors can look at profiles before joining. Members create a profile, browse surrogate profiles and intended-parent profiles with filters, save the ones they like and message each other directly. Members write their own profiles, and a member who already works with an agency says so on theirs.',
+      text: 'Independent Journey offers free profiles and browsing with no match fee. Messaging is currently free for both sides. Visitors can look at profiles before joining. Members create a profile, browse surrogate profiles and intended-parent profiles with filters, save the ones they like and message each other directly. Members write their own profiles, and a member who already works with an agency says so on theirs.',
     },
     {
       kind: 'p',
