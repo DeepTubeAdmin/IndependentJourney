@@ -6,6 +6,7 @@
 import { Link } from 'expo-router';
 import { StyleSheet, Text } from 'react-native';
 
+import { Budget, JourneyPlanner } from '@/components/JourneyTools';
 import { ArticlePage } from '@/components/ArticlePage';
 import { type Guide, GUIDE_NOTICE, GUIDES_REVIEWED } from '@/content/guides/shared';
 import { pageMeta } from '@/lib/seo';
@@ -23,6 +24,15 @@ export function GuidePage({ guide }: { guide: Guide }) {
         From the people behind Independent Journey: two intended parents and the surrogate and husband who carried for them, after our own independent journey.{' '}
         <Link href="/our-story" style={styles.link}>Read our story</Link>
       </Text>
+      <Text style={styles.byline}>
+        <Link href="/find-intended-parents" style={styles.link}>Find intended parents</Link>
+        {'  ·  '}
+        <Link href="/find-a-surrogate" style={styles.link}>Find a surrogate</Link>
+        {'  ·  '}
+        <Link href="/pricing" style={styles.link}>Current pricing</Link>
+      </Text>
+      {guide.slug === 'independent-surrogacy-cost' && <Budget />}
+      {guide.slug === 'independent-surrogacy-checklist' && <JourneyPlanner />}
     </ArticlePage>
   );
 }

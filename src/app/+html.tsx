@@ -25,7 +25,7 @@ const STRUCTURED_DATA = {
       url: SITE_URL,
       logo: `${SITE_URL}/logo-512.png`,
       description:
-        'An introduction platform for intended parents and gestational surrogates planning an independent, agency-free surrogacy journey in the United States.',
+        'Independent surrogacy matching for US gestational surrogates and intended parents worldwide. Profiles and browsing are free. Surrogates always have free access.',
       areaServed: 'US',
     },
     {
@@ -33,6 +33,7 @@ const STRUCTURED_DATA = {
       '@id': `${SITE_URL}/#website`,
       url: SITE_URL,
       name: 'Independent Journey',
+      description: 'Find a gestational surrogate or intended parents, browse profiles for free and connect directly.',
       publisher: { '@id': `${SITE_URL}/#organization` },
       inLanguage: 'en-US',
     },

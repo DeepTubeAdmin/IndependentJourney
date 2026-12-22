@@ -5,7 +5,7 @@
  * Filters never include protected characteristics.
  */
 import { Link, router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
@@ -26,7 +26,7 @@ export function generateMetadata() {
   return pageMeta({
     title: 'Surrogate and Intended Parent Profiles',
     description:
-      'Browse surrogate profiles and intended-parent profiles online. Filter by state, age, timeline and preferences. Free for everyone.',
+      'Browse surrogate profiles and intended-parent profiles online. Filter by state, age, timeline and preferences. Join and browse free.',
     path: '/browse',
   });
 }
@@ -39,28 +39,24 @@ const AGE_BANDS: Record<string, [number, number | undefined]> = { '21_29': [21, 
 const COMFORT = [{ value: 'comfortable', label: 'Comfortable' }, { value: 'to_discuss', label: 'To discuss' }, { value: 'not_comfortable', label: 'Not comfortable' }];
 
 export default function Browse() {
+  const { state: stateParam, role: roleParam } = useLocalSearchParams<{ state?: string; role?: string }>();
+  const startState = typeof stateParam === 'string' && /^[A-Za-z]{2}$/.test(stateParam) ? stateParam.toUpperCase() : undefined;
+  const startRole = roleParam === 'surrogate' || roleParam === 'intended_parent' ? roleParam : null;
+  return <BrowseResults key={`${startRole}:${startState}`} startRole={startRole} startState={startState} />;
+}
+
+function BrowseResults({ startRole, startState }: { startRole: PreviewRow['role'] | null; startState?: string }) {
   const { session, profile, agency, loading } = useSession();
   const anon = !loading && !session;
   const isAgency = Boolean(agency) && !profile;
   // Everyone signed in can browse both sides (Seth, 15 Nov 2026). Members start
   // on the other side; agencies start on surrogates. The toggle switches.
-  const [sideChoice, setSideChoice] = useState<'surrogate' | 'intended_parent' | null>(null);
-  const otherSide: 'surrogate' | 'intended_parent' | null = profile?.role === 'surrogate' ? 'intended_parent' : profile?.role === 'intended_parent' ? 'surrogate' : null;
-  const lookingFor: 'surrogate' | 'intended_parent' | null = sideChoice ?? otherSide ?? (isAgency ? 'surrogate' : null);
+  const [sideChoice, setSideChoice] = useState<PreviewRow['role'] | null>(startRole);
+  const otherSide = profile?.role === 'surrogate' ? 'intended_parent' : profile?.role === 'intended_parent' ? 'surrogate' : null;
+  const lookingFor = sideChoice ?? otherSide ?? (isAgency ? 'surrogate' : null);
   const sameSide = Boolean(profile) && lookingFor === profile?.role;
-
-  // State pages link here with ?state=TX so the list opens on that state.
-  const { state: stateParam, role: roleParam } = useLocalSearchParams<{ state?: string; role?: string }>();
-  const startState = typeof stateParam === 'string' && /^[A-Za-z]{2}$/.test(stateParam) ? stateParam.toUpperCase() : undefined;
-  const [filters, setFilters] = useState<BrowseFilters>({});
-  useEffect(() => {
-    if (startState) setFilters((f) => (f.state ? f : { ...f, state: startState }));
-  }, [startState]);
-  // ...and with &role=intended_parent (or surrogate) to open on that side.
-  const startRole = roleParam === 'surrogate' || roleParam === 'intended_parent' ? roleParam : null;
-  useEffect(() => {
-    if (startRole) setSideChoice((c) => c ?? startRole);
-  }, [startRole]);
+  const [filters, setFilters] = useState<BrowseFilters>(() => startState ? { state: startState } : {});
+  const request = useRef(0);
   const [startMonths, setStartMonths] = useState<string | null>(null);
   const [ageBand, setAgeBand] = useState<string | null>(null);
   const [rows, setRows] = useState<PreviewRow[]>([]);
@@ -85,17 +81,24 @@ export default function Browse() {
   const myPoint = profile?.approx_lat != null && profile?.approx_lng != null ? { lat: profile.approx_lat, lng: profile.approx_lng } : null;
 
   async function load(offset = 0) {
+    const current = ++request.current;
     setBusy(true);
+    if (!offset) setRows([]);
     // The map wants everyone at once; the list pages.
     // Signed-in people see one side at a time, chosen with the toggle.
     const data = await browseProfiles(lookingFor ? { ...filters, role: lookingFor } : filters, view === 'map' ? 200 : PAGE, offset);
+    if (request.current !== current) return;
     setRows((r) => (offset === 0 ? data : [...r, ...data]));
     setMore(view === 'list' && data.length === PAGE);
     setBusy(false);
   }
 
   useEffect(() => {
-    if (!loading) load(0);
+    if (loading) return;
+    let cancelled = false;
+    // Coalesce navigation and session changes before requesting a new page.
+    void Promise.resolve().then(() => { if (!cancelled) return load(0); });
+    return () => { cancelled = true; };
   }, [loading, filters, view, session?.user.id, lookingFor]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Setting a filter back to "any" drops its key, so Clear and the count stay honest.
@@ -137,10 +140,10 @@ export default function Browse() {
     <Screen
       width={1200}
       footer
-      title={anon ? 'A glimpse of who is here' : lookingFor === 'surrogate' ? 'Surrogates' : 'Intended parents'}
+      title={loading || !lookingFor ? 'Browse surrogates and intended parents' : lookingFor === 'surrogate' ? 'Surrogates' : 'Intended parents'}
       intro={
-        anon
-          ? 'A first look at our members. Join free to read full profiles and get in touch.'
+        !session
+          ? 'Preview profiles as a guest. Join free to read full profiles, filter results and save favorites.'
           : isAgency
             ? 'Browse both sides. Open a profile to write to them on behalf of one of your client profiles.'
           : sameSide
@@ -150,7 +153,14 @@ export default function Browse() {
             : 'You can read every intended parent’s full profile. Complete your own profile to start conversations.'
       }
     >
-      {!anon ? (
+      {!session && (
+        <View style={styles.filterBar}>
+          <Link href="/find-intended-parents" style={styles.aboutLink}>Find intended parents</Link>
+          <Link href="/find-a-surrogate" style={styles.aboutLink}>Find a surrogate</Link>
+          {filters.state && <Button label="All states" variant="secondary" size="sm" onPress={() => setFilters({})} />}
+        </View>
+      )}
+      {session ? (
         <View style={styles.filterBar}>
           <Button label="Surrogates" variant={lookingFor === 'surrogate' ? 'primary' : 'secondary'} size="sm" onPress={() => switchSide('surrogate')} />
           <Button label="Intended parents" variant={lookingFor === 'intended_parent' ? 'primary' : 'secondary'} size="sm" onPress={() => switchSide('intended_parent')} />
@@ -278,12 +288,12 @@ export default function Browse() {
       )}
 
       {busy ? <Text style={styles.note}>Loading…</Text> : null}
-      {!busy && rows.length === 0 ? <Text style={styles.note}>{anon ? 'No profiles yet. Join free to be the first.' : 'No profiles match yet. Try fewer filters, or check back soon.'}</Text> : null}
+      {!busy && rows.length === 0 ? <Text style={styles.note}>{anon ? 'No previews here right now. Try a broader search or check back soon.' : 'No profiles match yet. Try fewer filters, or check back soon.'}</Text> : null}
 
       {anon ? (
         <View style={styles.wall}>
           <Text style={styles.wallTitle}>See everyone</Text>
-          <Text style={styles.wallText}>This is a first look. Join free to read full profiles and send messages. Independent Journey is free for everyone.</Text>
+          <Text style={styles.wallText}>This is a first look. Join free to read full profiles. Messaging is currently free after profile completion.</Text>
           <View style={styles.wallRow}>
             <Button label="Join free" onPress={() => router.push('/join')} />
             <Button label="Log in" variant="secondary" onPress={() => router.push('/log-in')} />
@@ -297,10 +307,10 @@ export default function Browse() {
             About these profiles
           </Text>
           <Text style={styles.aboutText}>
-            Independent Journey is a free place to find a surrogate, or intended parents, online. Every card on this page is a member’s own profile, written by the surrogate or the intended parents themselves. It works like surrogate classifieds, with full profiles in place of short ads.
+            Browse for free to find a surrogate or intended parents online. Every card on this page is a member’s own profile, written by the surrogate or the intended parents themselves. It works like surrogate classifieds, with full profiles in place of short ads.
           </Text>
           <Text style={styles.aboutText}>
-            Join free to read full profiles, filter by state, timeline and preferences, and message members directly. There is no membership fee and no match fee. We are an introduction platform, not an agency: your fertility clinic and your own attorneys still do the screening and the legal work.
+            Complete your profile to send direct messages. Surrogates always have free access. See our <Link href="/pricing" style={styles.aboutLink}>current pricing</Link>. We are an introduction platform, not an agency: your fertility clinic and your own attorneys still do the screening and the legal work.
           </Text>
           <Text style={styles.aboutText}>
             New to this? Read{' '}

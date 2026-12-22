@@ -3,10 +3,10 @@ import { CLOSING_NOTE, type Guide, RELATED, SRC } from './shared';
 export const COST: Guide = {
   slug: 'independent-surrogacy-cost',
   title: 'What Independent Surrogacy Costs Compared With an Agency',
-  seoTitle: 'Independent Surrogacy Cost vs. an Agency',
+  seoTitle: 'Independent Surrogacy Cost Calculator & Guide',
   intro: 'The main costs of a surrogacy journey, which of them an independent match removes, and which stay the same.',
   description:
-    'Published cost ranges for surrogacy in the United States, with sources: agency fees, surrogate compensation, legal, medical and insurance, and what going independent changes.',
+    'Estimate independent surrogacy costs in US dollars with your own quotes. Compare an agency fee and review published ranges for legal, medical and travel expenses.',
   blocks: [
     { kind: 'h2', text: 'How much does surrogacy cost in the United States?' },
     {
@@ -79,7 +79,7 @@ export const COST: Guide = {
     { kind: 'h2', text: 'What does Independent Journey cost?' },
     {
       kind: 'p',
-      text: 'Nothing. Profiles, browsing and messaging are free for intended parents and surrogates, and we charge no match fee. We do not handle money between members.',
+      text: 'Profiles and browsing are free. Surrogates always have free access. Messaging is currently free for intended parents too. There is no match fee. We do not handle money between members.',
     },
 
     { kind: 'h2', text: 'Related guides' },

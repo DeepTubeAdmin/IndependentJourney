@@ -77,7 +77,7 @@ export const LGBTQ: Guide = {
     { kind: 'h2', text: 'How do you find a surrogate who wants to carry for an LGBTQ+ family?' },
     {
       kind: 'p',
-      text: 'Ask early and directly. Many surrogates actively want to help a family that could not exist otherwise, and it is better for everyone to know before the first call. On Independent Journey, surrogates say on their profile whether they are open to LGBTQ+ parents and to single parents, and intended parents can filter for it. It is free to join, browse and message.',
+      text: 'Ask early and directly. Many surrogates actively want to help a family that could not exist otherwise, and it is better for everyone to know before the first call. On Independent Journey, surrogates say on their profile whether they are open to LGBTQ+ parents and to single parents, and intended parents can filter for it. Joining and browsing are free. Messaging is currently free for both sides.',
     },
     {
       kind: 'p',

@@ -2,6 +2,7 @@
  * Final step: shows whether the profile is complete and what's missing.
  * Completeness itself is computed by the database (compute_profile_complete).
  */
+import { marketingEvent } from '@/lib/marketing';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -29,6 +30,11 @@ export function ReviewStep({ profile, profileId, managed, refresh, href, header,
     loadPhotos(profileId).then((p) => setPhotoCount(p.length));
     profileMissing(profileId).then(setServerMissing);
   }, [session, profileId, profile.role, managed]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const signedIn = Boolean(session);
+  useEffect(() => {
+    if (signedIn && !managed && profile.is_complete) marketingEvent('complete_profile_reviewed');
+  }, [signedIn, managed, profile.is_complete]);
 
   if (!session) return null;
   const steps = stepsFor(profile.role, managed);

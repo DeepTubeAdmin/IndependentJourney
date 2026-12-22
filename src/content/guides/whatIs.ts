@@ -90,7 +90,7 @@ export const WHAT_IS: Guide = {
     { kind: 'h2', text: 'Where do you start?' },
     {
       kind: 'p',
-      text: 'By finding each other. Independent Journey is a free matching platform where intended parents and surrogates create profiles, browse and message directly. Every profile is written by the member, and anyone who already works with an agency says so on theirs.',
+      text: 'By finding each other. Independent Journey is a matching platform with free profiles and browsing where intended parents and surrogates create profiles, browse and message directly. Every profile is written by the member, and anyone who already works with an agency says so on theirs.',
     },
 
     { kind: 'h2', text: 'Related guides' },

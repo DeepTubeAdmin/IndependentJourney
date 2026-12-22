@@ -18,14 +18,19 @@ export function generateMetadata() {
 }
 
 const STEPS = [
-  { n: '1', title: 'Create a free profile', body: 'Independent Journey is free for surrogates and for intended parents. Everyone answers the same thoughtful questions about their journey, timeline and preferences.' },
+  { n: '1', title: 'Create a free profile', body: 'Profiles and browsing are free for both sides. Everything is always free for surrogates. Everyone answers the same thoughtful questions about their journey, timeline and preferences.' },
   { n: '2', title: 'Browse, save and compare', body: 'Browse by state or distance, see who is recently active, and save profiles to come back to. Verified members are clearly labelled; so are those who have not verified yet.' },
-  { n: '3', title: 'Send a message', body: 'When a profile feels right, write to them here. Anyone can message once their own profile is complete. Messages are scanned for scam patterns, and you can block or report anyone at any time.' },
+  { n: '3', title: 'Send a message', body: 'When a profile feels right, write to them here. Messaging is currently free for both sides after completing a profile. Messages are scanned for scam patterns, and you can block or report anyone at any time.' },
   { n: '4', title: 'Get to know each other', body: 'Talk about expectations, timeline, relationship level and compensation. When you are both comfortable, verify each other the old-fashioned way: a video call with photo ID, and a conversation with each other’s clinic or attorney.' },
   { n: '5', title: 'Take the next step off the platform', body: 'We make introductions, nothing more. Your clinic handles medical screening, and reproductive attorneys for both sides draw up the agreement and manage any payments through escrow. Never send money to anyone you meet here.' },
 ];
 
 const GUIDES: [string, string][] = [
+  ['Find intended parents', '/find-intended-parents'],
+  ['Find a surrogate', '/find-a-surrogate'],
+  ['Pricing and messaging access', '/pricing'],
+  ['How to find intended parents as a surrogate', '/resources/how-to-find-intended-parents'],
+  ['Compare surrogate matching websites', '/resources/surrogate-matching-websites'],
   ['How to find a surrogate without an agency', '/resources/find-a-surrogate-without-an-agency'],
   ['How to become an independent surrogate', '/resources/become-an-independent-surrogate'],
   ['The first conversation: what to ask before you match', '/resources/first-conversation'],

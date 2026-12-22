@@ -2,7 +2,7 @@
  * Step 0 of sign-up: choose a role. Every account type is free.
  */
 import { Link, router } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text } from 'react-native';
 
 import { Screen } from '@/components/Screen';
 import { colors, fonts, radius, space } from '@/lib/theme';
@@ -12,7 +12,7 @@ export function generateMetadata() {
   return pageMeta({
     title: 'Join Free',
     description:
-      'Create a free Independent Journey profile. Free for surrogates and intended parents: full profiles, messaging and identity verification, with no match fees.',
+      'Create a free Independent Journey profile. Browse for free, connect directly and pay no match fees. Always free for surrogates.',
     path: '/join',
   });
 }
@@ -22,12 +22,12 @@ export default function Join() {
     <Screen title="Join Independent Journey" intro="Tell us who you are so we can set up the right account. You can't change this later, so pick carefully.">
       <RoleCard
         title="I'm a surrogate"
-        body="Free. Build a profile and connect with intended parents on your terms. You must be 21 or older."
+        body="Always free. Build a profile and connect with intended parents on your terms. You must be 21 or older."
         onPress={() => router.push({ pathname: '/sign-up', params: { role: 'surrogate' } })}
       />
       <RoleCard
         title="We're intended parents"
-        body="Free. Build a profile, read full surrogate profiles and message the ones who feel right. You must be 18 or older."
+        body="Create a profile and browse for free. Messaging is currently free too. You must be 18 or older."
         onPress={() => router.push({ pathname: '/sign-up', params: { role: 'intended_parent' } })}
       />
       <Text style={styles.footer}>

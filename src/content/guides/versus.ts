@@ -80,7 +80,7 @@ export const VERSUS: Guide = {
     { kind: 'h2', text: 'Can you look at both?' },
     {
       kind: 'p',
-      text: 'Yes. Nothing stops you from talking to an agency while you look on your own. Independent Journey is free to join, browse and message, and a member who already works with an agency says so on their profile, so you can meet people on either route before you commit to one.',
+      text: 'Yes. Nothing stops you from talking to an agency while you look on your own. Independent Journey is free to join and browse, and a member who already works with an agency says so on their profile, so you can meet people on either route before you commit to one.',
     },
 
     { kind: 'h2', text: 'Related guides' },

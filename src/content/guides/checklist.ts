@@ -2,7 +2,7 @@ import { CLOSING_NOTE, type Guide, RELATED, SRC } from './shared';
 
 export const CHECKLIST: Guide = {
   slug: 'independent-surrogacy-checklist',
-  title: 'The Independent Surrogacy Checklist',
+  title: 'Independent Surrogacy Checklist & Journey Planner',
   intro: 'Everything an agency would normally keep track of, in the order it happens, for intended parents and surrogates managing a private journey themselves.',
   description:
     'An independent (private) surrogacy checklist in order: before you match, screening, attorneys and contract, escrow and insurance, transfer, pregnancy and parentage.',

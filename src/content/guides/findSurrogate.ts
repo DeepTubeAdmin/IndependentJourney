@@ -33,7 +33,7 @@ export const FIND_SURROGATE: Guide = {
     { kind: 'h2', text: 'Is there a free way to find a surrogate?' },
     {
       kind: 'p',
-      text: 'Yes. Looking does not have to cost anything. Asking people you know is free, social media groups are free, and Independent Journey is free for intended parents and for surrogates: no sign-up fee, no membership fee and no match fee. What cannot be free is everything after the match. The clinic, the two attorneys, insurance, and the surrogate’s compensation or expenses still have to be paid.',
+      text: 'Yes. Looking does not have to cost anything. Asking people you know is free, social media groups are free, and Independent Journey offers free profiles and browsing with no match fee. Messaging is currently free for everyone. What cannot be free is everything after the match. The clinic, the two attorneys, insurance, and the surrogate’s compensation or expenses still have to be paid.',
     },
 
     { kind: 'h2', text: 'Can a surrogate carry without being paid?' },

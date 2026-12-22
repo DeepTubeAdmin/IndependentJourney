@@ -17,7 +17,7 @@ import { STATE_LAWS } from "@/content/stateLaws";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ProfileCard } from "@/components/ProfileCard";
 import { featuredProfiles, placeLabel, profileTypeLabel, verifiedLabel, type PreviewRow } from "@/lib/browse";
-import { SITE } from "@/config/settings";
+
 import { useSession } from "@/lib/auth";
 import { pageMeta } from "@/lib/seo";
 import { colors, fonts, radius, space } from "@/lib/theme";
@@ -25,12 +25,10 @@ import { isApp } from '@/lib/platform';
 
 export function generateMetadata() {
   return pageMeta({
-    // Search-result title, Seth's wording (2026-12-21). The share card on
-    // Facebook keeps his earlier headline through socialTitle.
-    title: 'Independent Surrogacy Matching Without an Agency',
-    socialTitle: 'Where surrogates and intended parents find each other.',
+    title: 'Independent Surrogacy Matching | Find Surrogates & Parents',
+    socialTitle: 'Independent Journey | Find surrogates and intended parents',
     description:
-      `${SITE.tagline} Free profiles, verified members and direct messaging for independent (private) surrogacy journeys. No match fees.`,
+      'Find gestational surrogates and intended parents without an agency. Create a profile and browse for free. Connect directly, with no match fees.',
     path: "/",
   });
 }
@@ -48,7 +46,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "How much does it cost?",
-    "Nothing. Independent Journey is free for surrogates and for intended parents. Creating a profile, reading full profiles, messaging and identity verification are all free. There are no match fees and no fees tied to a pregnancy or birth.",
+    "Surrogates always have free access. Intended parents can create a profile and browse for free. Messaging is currently free for both sides. Optional identity verification is free. There are no match fees and no fees tied to a pregnancy or birth.",
   ],
   [
     "How do I know a profile is real?",
@@ -60,7 +58,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "Can surrogates message intended parents directly?",
-    "Yes. Once a surrogate's profile is complete she can write to any intended parent, and intended parents can write to any surrogate the same way. Messaging is free for everyone.",
+    "Yes. Once a surrogate's profile is complete she can write to any intended parent, and intended parents can write to any surrogate the same way. Messaging is currently free for everyone.",
   ],
 ];
 
@@ -93,9 +91,9 @@ const STEPS = [
 ];
 
 const BENEFITS: { title: string; note: string; icon: 'heart' | 'shield' | 'chat' }[] = [
-  { title: 'Free for everyone', note: 'No match fees, ever', icon: 'heart' },
-  { title: 'Optional photo ID check', note: 'Verified members are labelled', icon: 'shield' },
-  { title: 'Direct messaging', note: 'Safety team reviews messages', icon: 'chat' },
+  { title: 'Free to Join & Browse', note: 'Always free for surrogates', icon: 'heart' },
+  { title: 'Connect on Your Terms', note: 'Choose who to contact', icon: 'shield' },
+  { title: 'Direct Messaging', note: 'Talk after completing your profile', icon: 'chat' },
 ];
 
 function BenefitIcon({ name }: { name: 'heart' | 'shield' | 'chat' }) {
@@ -173,15 +171,16 @@ export default function Home() {
                 <Text style={styles.headlineAccent}>Start your journey.</Text>
               </Text>
               <Text style={styles.lead}>
-                Meet gestational surrogates and intended parents directly. Browse profiles and start conversations for free.
+                Meet gestational surrogates and intended parents directly. Create your free profile, explore potential matches and connect on your own terms.
               </Text>
               <View style={styles.ctaRow}>
                 <Button label="I'm a surrogate" onPress={() => router.push('/sign-up?role=surrogate')} />
                 <Button label="We're intended parents" variant="secondary" onPress={() => router.push('/sign-up?role=intended_parent')} />
               </View>
               <View style={styles.soonPill}>
-                <Text style={styles.soonText}>Now open · free for everyone</Text>
+                <Text style={styles.soonText}>Founding member offer · Messaging is currently free for everyone.</Text>
               </View>
+              <Link href="/pricing" style={styles.textLink}>See what’s included</Link>
             </View>
           )}
           <View style={styles.heroPhoto}>
@@ -222,6 +221,10 @@ export default function Home() {
           <Link href="/browse" style={styles.textLink}>Browse all profiles</Link>
         </View>
 
+        <View style={styles.ctaRow}>
+          <Link href="/find-intended-parents" style={styles.textLink}>Find intended parents</Link>
+          <Link href="/find-a-surrogate" style={styles.textLink}>Find a surrogate</Link>
+        </View>
         <View style={styles.cardGrid}>
           {loadingFeatured
             ? [0, 1, 2, 3].map((i) => <View key={i} style={styles.cardPlaceholder} accessibilityLabel="Loading profiles" />)
@@ -299,7 +302,7 @@ export default function Home() {
           <Text style={[styles.h2, styles.joinTitle]} accessibilityRole="header" aria-level={2}>
             Ready to take the first step?
           </Text>
-          <Text style={styles.joinNote}>Free for surrogates and intended parents.</Text>
+          <Text style={styles.joinNote}>Always free for surrogates. Free to join and browse for intended parents.</Text>
           <Button label="Join free" variant="secondary" onPress={() => router.push('/join')} />
         </View>
 

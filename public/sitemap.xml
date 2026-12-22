@@ -78,4 +78,7 @@
   <url><loc>https://independentjourney.com/terms</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://independentjourney.com/privacy</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://independentjourney.com/disclaimer</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://independentjourney.com/find-intended-parents</loc></url>
+  <url><loc>https://independentjourney.com/find-a-surrogate</loc></url>
+  <url><loc>https://independentjourney.com/pricing</loc></url>
 </urlset>
