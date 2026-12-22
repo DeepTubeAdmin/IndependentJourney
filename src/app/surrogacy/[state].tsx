@@ -186,7 +186,7 @@ export default function StatePage() {
         empty={`No surrogate in ${s.name} has a live profile yet. Surrogates in nearby states are often open to matching across state lines.`}
         rows={surrogates}
         loaded={counts !== null}
-        more={{ label: `See all surrogates in ${s.name}`, href: `/browse?state=${s.code}` }}
+        more={{ label: `See all surrogates in ${s.name}`, href: `/browse?state=${s.code}&role=surrogate` }}
       />
       <StateProfiles
         title={`Intended parents in ${s.name}`}

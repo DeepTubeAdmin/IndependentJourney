@@ -5,7 +5,7 @@
  * Filters never include protected characteristics.
  */
 import { Link, router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
@@ -38,28 +38,25 @@ const AGE_BANDS: Record<string, [number, number | undefined]> = { '21_29': [21, 
 const COMFORT = [{ value: 'comfortable', label: 'Comfortable' }, { value: 'to_discuss', label: 'To discuss' }, { value: 'not_comfortable', label: 'Not comfortable' }];
 
 export default function Browse() {
+  const { state, role } = useLocalSearchParams<{ state?: string; role?: string }>();
+  const startState = typeof state === 'string' && /^[A-Za-z]{2}$/.test(state) ? state.toUpperCase() : undefined;
+  const startRole = role === 'surrogate' || role === 'intended_parent' ? role : null;
+  // Apply landing-page filters before the first request, including on back/forward navigation.
+  return <Directory key={`${startState}-${startRole}`} startState={startState} startRole={startRole} />;
+}
+
+function Directory({ startState, startRole }: { startState?: string; startRole: 'surrogate' | 'intended_parent' | null }) {
   const { session, profile, agency, loading } = useSession();
   const anon = !loading && !session;
   const isAgency = Boolean(agency) && !profile;
   // Everyone signed in can browse both sides (Seth, 15 Nov 2026). Members start
   // on the other side; agencies start on surrogates. The toggle switches.
-  const [sideChoice, setSideChoice] = useState<'surrogate' | 'intended_parent' | null>(null);
+  const [sideChoice, setSideChoice] = useState<'surrogate' | 'intended_parent' | null>(startRole);
   const otherSide: 'surrogate' | 'intended_parent' | null = profile?.role === 'surrogate' ? 'intended_parent' : profile?.role === 'intended_parent' ? 'surrogate' : null;
   const lookingFor: 'surrogate' | 'intended_parent' | null = sideChoice ?? otherSide ?? (isAgency ? 'surrogate' : null);
   const sameSide = Boolean(profile) && lookingFor === profile?.role;
 
-  // State pages link here with ?state=TX so the list opens on that state.
-  const { state: stateParam, role: roleParam } = useLocalSearchParams<{ state?: string; role?: string }>();
-  const startState = typeof stateParam === 'string' && /^[A-Za-z]{2}$/.test(stateParam) ? stateParam.toUpperCase() : undefined;
-  const [filters, setFilters] = useState<BrowseFilters>({});
-  useEffect(() => {
-    if (startState) setFilters((f) => (f.state ? f : { ...f, state: startState }));
-  }, [startState]);
-  // ...and with &role=intended_parent (or surrogate) to open on that side.
-  const startRole = roleParam === 'surrogate' || roleParam === 'intended_parent' ? roleParam : null;
-  useEffect(() => {
-    if (startRole) setSideChoice((c) => c ?? startRole);
-  }, [startRole]);
+  const [filters, setFilters] = useState<BrowseFilters>(startState ? { state: startState } : {});
   const [startMonths, setStartMonths] = useState<string | null>(null);
   const [ageBand, setAgeBand] = useState<string | null>(null);
   const [rows, setRows] = useState<PreviewRow[]>([]);
@@ -83,18 +80,28 @@ export default function Browse() {
   // Where "near me" is measured from: the member's own ZIP area.
   const myPoint = profile?.approx_lat != null && profile?.approx_lng != null ? { lat: profile.approx_lat, lng: profile.approx_lng } : null;
 
+  const request = useRef<symbol | null>(null);
   async function load(offset = 0) {
+    const sequence = Symbol();
+    request.current = sequence;
     setBusy(true);
     // The map wants everyone at once; the list pages.
     // Signed-in people see one side at a time, chosen with the toggle.
     const data = await browseProfiles(lookingFor ? { ...filters, role: lookingFor } : filters, view === 'map' ? 200 : PAGE, offset);
+    if (request.current !== sequence) return;
     setRows((r) => (offset === 0 ? data : [...r, ...data]));
     setMore(view === 'list' && data.length === PAGE);
     setBusy(false);
   }
 
   useEffect(() => {
-    if (!loading) load(0);
+    if (loading) return;
+    // Coalesce rapid changes and invalidate pending pages when filters change.
+    const timer = setTimeout(() => void load(0), 100);
+    return () => {
+      clearTimeout(timer);
+      request.current = null;
+    };
   }, [loading, filters, view, session?.user.id, lookingFor]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Setting a filter back to "any" drops its key, so Clear and the count stay honest.
@@ -136,7 +143,7 @@ export default function Browse() {
     <Screen
       width={1200}
       footer
-      title={anon ? 'A glimpse of who is here' : lookingFor === 'surrogate' ? 'Surrogates' : 'Intended parents'}
+      title={anon && !lookingFor ? 'A glimpse of who is here' : lookingFor === 'surrogate' ? 'Surrogates' : 'Intended parents'}
       intro={
         anon
           ? 'A first look at our members. Join free to read full profiles and get in touch.'

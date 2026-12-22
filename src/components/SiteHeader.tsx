@@ -5,7 +5,6 @@
 import { Link, router, useNavigation, usePathname } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
 import { Logo } from '@/components/Logo';
@@ -30,7 +29,6 @@ export function SiteHeader() {
   const path = usePathname();
   // Unread messages: a dot on the account button and a count next to "Messages".
   const unread = useUnread(open);
-  const insets = useSafeAreaInsets();
   const navigation = useNavigation();
   // In the phone apps the bottom bar does the navigating, so the top bar is
   // just a Back arrow and the name. No buttons here: Join, Log in and the
@@ -48,6 +46,26 @@ export function SiteHeader() {
           <Text style={[styles.wordmark, styles.appWordmark]} numberOfLines={1}>{SITE.name}</Text>
         </View>
       </View>
+    );
+  }
+  if (!session && path === '/') {
+    const links = (
+      <>
+        {NAV.map(l => <Link key={l.href} href={l.href}>{l.label}</Link>)}
+        <Link href="/sign-up?role=agency">For agencies</Link>
+        <Link href="/log-in">Log in</Link>
+      </>
+    );
+    return (
+      <header className="ij-top">
+        <Link href="/" asChild><a><Logo size={40} accessibilityLabel="" />{SITE.name}</a></Link>
+        <nav aria-label="Main">{links}</nav>
+        <Link href="/join">Join free</Link>
+        <details>
+          <summary aria-label="Navigation menu">☰</summary>
+          <nav aria-label="Mobile">{links}</nav>
+        </details>
+      </header>
     );
   }
   const isAgency = Boolean(agency) && !profile;
@@ -71,7 +89,7 @@ export function SiteHeader() {
     <View style={styles.header}>
       <Link href="/" style={styles.brand} accessibilityLabel={`${SITE.name} home`}>
         <View style={styles.brandRow}>
-          <Logo size={30} accessibilityLabel="" />
+          <Logo size={39} accessibilityLabel="" />
           <Text style={styles.wordmark}>{SITE.name}</Text>
         </View>
       </Link>
@@ -82,6 +100,7 @@ export function SiteHeader() {
           {NAV.map((l) => (
             <Link key={l.href} href={l.href} style={styles.navLink}>{l.label}</Link>
           ))}
+          {!session && <Link href="/sign-up?role=agency" style={styles.navLink}>For agencies</Link>}
         </View>
       {session ? (
         <View style={styles.accountWrap}>
@@ -130,7 +149,7 @@ const styles = StyleSheet.create({
   backText: { fontSize: 34, lineHeight: 36, color: colors.primary },
   brand: { flexShrink: 0 },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  wordmark: { fontFamily: fonts.heading, fontSize: 20, color: colors.primary },
+  wordmark: { fontFamily: fonts.heading, fontSize: 20, color: colors.text },
   nav: { flexDirection: 'row', gap: space.md, flexWrap: 'wrap' },
   navLink: { fontFamily: fonts.bodyMedium, fontSize: 15, color: colors.textMuted },
   right: { flexDirection: 'row', alignItems: 'center', gap: space.md, rowGap: space.sm, flexWrap: 'wrap', justifyContent: 'flex-end', flexShrink: 1, minWidth: 0 },

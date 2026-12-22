@@ -23,7 +23,7 @@ const STRUCTURED_DATA = {
       '@id': `${SITE_URL}/#organization`,
       name: 'Independent Journey',
       url: SITE_URL,
-      logo: `${SITE_URL}/logo-512.png`,
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-512.png`, width: 512, height: 512 },
       description:
         'An introduction platform for intended parents and gestational surrogates planning an independent, agency-free surrogacy journey in the United States.',
       areaServed: 'US',

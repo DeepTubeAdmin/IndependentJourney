@@ -25,7 +25,7 @@ type PageMetaOptions = {
   socialTitle?: string;
 };
 
-/** Social share image (1200x630), generated at build time into public/. */
+/** Social share image (1200x630), shared by the website and link previews. */
 export const OG_IMAGE = `${SITE.url}/og-image.png`;
 
 export function pageMeta({ title, description, path, noindex = false, socialTitle }: PageMetaOptions): Metadata {
@@ -44,7 +44,7 @@ export function pageMeta({ title, description, path, noindex = false, socialTitl
       title: socialTitle ?? fullTitle,
       description,
       url,
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: `${SITE.name}: ${SITE.tagline}` }],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: `${SITE.name} – Find your connection. Start your journey.` }],
     },
     twitter: { card: 'summary_large_image', title: socialTitle ?? fullTitle, description, images: [OG_IMAGE] },
   } as Metadata;

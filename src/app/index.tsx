@@ -8,6 +8,7 @@ import { type Href, Link, Redirect, router, useLocalSearchParams } from 'expo-ro
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 
+import { WebLanding } from "@/components/WebLanding";
 import { Button } from "@/components/Button";
 import { Disclaimer } from "@/components/Disclaimer";
 import { MemberHero } from "@/components/MemberHero";
@@ -113,17 +114,37 @@ export default function Home() {
   const [loadingFeatured, setLoadingFeatured] = useState(true);
   // After a member deletes their account they land here with ?deleted=1.
   const { deleted } = useLocalSearchParams<{ deleted?: string }>();
-  useEffect(() => {
-    featuredProfiles(6)
-      .then(setFeatured)
-      .catch(() => setFeatured([]))
-      .finally(() => setLoadingFeatured(false));
-  }, []);
-  // In the phone apps a signed-in member starts on their own Home tab, not the public homepage.
   const { session, profile, agency, loading, profileChecked } = useSession();
+  const [failed, setFailed] = useState(false);
+  const [attempt, retry] = useState(0);
+  useEffect(() => {
+    if (loading) return;
+    let current = true;
+    featuredProfiles(isApp ? 6 : 8)
+      .then(rows => { if (current) { setFeatured(rows); setFailed(false); } })
+      .catch(() => { if (current) setFailed(true); })
+      .finally(() => { if (current) setLoadingFeatured(false); });
+    return () => { current = false; };
+  }, [attempt, session?.user.id, loading]);
+  // In the phone apps a signed-in member starts on their own Home tab, not the public homepage.
   if (isApp && !loading && session && !deleted) {
     return <Redirect href={agency && !profile ? '/agency' : '/home'} />;
   }
+  const cards = featured.map((p) => (
+    <ProfileCard
+      key={p.id}
+      name={p.display_name}
+      state={placeLabel(p)}
+      role={p.role}
+      verified={verifiedLabel(p)}
+      headline={p.headline_tags.join(" · ")}
+      typeLabel={profileTypeLabel(p)}
+      agency={p.profile_type === 'agency'}
+      photoUrl={p.photo_url}
+      photoUrls={p.photo_urls}
+      onPress={() => router.push(`/profile/${p.id}`)}
+    />
+  ));
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <View style={styles.inner}>
@@ -134,122 +155,125 @@ export default function Home() {
           </View>
         ) : null}
 
-        {/* Logged-in members get their next step in place of the sign-up buttons. The
-            public hero stays in the published page, so search engines read it. */}
-        {session && profileChecked && (profile || agency) ? (
-          <MemberHero profile={profile} agency={agency} />
+        {!isApp ? (
+          <WebLanding guides={GUIDES} faq={FAQ} memberHero={
+            session && profileChecked && (profile || agency)
+              ? <MemberHero profile={profile} agency={agency} /> : null
+          }>
+            {failed ? (
+              <div role="status">
+                <p>We couldn’t load member profiles.</p>
+                <button className="ij-btn" onClick={() => { setLoadingFeatured(true); setFailed(false); retry(n => n + 1); }}>Try again</button>
+              </div>
+            ) : !loadingFeatured && !featured.length ? (
+              <p>Member profiles will appear here as they become available.</p>
+            ) : (
+              <div className="ij-grid" data-count={loadingFeatured ? 8 : featured.length} aria-label="Featured profiles" aria-busy={loadingFeatured}>
+                {loadingFeatured
+                  ? Array.from({ length: 8 }, (_, i) => <div key={i} className="ij-placeholder" aria-hidden="true" />)
+                  : cards}
+              </div>
+            )}
+          </WebLanding>
         ) : (
-        <View style={styles.hero}>
-          <Text
-            style={styles.headline}
-            accessibilityRole="header"
-            aria-level={1}
-          >
-            Every match{" "}
-            <Text style={styles.headlineAccent}>starts here.</Text>
-          </Text>
-          <Text style={styles.lead}>
-            One place for intended parents and gestational surrogates to find
-            each other, without an agency or with one, with every profile
-            clearly labelled. Free for everyone, with no match fees.
-          </Text>
-          <View style={styles.ctaRow}>
-            <Button label="I'm a surrogate" onPress={() => router.push('/sign-up?role=surrogate')} />
-            <Button label="We're intended parents" variant="secondary" onPress={() => router.push('/sign-up?role=intended_parent')} />
-            <Button label="I'm an agency" variant="secondary" onPress={() => router.push('/sign-up?role=agency')} />
-          </View>
-          <View style={styles.soonPill}>
-            <Text style={styles.soonText}>
-              Now open · free for everyone
-            </Text>
-          </View>
-        </View>
-        )}
+          <>
+            <View style={styles.hero}>
+              <Text
+                style={styles.headline}
+                accessibilityRole="header"
+                aria-level={1}
+              >
+                Every match{" "}
+                <Text style={styles.headlineAccent}>starts here.</Text>
+              </Text>
+              <Text style={styles.lead}>
+                One place for intended parents and gestational surrogates to find
+                each other, without an agency or with one, with every profile
+                clearly labelled. Free for everyone, with no match fees.
+              </Text>
+              <View style={styles.ctaRow}>
+                <Button label="I'm a surrogate" onPress={() => router.push('/sign-up?role=surrogate')} />
+                <Button label="We're intended parents" variant="secondary" onPress={() => router.push('/sign-up?role=intended_parent')} />
+                <Button label="I'm an agency" variant="secondary" onPress={() => router.push('/sign-up?role=agency')} />
+              </View>
+              <View style={styles.soonPill}>
+                <Text style={styles.soonText}>
+                  Now open · free for everyone
+                </Text>
+              </View>
+            </View>
+            <View style={styles.sectionHead}>
+              <Text style={styles.h2} accessibilityRole="header" aria-level={2}>
+                Meet our community
+              </Text>
+              <Text style={styles.sectionNote}>
+                {loadingFeatured || featured.length > 0
+                  ? "Tap a card to see a preview, or browse everyone."
+                  : "Real members will appear here as they finish their profiles."}
+              </Text>
+            </View>
 
-        <View style={styles.sectionHead}>
-          <Text style={styles.h2} accessibilityRole="header" aria-level={2}>
-            Browsing right now
-          </Text>
-          <Text style={styles.sectionNote}>
-            {loadingFeatured || featured.length > 0
-              ? "Members on the platform right now. Tap a card to see their preview, or browse everyone."
-              : "Real members will appear here as they finish their profiles."}
-          </Text>
-        </View>
+            <View style={styles.cardGrid}>
+              {loadingFeatured
+                ? [0, 1, 2].map((i) => <View key={i} style={styles.cardPlaceholder} accessibilityLabel="Loading profiles" />)
+                : cards}
+            </View>
+            <View style={styles.ctaRow}>
+              <Button label="Browse all profiles" variant="secondary" onPress={() => router.push("/browse")} />
+            </View>
 
-        <View style={styles.cardGrid}>
-          {loadingFeatured
-            ? [0, 1, 2].map((i) => <View key={i} style={styles.cardPlaceholder} accessibilityLabel="Loading profiles" />)
-            : featured.map((p) => (
-                <ProfileCard
-                  key={p.id}
-                  name={p.display_name}
-                  state={placeLabel(p)}
-                  role={p.role}
-                  verified={verifiedLabel(p)}
-                  headline={p.headline_tags.join(" · ")}
-                  typeLabel={profileTypeLabel(p)}
-                  agency={p.profile_type === 'agency'}
-                  photoUrl={p.photo_url}
-                  photoUrls={p.photo_urls}
-                  onPress={() => router.push(`/profile/${p.id}`)}
-                />
+            <View style={styles.trust}>
+              <Text style={styles.trustTitle}>Built for trust, not fees</Text>
+              {TRUST_POINTS.map((t) => (
+                <Text key={t} style={styles.trustItem}>
+                  {t}
+                </Text>
               ))}
-        </View>
-        <View style={styles.ctaRow}>
-          <Button label="Browse all profiles" variant="secondary" onPress={() => router.push("/browse")} />
-        </View>
-
-        <View style={styles.trust}>
-          <Text style={styles.trustTitle}>Built for trust, not fees</Text>
-          {TRUST_POINTS.map((t) => (
-            <Text key={t} style={styles.trustItem}>
-              {t}
-            </Text>
-          ))}
-        </View>
-
-        <View style={styles.steps}>
-          {STEPS.map(([title, body], i) => (
-            <View key={title} style={styles.step}>
-              <Text style={styles.stepNumber}>{i + 1}</Text>
-              <Text style={styles.stepTitle}>{title}</Text>
-              <Text style={styles.stepBody}>{body}</Text>
             </View>
-          ))}
-        </View>
 
-        <View style={styles.guides}>
-          <Text style={styles.h2} accessibilityRole="header" aria-level={2}>
-            Guides to surrogacy without an agency
-          </Text>
-          <Text style={styles.sectionNote}>
-            What we wish we had known when we went independent: the steps, the costs, the law in your state, and how to stay safe.
-          </Text>
-          <View style={styles.guideGrid}>
-            {GUIDES.map(([label, path]) => (
-              <Link key={path} href={path as Href} style={styles.guideLink}>{label}</Link>
-            ))}
-          </View>
-          <Link href="/resources" style={styles.allGuides}>All guides and resources</Link>
-        </View>
-
-        <View style={styles.faq}>
-          <Text style={styles.h2} accessibilityRole="header" aria-level={2}>
-            Common questions about independent surrogacy
-          </Text>
-          {FAQ.map(([q, a]) => (
-            <View key={q} style={styles.faqItem}>
-              <Text style={styles.faqQ} accessibilityRole="header" aria-level={3}>{q}</Text>
-              <Text style={styles.faqA}>{a}</Text>
+            <View style={styles.steps}>
+              {STEPS.map(([title, body], i) => (
+                <View key={title} style={styles.step}>
+                  <Text style={styles.stepNumber}>{i + 1}</Text>
+                  <Text style={styles.stepTitle}>{title}</Text>
+                  <Text style={styles.stepBody}>{body}</Text>
+                </View>
+              ))}
             </View>
-          ))}
-          <View style={styles.ctaRow}>
-            <Button label="Read how it works" variant="secondary" onPress={() => router.push("/how-it-works")} />
-            <Button label="Safety and resources" variant="secondary" onPress={() => router.push("/resources")} />
-          </View>
-        </View>
 
+            <View style={styles.guides}>
+              <Text style={styles.h2} accessibilityRole="header" aria-level={2}>
+                Guides to surrogacy without an agency
+              </Text>
+              <Text style={styles.sectionNote}>
+                What we wish we had known when we went independent: the steps, the costs, the law in your state, and how to stay safe.
+              </Text>
+              <View style={styles.guideGrid}>
+                {GUIDES.map(([label, path]) => (
+                  <Link key={path} href={path as Href} style={styles.guideLink}>{label}</Link>
+                ))}
+              </View>
+              <Link href="/resources" style={styles.allGuides}>All guides and resources</Link>
+            </View>
+
+            <View style={styles.faq}>
+              <Text style={styles.h2} accessibilityRole="header" aria-level={2}>
+                Common questions about independent surrogacy
+              </Text>
+              {FAQ.map(([q, a]) => (
+                <View key={q} style={styles.faqItem}>
+                  <Text style={styles.faqQ} accessibilityRole="header" aria-level={3}>{q}</Text>
+                  <Text style={styles.faqA}>{a}</Text>
+                </View>
+              ))}
+              <View style={styles.ctaRow}>
+                <Button label="Read how it works" variant="secondary" onPress={() => router.push("/how-it-works")} />
+                <Button label="Safety and resources" variant="secondary" onPress={() => router.push("/resources")} />
+              </View>
+            </View>
+
+          </>
+        )}
         <Disclaimer />
       </View>
     </ScrollView>

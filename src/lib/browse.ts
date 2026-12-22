@@ -103,7 +103,8 @@ export async function browseProfiles(filters: BrowseFilters, limit = 24, offset 
 
 export async function featuredProfiles(limit = 6): Promise<PreviewRow[]> {
   if (!supabase) return [];
-  const { data } = await supabase.rpc('featured_profiles', { p_limit: limit });
+  const { data, error } = await supabase.rpc('featured_profiles', { p_limit: limit });
+  if (error) throw error;
   return withPreviewUrls((data ?? []) as PreviewRow[]);
 }
 
