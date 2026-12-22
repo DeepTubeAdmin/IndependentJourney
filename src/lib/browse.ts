@@ -51,6 +51,27 @@ export function profileTypeLabel(r: { profile_type?: string | null; agency_name?
 }
 
 export type BrowseFilters = {
+  states?: string[];
+  ip_types?: string[];
+  start_months?: number;
+  active_only?: boolean;
+  with_photo?: boolean;
+  country_scope?: string;
+  reduction_comfort?: string;
+  base_min?: number;
+  base_max?: number;
+  exclude_open?: boolean;
+  only_open?: boolean;
+  ob_ready?: boolean;
+  insurance?: boolean;
+  cycle?: string;
+  travel_flexible?: boolean;
+  clinic_ready?: boolean;
+  clinic_state?: string;
+  donor?: boolean;
+  ship?: boolean;
+  anywhere?: boolean;
+  my_location?: boolean;
   role?: 'surrogate' | 'intended_parent';
   state?: string;
   /** Hide intended parents who live outside the US. */
@@ -221,6 +242,9 @@ export function compensationLine(sd: Record<string, unknown> | null | undefined)
 
 /** Nicer labels than the raw column names where title-casing is not enough. */
 const LABEL_OVERRIDES: Record<string, string> = {
+  offer_type: 'Base compensation offered',
+  offer_min: 'Minimum base offer',
+  offer_max: 'Maximum base offer',
   us_resident: 'US resident',
   journey_types: 'Open to matching with',
   profile_type: 'Already works with an agency',
@@ -261,7 +285,7 @@ export function prettyValue(key: string, v: unknown): string {
   const optionLabel = (x: unknown) => field?.options?.find((o) => o.value === x)?.label ?? String(x).replace(/_/g, ' ');
   if (Array.isArray(v)) return v.map(optionLabel).join(', ');
   if (typeof v === 'boolean') return v ? 'Yes' : 'No';
-  if (key.endsWith('_usd')) return '$' + Number(v).toLocaleString('en-US');
+  if (key.endsWith('_usd') || field?.type === 'money') return '$' + Number(v).toLocaleString('en-US');
   if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
     return new Date(v + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
   }
