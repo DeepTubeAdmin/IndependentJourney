@@ -4,9 +4,9 @@ import { STATE_LAWS } from '@/content/stateLaws';
 import { Logo } from './Logo';
 
 const benefits = [
-  ['No match fees', 'M3 12 12 3h9v9l-9 9z M16 8h.1'],
-  ['Optional ID verification', 'M12 2 3 6v5q0 7 9 11 9-4 9-11V6z M8 12l3 3 5-6'],
-  ['Direct messaging', 'M3 19l1-4C-3-1 27-1 21 14q-3 7-13 4z M8 11h.1 M12 11h.1 M16 11h.1'],
+  ['Free for Everyone', 'M12 21 3.7 12.6C-1.3 7.2 5.5-.4 11 5.1l1 1 1-1C18.5-.4 25.3 7.2 20.3 12.6Z'],
+  ['Connect on Your Terms', 'M10 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm10 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM2 19a5 5 0 0 1 10 0 5 5 0 0 1 10 0'],
+  ['Direct Messaging', 'M3 19l1-4C-3-1 27-1 21 14q-3 7-13 4z M8 11h.1 M12 11h.1 M16 11h.1'],
 ];
 
 const steps = [
