@@ -182,7 +182,7 @@ export default function StatePage() {
       </View>
       <StateProfiles
         title={`Surrogates in ${s.name}`}
-        text={`Women in ${s.name} who have a live surrogate profile on Independent Journey. Each card shows whether she is independent or represented by an agency.`}
+        text={`Women in ${s.name} who have a live surrogate profile on Independent Journey. Each one wrote her own profile.`}
         empty={`No surrogate in ${s.name} has a live profile yet. Surrogates in nearby states are often open to matching across state lines.`}
         rows={surrogates}
         loaded={counts !== null}

@@ -117,7 +117,7 @@ export const FIND_PARENTS: Guide = {
     { kind: 'h2', text: 'Where does Independent Journey fit?' },
     {
       kind: 'p',
-      text: 'Independent Journey is a matching website. It is free for surrogates. You create a profile, browse intended-parent profiles with filters such as state and timeline, save the ones you like and message them directly. Intended parents who are independent and those represented by an agency are listed together and labelled, so you can look at both routes in one place. An optional photo ID check adds a Verified label; that label means an ID was checked, and it is not a background check. We do not screen members, handle money or act as an agency.',
+      text: 'Independent Journey is a matching website. It is free for surrogates. You create a profile, browse intended-parent profiles with filters such as state and timeline, save the ones you like and message them directly. Intended parents who already work with an agency say so on their profile. An optional photo ID check adds a Verified label; that label means an ID was checked, and it is not a background check. We do not screen members, handle money or act as an agency.',
     },
 
     { kind: 'h2', text: 'Related guides' },

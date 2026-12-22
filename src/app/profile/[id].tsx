@@ -176,7 +176,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <Screen width={880} title={`${preview.display_name} · ${placeLabel(preview)}`} intro={preview.profile_type === 'agency' ? profileTypeLabel(preview) : `${preview.is_verified ? 'Identity verified' : 'Identity not verified'} · ${profileTypeLabel(preview)}`}>
+    <Screen width={880} title={`${preview.display_name} · ${placeLabel(preview)}`} intro={preview.profile_type === 'agency' ? profileTypeLabel(preview) : [preview.is_verified ? 'Identity verified' : 'Identity not verified', profileTypeLabel(preview)].filter(Boolean).join(' · ')}>
       {msg ? <FormMessage kind={msg.kind} text={msg.text} /> : null}
       {/* Safety controls sit at the top of every profile so they are always one tap away. */}
       {!isMine ? (

@@ -34,9 +34,9 @@ export type ProfileCardProps = {
   photoUrls?: string[];
   /** Small extra line, e.g. distance from the viewer. */
   meta?: string;
-  /** "Independent", "Agency: Name", ... shown under the name. */
+  /** "Independent or agency", "Agency: Name", ... shown under the name. Empty for most members. */
   typeLabel?: string;
-  /** True for agency-posted profiles: the top-left pill reads "Agency" instead of "Independent". */
+  /** True for agency-posted profiles: adds an "Agency" pill at the top left. */
   agency?: boolean;
   onPress?: () => void;
   /** Extra style for the card itself, e.g. a fixed width inside the map popup. */
@@ -56,7 +56,7 @@ export function ProfileCard({ name, state, role, verified, headline, photoUrl, p
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${name}, ${state}, ${ROLE_LABEL[role]}, ${agency ? 'agency' : 'independent'}${verified ? ', verified' : ''}`}
+      accessibilityLabel={`${name}, ${state}, ${ROLE_LABEL[role]}${agency ? ', agency' : ''}${verified ? ', verified' : ''}`}
       style={({ pressed }) => [styles.card, style, pressed && { opacity: 0.92 }]}
     >
       <View style={[styles.photo, tint]}>
@@ -70,10 +70,12 @@ export function ProfileCard({ name, state, role, verified, headline, photoUrl, p
             <View style={styles.silhouetteBody} />
           </>
         )}
-        {/* Top-left pill: profile type (Seth's choice, 2026-11-13). */}
-        <View style={[styles.badge, styles.badgeType]}>
-          <Text style={styles.badgeText}>{agency ? 'Agency' : 'Independent'}</Text>
-        </View>
+        {/* Top-left pill, agency-posted profiles only. Members' own profiles carry no pill (Seth, 2026-12-22). */}
+        {agency ? (
+          <View style={[styles.badge, styles.badgeType]}>
+            <Text style={styles.badgeText}>Agency</Text>
+          </View>
+        ) : null}
         <View style={[styles.badge, styles.badgeRole]}>
           <Text style={[styles.badgeText, { color: colors.textMuted }]}>
             {ROLE_LABEL[role]}

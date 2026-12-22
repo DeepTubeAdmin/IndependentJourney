@@ -12,7 +12,7 @@ export function generateMetadata() {
   return pageMeta({
     title: 'Join Free',
     description:
-      'Create a free Independent Journey profile. Free for surrogates, intended parents and agencies: full profiles, messaging and identity verification, with no match fees.',
+      'Create a free Independent Journey profile. Free for surrogates and intended parents: full profiles, messaging and identity verification, with no match fees.',
     path: '/join',
   });
 }
@@ -29,11 +29,6 @@ export default function Join() {
         title="We're intended parents"
         body="Free. Build a profile, read full surrogate profiles and message the ones who feel right. You must be 18 or older."
         onPress={() => router.push({ pathname: '/sign-up', params: { role: 'intended_parent' } })}
-      />
-      <RoleCard
-        title="We're an agency"
-        body="Post and manage profiles for the surrogates and intended parents you represent, clearly labelled as your clients. Free."
-        onPress={() => router.push({ pathname: '/sign-up', params: { role: 'agency' } })}
       />
       <Text style={styles.footer}>
         Already have an account?{' '}

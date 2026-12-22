@@ -99,7 +99,7 @@ export const MATCHING_SITES: Guide = {
     { kind: 'h2', text: 'Where does Independent Journey fit?' },
     {
       kind: 'p',
-      text: 'Independent Journey is a matching platform, and a free alternative to surrogate classifieds. It is free for intended parents and for surrogates, with no membership fee and no match fee. Visitors can look at profiles before joining. Members create a profile, browse surrogate profiles and intended-parent profiles with filters, save the ones they like and message each other directly. Independent members and clients represented by agencies are listed together, and each profile is labelled.',
+      text: 'Independent Journey is a matching platform, and a free alternative to surrogate classifieds. It is free for intended parents and for surrogates, with no membership fee and no match fee. Visitors can look at profiles before joining. Members create a profile, browse surrogate profiles and intended-parent profiles with filters, save the ones they like and message each other directly. Members write their own profiles, and a member who already works with an agency says so on theirs.',
     },
     {
       kind: 'p',

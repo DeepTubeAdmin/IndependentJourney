@@ -12,6 +12,7 @@ import { Button } from '@/components/Button';
 import { FormMessage } from '@/components/form';
 import { Screen } from '@/components/Screen';
 import { createClientProfile, deleteClientProfile, logoUrl, myAgency, removeLogo, uploadLogo, type AgencyClient, type MyAgency } from '@/lib/agency';
+import { AGENCIES_ENABLED } from '@/config/settings';
 import { useSession } from '@/lib/auth';
 import { colors, fonts, radius, space } from '@/lib/theme';
 import { privateMeta } from '@/lib/seo';
@@ -36,7 +37,7 @@ export default function AgencyHome() {
   if (!data) return <Screen width={880} title="Agency dashboard"><Text style={styles.note}>Loading…</Text></Screen>;
 
   const approved = data.status === 'approved';
-  const canAdd = approved && data.is_complete && data.has_access;
+  const canAdd = AGENCIES_ENABLED && approved && data.is_complete && data.has_access;
 
   async function add(role: 'surrogate' | 'intended_parent') {
     setBusy(true);
@@ -73,6 +74,9 @@ export default function AgencyHome() {
   return (
     <Screen width={880} title={data.name || 'Agency dashboard'} intro="Your agency account. Post and manage profiles for the clients you represent.">
       {error ? <FormMessage kind="error" text={error} /> : null}
+      {!AGENCIES_ENABLED ? (
+        <FormMessage kind="info" text="Agency accounts are paused. Your agency details and client profiles are saved, but the profiles are hidden from members and new ones cannot be added for now. Questions? Email support@independentjourney.com." />
+      ) : null}
       <StatusBanner data={data} />
 
       <View style={styles.card}>
@@ -104,7 +108,7 @@ export default function AgencyHome() {
           <Button label="Add intended parents" onPress={() => add('intended_parent')} disabled={!canAdd || busy} />
           <Button label="Messages" variant="secondary" onPress={() => router.push('/messages')} />
         </View>
-        {!canAdd ? <Text style={styles.hint}>{!approved ? 'Your agency account is not active, so profiles cannot be added.' : !data.is_complete ? 'Finish your agency details to add profiles.' : 'An agency subscription is needed to add profiles.'}</Text> : null}
+        {!canAdd ? <Text style={styles.hint}>{!AGENCIES_ENABLED ? 'Agency accounts are paused, so profiles cannot be added.' : !approved ? 'Your agency account is not active, so profiles cannot be added.' : !data.is_complete ? 'Finish your agency details to add profiles.' : 'An agency subscription is needed to add profiles.'}</Text> : null}
         {data.profiles.length === 0 ? <Text style={styles.note}>No client profiles yet.</Text> : null}
         {data.profiles.map((c) => (
           <ClientRow key={c.id} c={c} busy={busy} confirming={confirmRemove === c.id} onConfirm={() => setConfirmRemove(confirmRemove === c.id ? null : c.id)} onRemove={() => remove(c.id)} />

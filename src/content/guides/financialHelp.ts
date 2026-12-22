@@ -85,7 +85,7 @@ export const FINANCIAL_HELP: Guide = {
     },
     {
       kind: 'p',
-      text: 'Independent Journey is one way to do the first of these. It is free for intended parents and for surrogates, with no match fee, and it also lists agency-represented clients if you decide you want an agency after all.',
+      text: 'Independent Journey is one way to do the first of these. It is free for intended parents and for surrogates, with no match fee.',
     },
 
     { kind: 'h2', text: 'Related guides' },

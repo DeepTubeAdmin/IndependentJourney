@@ -26,4 +26,8 @@ psql -q -d "$DB" -v ON_ERROR_STOP=1 -c "update public.app_settings set value = '
 psql -q -d "$DB" -v ON_ERROR_STOP=1 -c "update public.app_settings set value = '\"infinity\"' where key = 'ob_cleared_required_from'"
 # And for the government assistance question (migration 50).
 psql -q -d "$DB" -v ON_ERROR_STOP=1 -c "update public.app_settings set value = '\"infinity\"' where key = 'government_assistance_required_from'"
+# Agency accounts are switched off by migration 51. The older suites were written
+# with agencies on, so the switch goes back on here; agencies_off_rules.sql
+# turns it off for its own checks.
+psql -q -d "$DB" -v ON_ERROR_STOP=1 -c "update public.app_settings set value = 'true' where key = 'agencies_enabled'"
 for t in tests/db/*_rules.sql; do psql -q -d "$DB" -v ON_ERROR_STOP=1 -f "$t"; done

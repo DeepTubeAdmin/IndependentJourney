@@ -5,6 +5,7 @@
 import { IP_STEPS, SURROGATE_STEPS, type Field } from '@/config/questionnaire';
 import { cachedPhotoUrls } from '@/lib/photos';
 import { countryName } from '@/config/countries';
+import { AGENCIES_ENABLED } from '@/config/settings';
 import { supabase } from '@/lib/supabase';
 
 export type PreviewRow = {
@@ -45,7 +46,8 @@ export function profileTypeLabel(r: { profile_type?: string | null; agency_name?
   if (r.profile_type === 'agency') return r.agency_name ? `Agency: ${r.agency_name}` : 'Agency';
   // A member who posts their own profile and also works with an agency: open to either route (Seth's wording, 2026-12-01).
   if (r.profile_type === 'with_agency') return r.agency_name ? `Independent or with ${r.agency_name}` : 'Independent or agency';
-  return 'Independent';
+  // Everyone else is independent, so the card says nothing (Seth, 2026-12-22).
+  return '';
 }
 
 export type BrowseFilters = {
@@ -248,7 +250,7 @@ const LABEL_OVERRIDES: Record<string, string> = {
 };
 
 /** Columns that are bookkeeping, never shown on a profile. */
-const HIDDEN_KEYS = ['id', 'created_at', 'updated_at'];
+const HIDDEN_KEYS = ['id', 'created_at', 'updated_at', ...(AGENCIES_ENABLED ? [] : ['journey_types'])];
 
 /** Every questionnaire field by key, so answers show the same words as the form. */
 const FIELD_BY_KEY: Record<string, Field> = Object.fromEntries([...SURROGATE_STEPS, ...IP_STEPS].flatMap((s) => s.fields).map((f) => [f.key, f]));
