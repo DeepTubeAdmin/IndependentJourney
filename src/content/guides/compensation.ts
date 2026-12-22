@@ -2,16 +2,26 @@ import { CLOSING_NOTE, type Guide, RELATED, SRC } from './shared';
 
 export const COMPENSATION: Guide = {
   slug: 'surrogate-compensation',
-  title: 'How Surrogate Compensation Works',
-  intro: 'Base compensation, the payments on top of it, how escrow pays it out, and what is known and not known about tax.',
+  title: 'Independent Surrogate Compensation and Pay',
+  intro: 'Compare base compensation, reimbursements and allowances, then prepare questions about payment timing and escrow.',
   description:
-    'How gestational surrogate pay works: published base compensation ranges, allowances and extra payments, escrow, state limits, and the unsettled tax question.',
+    'Understand independent surrogate compensation. Compare base pay, extra expenses and payment timing, and prepare questions for your own attorney.',
   blocks: [
     { kind: 'h2', text: 'How much are surrogates paid?' },
     {
       kind: 'p',
       text: 'There is no set rate. Compensation is agreed between the surrogate and the intended parents and written into the gestational carrier agreement. Published ranges for base compensation include $30,000 to $65,000 (figures compiled by Carrot, reported by Axios in March 2026) and $30,000 to $60,000 (an agency director quoted by GoodRx in March 2024). Some agencies advertise more: Circle Surrogacy lists $55,000 to $70,000 or higher. GoodRx notes that surrogates who have carried before may ask for more.',
     },
+
+    { kind: 'h2', text: 'How do I compare two independent offers?' },
+    { kind: 'p', text: 'Start by asking what each total includes. A figure that includes travel and missed work can look higher than an offer listing those costs separately. Write the same headings for each proposal so you can compare like with like.' },
+    { kind: 'bullets', items: [
+      'Base compensation. What is the base amount and when would each installment be due?',
+      'Expenses. Which items require receipts, who pays up front and are there limits?',
+      'Changes in plans. What happens to booked travel or missed work if an appointment changes?',
+    ] },
+    { kind: 'p', text: 'These are questions for your own attorney. The published ranges above are examples from different sources, not a guaranteed rate for independent matches. Independent Journey does not set compensation or process payments between members.' },
+    { kind: 'links', items: [RELATED.schedule] },
 
     { kind: 'h2', text: 'What is paid on top of the base?' },
     {

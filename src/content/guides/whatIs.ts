@@ -2,10 +2,10 @@ import { CLOSING_NOTE, type Guide, RELATED, SRC } from './shared';
 
 export const WHAT_IS: Guide = {
   slug: 'independent-private-surrogacy',
-  title: 'What Is Independent (Private) Surrogacy?',
-  intro: 'A plain definition, how it differs from an agency journey, what stays the same, and where to start.',
+  title: 'Private Surrogacy Without an Agency',
+  intro: 'Learn who does what in a private match and how to decide whether coordinating an independent journey fits your life.',
   description:
-    'Independent surrogacy, also called private surrogacy, explained: what it means, how it works without an agency, what it saves, the risks, and the first steps.',
+    'Explore private surrogacy without an agency. See how independent matching works, which professionals are involved and how to start a conversation.',
   blocks: [
     { kind: 'h2', text: 'What is independent surrogacy?' },
     {
@@ -18,6 +18,11 @@ export const WHAT_IS: Guide = {
       kind: 'p',
       text: 'Yes. “Private surrogacy”, “independent surrogacy”, “indy surrogacy” and “self-matched surrogacy” all describe a journey arranged without an agency. This site uses “independent”. A surrogate in such a journey is often called an independent surrogate or independent gestational carrier.',
     },
+
+    { kind: 'h2', text: 'Who coordinates a private match?' },
+    { kind: 'p', text: 'A useful way to test how you might work together is to talk through a travel day. If a clinic appointment moves by a week, who will contact the clinic, change the flights and check in about childcare? A clear answer can tell you more about a family’s communication style than a general promise to be supportive.' },
+    { kind: 'p', text: 'If you are thinking about carrying, write down which tasks you are comfortable handling yourself and where you want help. Compare that list with the support a particular agency offers before choosing a route.' },
+    { kind: 'links', items: [RELATED.versus, RELATED.findParents] },
 
     { kind: 'h2', text: 'How does it work?' },
     {

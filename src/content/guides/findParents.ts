@@ -2,10 +2,10 @@ import { CLOSING_NOTE, type Guide, RELATED, SRC } from './shared';
 
 export const FIND_PARENTS: Guide = {
   slug: 'how-to-find-intended-parents',
-  title: 'How to Find Intended Parents as a Surrogate',
-  intro: 'Where surrogates find intended parents, with or without an agency, what to settle before you look, what to ask, and how to protect yourself.',
+  title: 'How to Find Intended Parents Independently',
+  intro: 'A guide for surrogates choosing a family, from comparing profiles to deciding whether you want a second conversation.',
   description:
-    'How a surrogate finds intended parents: agencies, people you know, matching websites and online groups. What to decide first, what to ask, and the protections to insist on.',
+    'Find intended parents independently. Compare ways to meet families, write a personal first message and plan questions about timing, support and travel.',
   blocks: [
     { kind: 'h2', text: 'How do surrogates find intended parents?' },
     {
@@ -24,6 +24,11 @@ export const FIND_PARENTS: Guide = {
     },
 
     { kind: 'story', text: 'Kellea had planned to go through an agency and was waiting to hear back when she came across our post in a Facebook surrogacy group. Something in it felt right, so she wrote to us first. You do not have to wait to be chosen. If a family’s story speaks to you, send the message.' },
+
+    { kind: 'h2', text: 'How can I narrow down a shortlist?' },
+    { kind: 'p', text: 'For each profile you save, note one thing you have in common, one practical detail that works and one question you still have. Two families may both say they want regular updates. One might mean a weekly call, the other a quick text after appointments.' },
+    { kind: 'p', text: 'Try asking “What would a normal week of contact look like?” After the call, think about whether you felt heard and whether the answers fit your schedule. You can ask for another conversation before making any commitment.' },
+    { kind: 'links', items: [{ label: 'Find intended parents and compare profiles', path: '/find-intended-parents' }, RELATED.first] },
 
     { kind: 'h2', text: 'What should you settle before you look?' },
     {

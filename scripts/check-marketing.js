@@ -39,4 +39,18 @@ assert.match(pages.get('/browse'), /Browse surrogates and intended parents/);
 assert.match(pages.get('/find-intended-parents'), /href="\/browse\?role=intended_parent"/);
 assert.match(pages.get('/find-a-surrogate'), /href="\/browse\?role=surrogate"/);
 assert.match(pages.get('/pricing'), /Messaging is currently free for everyone/);
+// Check public copy before hydration. A title or a footer link alone is not a guide.
+const finder = pages.get('/find-intended-parents');
+assert.match(finder, /Choose your own intended parents/);
+assert.match(finder, /What should you look for in intended parents/);
+assert.equal((finder.match(/<h3\b/g) || []).length >= 8, true, 'Missing finder questions');
+assert.match(pages.get('/'), /Independent surrogate matching, on your terms/);
+for (const slug of [
+  'how-to-find-intended-parents', 'become-an-independent-surrogate',
+  'surrogate-compensation', 'surrogate-matching-websites', 'independent-private-surrogacy',
+]) {
+  const route = '/resources/' + slug;
+  assert.ok(pages.get(route)?.includes('href="/find-intended-parents"'), route);
+  assert.ok(read('llms.txt').includes('https://independentjourney.com' + route), route);
+}
 console.log('Marketing checks passed for ' + pages.size + ' pages.');

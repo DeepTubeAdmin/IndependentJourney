@@ -4,7 +4,7 @@ import { pageMeta } from '@/lib/seo';
 export function generateMetadata() {
   return pageMeta({
     title: 'Find Intended Parents for Surrogacy',
-    description: 'Explore intended parent profiles and choose families to contact directly. Compare preferences, timelines and locations. Always free for surrogates.',
+    description: 'Meet intended parents looking for a surrogate. Compare family profiles, ask questions and message directly. Always free for surrogates.',
     path: '/find-intended-parents',
   });
 }

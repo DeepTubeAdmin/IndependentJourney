@@ -65,11 +65,13 @@ const FAQ: [string, string][] = [
 // Plain links (real <a href> tags) so search engines find the guides from the
 // homepage, which is the page Google trusts most on a new site.
 const GUIDES: [string, string][] = [
+  ["How to find intended parents independently", "/resources/how-to-find-intended-parents"],
+  ["Independent surrogate compensation and pay", "/resources/surrogate-compensation"],
+  ["Free and paid surrogate matching websites compared", "/resources/surrogate-matching-websites"],
   ["How to find a surrogate without an agency", "/resources/find-a-surrogate-without-an-agency"],
-  ["How to become an independent surrogate", "/resources/become-an-independent-surrogate"],
+  ["How to become a surrogate without an agency", "/resources/become-an-independent-surrogate"],
   ["What independent surrogacy costs compared with an agency", "/resources/independent-surrogacy-cost"],
   ["Independent surrogacy versus an agency", "/resources/independent-vs-agency-surrogacy"],
-  ["How to find intended parents as a surrogate", "/resources/how-to-find-intended-parents"],
   ["What is a surrogate, and how does surrogacy work?", "/resources/what-is-a-surrogate"],
   ["The independent surrogacy checklist", "/resources/independent-surrogacy-checklist"],
   ["Surrogacy laws by state", "/surrogacy"],
@@ -262,6 +264,32 @@ export default function Home() {
           <Link href="/how-it-works" style={[styles.textLink, styles.center]}>Read how it works</Link>
         </View>
 
+        <View style={styles.matching}>
+          <Text style={styles.h2} accessibilityRole="header" aria-level={2}>Independent surrogate matching, on your terms</Text>
+          <View style={styles.steps}>
+            <View style={styles.col}>
+              <Text style={styles.stepTitle} accessibilityRole="header" aria-level={3}>Looking for a family?</Text>
+              <Text style={styles.stepBody}>
+                Imagine your first conversation with the intended parents. Would you want to talk about the support you’d like during pregnancy, the distance to their clinic or whether you’ll stay in touch after the birth? Start with the question that matters most to you.
+              </Text>
+              <Text style={styles.stepBody}>
+                On Independent Journey, you can read stories written by the parents themselves, save profiles and reach out first. You choose who you’d like to get to know. Every feature is free for surrogates.
+              </Text>
+              <Link href="/find-intended-parents" style={styles.textLink}>Meet intended parents looking for a surrogate</Link>
+            </View>
+            <View style={styles.col}>
+              <Text style={styles.stepTitle} accessibilityRole="header" aria-level={3}>Hoping to meet a surrogate?</Text>
+              <Text style={styles.stepBody}>
+                Give a potential surrogate a glimpse of your everyday life. Share why you’re here, where your clinic is and how you hope to support her. Specific details give her a reason to start a conversation.
+              </Text>
+              <Text style={styles.stepBody}>
+                Create your profile and browse for free. When you connect, take time to learn what each of you wants. You’ll work with your own fertility clinic and attorneys for screening and legal guidance.
+              </Text>
+              <Link href="/find-a-surrogate" style={styles.textLink}>Explore gestational surrogate profiles</Link>
+            </View>
+          </View>
+        </View>
+
         <View style={styles.stateBar}>
           <Text style={styles.h2} accessibilityRole="header" aria-level={2}>Browse by state</Text>
           <NativeSelect options={STATE_OPTIONS} value={stateCode} onChange={setStateCode} placeholder="Choose a state" accessibilityLabel="Choose a state" width={260} />
@@ -408,6 +436,7 @@ const styles = StyleSheet.create({
     lineHeight: 23,
     color: colors.textMuted,
   },
+  matching: { paddingTop: space.xl },
   stateBar: {
     marginTop: space.xl,
     backgroundColor: colors.surfaceSoft,

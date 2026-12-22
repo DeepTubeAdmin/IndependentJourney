@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { ProfileCard } from '@/components/ProfileCard';
+import { SurrogateMatchingGuide } from '@/components/SurrogateMatchingGuide';
 import { Screen } from '@/components/Screen';
 import { useSession } from '@/lib/auth';
 import { browseProfiles, placeLabel, profileTypeLabel, verifiedLabel, type PreviewRow } from '@/lib/browse';
@@ -32,7 +33,7 @@ export function FindMembers({ role }: { role: PreviewRow['role'] }) {
     <Screen footer width={1140}
       title={parents ? 'Find intended parents who feel right for you' : 'Find the right surrogate for your family'}
       intro={parents
-        ? 'Meet intended parents looking for a gestational surrogate. Read their stories, compare timelines and choose who to contact. Always free for surrogates.'
+        ? 'Meet intended parents looking for a surrogate. Read their stories, compare timelines and choose who to contact. Always free for surrogates.'
         : 'Explore US gestational surrogate profiles, compare preferences and decide who you’d like to meet. Create a profile and browse for free.'}>
       <View style={s.row}>
         <Link href={browse} style={s.action} onPress={() => marketingEvent('finder_browse')}>
@@ -60,9 +61,9 @@ export function FindMembers({ role }: { role: PreviewRow['role'] }) {
       </View>
       <View style={s.row}>
         <View style={s.box}>
-          <Text style={s.heading} accessibilityRole="header" aria-level={2}>{parents ? 'What matters to you?' : 'What makes a good fit?'}</Text>
+          <Text style={s.heading} accessibilityRole="header" aria-level={2}>{parents ? 'Find a family to be a surrogate for' : 'What makes a good fit?'}</Text>
           <Text style={s.copy}>{parents
-            ? 'Consider how often you’d like to talk, how far you can travel and the relationship you hope to have after birth. You can reach out first and take time before deciding.'
+            ? 'Look for something in a family’s story that feels familiar. Maybe they share your love of a noisy dinner table or your preference for a quiet weekend. Use that detail to break the ice.'
             : 'Compare your clinic location and timing with each surrogate’s preferences. Ask about travel and what kind of relationship she wants during and after the pregnancy.'}</Text>
           <Link style={s.link} href={parents ? '/resources/how-to-find-intended-parents' : '/resources/find-a-surrogate-without-an-agency'}>
             {parents ? 'How to choose intended parents' : 'How to find a surrogate without an agency'}
@@ -82,6 +83,7 @@ export function FindMembers({ role }: { role: PreviewRow['role'] }) {
         <Link href="/surrogacy" style={s.link}>Explore states</Link>
         <Link href={parents ? '/resources/become-an-independent-surrogate' : '/resources/independent-surrogacy-cost'} style={s.link}>{parents ? 'Becoming a surrogate' : 'Estimate journey costs'}</Link>
       </View>
+      {parents && <SurrogateMatchingGuide />}
     </Screen>
   );
 }
