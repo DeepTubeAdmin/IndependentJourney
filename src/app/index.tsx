@@ -6,11 +6,14 @@
  */
 import { type Href, Link, Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import Svg, { Path } from "react-native-svg";
 
 import { Button } from "@/components/Button";
 import { Disclaimer } from "@/components/Disclaimer";
 import { MemberHero } from "@/components/MemberHero";
+import { NativeSelect } from "@/components/NativeSelect";
+import { STATE_LAWS } from "@/content/stateLaws";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ProfileCard } from "@/components/ProfileCard";
 import { featuredProfiles, placeLabel, profileTypeLabel, verifiedLabel, type PreviewRow } from "@/lib/browse";
@@ -31,14 +34,6 @@ export function generateMetadata() {
     path: "/",
   });
 }
-
-const TRUST_POINTS = [
-  "Optional photo ID verification",
-  "Phone and email checks on every account",
-  "Safety team reviews messages",
-  "No match or outcome fees, ever",
-  "Independent and agency profiles clearly labelled",
-];
 
 // Short answers to the questions people type into search engines. Plain
 // language, no advice: it describes the site and the process only.
@@ -105,16 +100,53 @@ const STEPS = [
   ],
 ];
 
+const BENEFITS: { title: string; note: string; icon: 'heart' | 'shield' | 'chat' }[] = [
+  { title: 'Free for everyone', note: 'No match fees, ever', icon: 'heart' },
+  { title: 'Optional photo ID check', note: 'Verified members are labelled', icon: 'shield' },
+  { title: 'Direct messaging', note: 'Safety team reviews messages', icon: 'chat' },
+];
+
+function BenefitIcon({ name }: { name: 'heart' | 'shield' | 'chat' }) {
+  const d =
+    name === 'heart'
+      ? 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'
+      : name === 'shield'
+        ? 'M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6zM9 12l2 2 4-4'
+        : 'M4 5h16v11H8l-4 4z';
+  return (
+    <Svg width={30} height={30} viewBox="0 0 24 24" fill="none" stroke={colors.secondary} strokeWidth={1.6} strokeLinejoin="round" strokeLinecap="round">
+      <Path d={d} />
+    </Svg>
+  );
+}
+
+const STATE_OPTIONS = STATE_LAWS.map((s) => ({ value: s.code, label: s.code === 'DC' ? 'Washington, DC' : s.name }));
+
+/** One question that opens with a tap. The answer stays in the page (hidden), so search engines still read it. */
+function FaqItem({ q, a, startOpen }: { q: string; a: string; startOpen?: boolean }) {
+  const [open, setOpen] = useState(!!startOpen);
+  return (
+    <View style={styles.faqItem}>
+      <Pressable onPress={() => setOpen((o) => !o)} accessibilityRole="button" accessibilityState={{ expanded: open }} style={styles.faqRow}>
+        <Text style={styles.faqQ} accessibilityRole="header" aria-level={3}>{q}</Text>
+        <Text style={styles.faqSign}>{open ? '−' : '+'}</Text>
+      </Pressable>
+      <Text style={[styles.faqA, !open && styles.hidden]}>{a}</Text>
+    </View>
+  );
+}
+
 export default function Home() {
   // Real members from both sides (Seth's rule: the homepage shows surrogates
   // and intended parents to everyone; Browse narrows to the other side).
   const [featured, setFeatured] = useState<PreviewRow[]>([]);
   // True until the first load finishes, so the grid never flashes placeholder content.
   const [loadingFeatured, setLoadingFeatured] = useState(true);
+  const [stateCode, setStateCode] = useState('');
   // After a member deletes their account they land here with ?deleted=1.
   const { deleted } = useLocalSearchParams<{ deleted?: string }>();
   useEffect(() => {
-    featuredProfiles(6)
+    featuredProfiles(isApp ? 6 : 8)
       .then(setFeatured)
       .catch(() => setFeatured([]))
       .finally(() => setLoadingFeatured(false));
@@ -134,52 +166,74 @@ export default function Home() {
           </View>
         ) : null}
 
-        {/* Logged-in members get their next step in place of the sign-up buttons. The
-            public hero stays in the published page, so search engines read it. */}
-        {session && profileChecked && (profile || agency) ? (
-          <MemberHero profile={profile} agency={agency} />
-        ) : (
-        <View style={styles.hero}>
-          <Text
-            style={styles.headline}
-            accessibilityRole="header"
-            aria-level={1}
-          >
-            Every match{" "}
-            <Text style={styles.headlineAccent}>starts here.</Text>
-          </Text>
-          <Text style={styles.lead}>
-            One place for intended parents and gestational surrogates to find
-            each other, without an agency or with one, with every profile
-            clearly labelled. Free for everyone, with no match fees.
-          </Text>
-          <View style={styles.ctaRow}>
-            <Button label="I'm a surrogate" onPress={() => router.push('/sign-up?role=surrogate')} />
-            <Button label="We're intended parents" variant="secondary" onPress={() => router.push('/sign-up?role=intended_parent')} />
-            <Button label="I'm an agency" variant="secondary" onPress={() => router.push('/sign-up?role=agency')} />
-          </View>
-          <View style={styles.soonPill}>
-            <Text style={styles.soonText}>
-              Now open · free for everyone
-            </Text>
+        {/* Hero: words on the left, photo on the right; they stack on phones.
+            Logged-in members get their next step in place of the sign-up buttons.
+            The public hero stays in the published page, so search engines read it. */}
+        <View style={styles.heroRow}>
+          {session && profileChecked && (profile || agency) ? (
+            <View style={styles.heroCopy}>
+              <MemberHero profile={profile} agency={agency} />
+            </View>
+          ) : (
+            <View style={styles.heroCopy}>
+              <Text style={styles.headline} accessibilityRole="header" aria-level={1}>
+                Find your connection.{'\n'}
+                <Text style={styles.headlineAccent}>Start your journey.</Text>
+              </Text>
+              <Text style={styles.lead}>
+                Meet gestational surrogates and intended parents directly. Browse profiles and start conversations for free.
+              </Text>
+              <View style={styles.ctaRow}>
+                <Button label="I'm a surrogate" onPress={() => router.push('/sign-up?role=surrogate')} />
+                <Button label="We're intended parents" variant="secondary" onPress={() => router.push('/sign-up?role=intended_parent')} />
+                <Button label="I'm an agency" variant="secondary" onPress={() => router.push('/sign-up?role=agency')} />
+              </View>
+              <View style={styles.soonPill}>
+                <Text style={styles.soonText}>Now open · free for everyone</Text>
+              </View>
+            </View>
+          )}
+          <View style={styles.heroPhoto}>
+            <View style={styles.heroFrame}>
+            <Image
+              source={require('../../assets/home-connection.webp')}
+              style={styles.heroImg}
+              resizeMode="cover"
+              accessibilityLabel="Two parents holding their newborn in a hospital room, with a smiling woman beside them"
+            />
+            </View>
           </View>
         </View>
-        )}
 
-        <View style={styles.sectionHead}>
-          <Text style={styles.h2} accessibilityRole="header" aria-level={2}>
-            Browsing right now
-          </Text>
-          <Text style={styles.sectionNote}>
-            {loadingFeatured || featured.length > 0
-              ? "Members on the platform right now. Tap a card to see their preview, or browse everyone."
-              : "Real members will appear here as they finish their profiles."}
-          </Text>
+        <View style={styles.band}>
+          {BENEFITS.map((b) => (
+            <View key={b.title} style={styles.benefit}>
+              <BenefitIcon name={b.icon} />
+              <View>
+                <Text style={styles.benefitTitle}>{b.title}</Text>
+                <Text style={styles.benefitNote}>{b.note}</Text>
+              </View>
+            </View>
+          ))}
+        </View>
+
+        <View style={styles.titleRow}>
+          <View style={styles.titleText}>
+            <Text style={styles.h2} accessibilityRole="header" aria-level={2}>
+              Meet our community
+            </Text>
+            <Text style={styles.sectionNote}>
+              {loadingFeatured || featured.length > 0
+                ? 'Members on the platform right now. Tap a card to see their preview.'
+                : 'Real members will appear here as they finish their profiles.'}
+            </Text>
+          </View>
+          <Link href="/browse" style={styles.textLink}>Browse all profiles</Link>
         </View>
 
         <View style={styles.cardGrid}>
           {loadingFeatured
-            ? [0, 1, 2].map((i) => <View key={i} style={styles.cardPlaceholder} accessibilityLabel="Loading profiles" />)
+            ? [0, 1, 2, 3].map((i) => <View key={i} style={styles.cardPlaceholder} accessibilityLabel="Loading profiles" />)
             : featured.map((p) => (
                 <ProfileCard
                   key={p.id}
@@ -187,67 +241,75 @@ export default function Home() {
                   state={placeLabel(p)}
                   role={p.role}
                   verified={verifiedLabel(p)}
-                  headline={p.headline_tags.join(" · ")}
+                  headline={p.headline_tags.join(' · ')}
                   typeLabel={profileTypeLabel(p)}
                   agency={p.profile_type === 'agency'}
                   photoUrl={p.photo_url}
                   photoUrls={p.photo_urls}
                   onPress={() => router.push(`/profile/${p.id}`)}
+                  style={styles.cardCell}
                 />
               ))}
         </View>
-        <View style={styles.ctaRow}>
-          <Button label="Browse all profiles" variant="secondary" onPress={() => router.push("/browse")} />
-        </View>
 
-        <View style={styles.trust}>
-          <Text style={styles.trustTitle}>Built for trust, not fees</Text>
-          {TRUST_POINTS.map((t) => (
-            <Text key={t} style={styles.trustItem}>
-              {t}
-            </Text>
-          ))}
-        </View>
-
-        <View style={styles.steps}>
-          {STEPS.map(([title, body], i) => (
-            <View key={title} style={styles.step}>
-              <Text style={styles.stepNumber}>{i + 1}</Text>
-              <Text style={styles.stepTitle}>{title}</Text>
-              <Text style={styles.stepBody}>{body}</Text>
-            </View>
-          ))}
-        </View>
-
-        <View style={styles.guides}>
-          <Text style={styles.h2} accessibilityRole="header" aria-level={2}>
-            Guides to surrogacy without an agency
+        <View style={styles.how}>
+          <Text style={[styles.h2, styles.center]} accessibilityRole="header" aria-level={2}>
+            How it works
           </Text>
-          <Text style={styles.sectionNote}>
-            What we wish we had known when we went independent: the steps, the costs, the law in your state, and how to stay safe.
-          </Text>
-          <View style={styles.guideGrid}>
-            {GUIDES.map(([label, path]) => (
-              <Link key={path} href={path as Href} style={styles.guideLink}>{label}</Link>
+          <View style={styles.steps}>
+            {STEPS.map(([title, body], i) => (
+              <View key={title} style={styles.step}>
+                <Text style={styles.stepNumber}>{i + 1}</Text>
+                <Text style={[styles.stepTitle, styles.center]}>{title}</Text>
+                <Text style={[styles.stepBody, styles.center]}>{body}</Text>
+              </View>
             ))}
           </View>
-          <Link href="/resources" style={styles.allGuides}>All guides and resources</Link>
+          <Link href="/how-it-works" style={[styles.textLink, styles.center]}>Read how it works</Link>
         </View>
 
-        <View style={styles.faq}>
-          <Text style={styles.h2} accessibilityRole="header" aria-level={2}>
-            Common questions about independent surrogacy
-          </Text>
-          {FAQ.map(([q, a]) => (
-            <View key={q} style={styles.faqItem}>
-              <Text style={styles.faqQ} accessibilityRole="header" aria-level={3}>{q}</Text>
-              <Text style={styles.faqA}>{a}</Text>
+        <View style={styles.stateBar}>
+          <Text style={styles.h2} accessibilityRole="header" aria-level={2}>Browse by state</Text>
+          <NativeSelect options={STATE_OPTIONS} value={stateCode} onChange={setStateCode} placeholder="Choose a state" accessibilityLabel="Choose a state" width={260} />
+          <Button label="See profiles" onPress={() => router.push(stateCode ? `/browse?state=${stateCode}` : '/browse')} />
+        </View>
+
+        <View style={styles.twoCol}>
+          <View style={styles.col}>
+            <Text style={styles.h2} accessibilityRole="header" aria-level={2}>
+              Guides to surrogacy without an agency
+            </Text>
+            <Text style={styles.sectionNote}>
+              What we wish we had known when we went independent: the steps, the costs, the law in your state, and how to stay safe.
+            </Text>
+            <View style={styles.list}>
+              {GUIDES.map(([label, path]) => (
+                <Link key={path} href={path as Href} style={styles.guideLink}>
+                  {label}  →
+                </Link>
+              ))}
             </View>
-          ))}
-          <View style={styles.ctaRow}>
-            <Button label="Read how it works" variant="secondary" onPress={() => router.push("/how-it-works")} />
-            <Button label="Safety and resources" variant="secondary" onPress={() => router.push("/resources")} />
+            <Link href="/resources" style={styles.textLink}>All guides and resources</Link>
           </View>
+          <View style={styles.col}>
+            <Text style={styles.h2} accessibilityRole="header" aria-level={2}>
+              Common questions about independent surrogacy
+            </Text>
+            <Text style={styles.sectionNote}>Tap a question to read the answer.</Text>
+            <View style={styles.list}>
+              {FAQ.map(([q, a], i) => (
+                <FaqItem key={q} q={q} a={a} startOpen={i === 0} />
+              ))}
+            </View>
+          </View>
+        </View>
+
+        <View style={styles.join}>
+          <Text style={[styles.h2, styles.joinTitle]} accessibilityRole="header" aria-level={2}>
+            Ready to take the first step?
+          </Text>
+          <Text style={styles.joinNote}>Free for surrogates, intended parents and agencies.</Text>
+          <Button label="Join free" variant="secondary" onPress={() => router.push('/join')} />
         </View>
 
         <Disclaimer />
@@ -267,38 +329,18 @@ const styles = StyleSheet.create({
     paddingBottom: space.xl,
   },
   inner: {
-    width: "100%",
+    width: '100%',
     maxWidth: MAX_WIDTH,
-    alignSelf: "center",
+    alignSelf: 'center',
     paddingHorizontal: space.md,
   },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingVertical: space.md,
-  },
-  wordmarkRow: { flexDirection: "row", alignItems: "center", gap: 8 },
-  mark: {
-    width: 26,
-    height: 26,
-    borderTopLeftRadius: 13,
-    borderTopRightRadius: 13,
-    borderWidth: 3,
-    borderBottomWidth: 0,
-    borderColor: colors.primary,
-    alignItems: "center",
-    justifyContent: "flex-end",
-  },
-  markDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: colors.accent,
-    marginBottom: 3,
-  },
-  wordmark: { fontFamily: fonts.heading, fontSize: 20, color: colors.text },
-  hero: { paddingTop: space.lg, gap: space.md, maxWidth: 720 },
+  // Two columns on wide screens, stacked on phones (each column wraps below 440px).
+  heroRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.xl, paddingTop: space.lg, paddingBottom: space.xl },
+  heroCopy: { flexGrow: 1, flexShrink: 1, flexBasis: 440, gap: space.md },
+  heroPhoto: { flexGrow: 1, flexShrink: 1, flexBasis: 440 },
+  heroFrame: { width: '100%', aspectRatio: 1.48, overflow: 'hidden', borderTopLeftRadius: 180, borderTopRightRadius: radius.lg, borderBottomLeftRadius: radius.lg, borderBottomRightRadius: radius.lg, backgroundColor: colors.surfaceSoft },
+  heroImg: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
+  // Text styles below are unchanged from the previous homepage.
   headline: {
     fontFamily: fonts.heading,
     fontSize: 40,
@@ -312,9 +354,9 @@ const styles = StyleSheet.create({
     lineHeight: 26,
     color: colors.textMuted,
   },
-  ctaRow: { flexDirection: "row", flexWrap: "wrap", gap: space.sm },
+  ctaRow: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   soonPill: {
-    alignSelf: "flex-start",
+    alignSelf: 'flex-start',
     backgroundColor: colors.surfaceSoft,
     borderRadius: radius.pill,
     paddingHorizontal: 12,
@@ -325,49 +367,45 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: colors.secondary,
   },
-  sectionHead: { paddingTop: space.xl, paddingBottom: space.sm, gap: 4 },
+  band: {
+    backgroundColor: colors.surfaceSoft,
+    borderRadius: radius.lg,
+    paddingVertical: space.md,
+    paddingHorizontal: space.lg,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-around',
+    gap: space.md,
+  },
+  benefit: { flexDirection: 'row', alignItems: 'center', gap: 12, flexBasis: 250, flexGrow: 1, justifyContent: 'flex-start', paddingLeft: space.md },
+  benefitTitle: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.text },
+  benefitNote: { fontFamily: fonts.body, fontSize: 13, color: colors.textMuted },
+  titleRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: space.sm, paddingTop: space.xl, paddingBottom: space.sm },
+  titleText: { gap: 4, flexShrink: 1 },
   h2: { fontFamily: fonts.heading, fontSize: 24, color: colors.text },
   sectionNote: {
     fontFamily: fonts.body,
     fontSize: 14,
+    lineHeight: 20,
     color: colors.textSubtle,
   },
-  // Vertical feed: one column on phones, wraps into 2 to 3 columns on wider screens.
+  textLink: { fontFamily: fonts.body, fontSize: 15, color: colors.primary, textDecorationLine: 'underline' },
+  center: { textAlign: 'center', alignSelf: 'center' },
+  // Four across on desktop, two on tablets, one on phones.
+  cardGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md, paddingVertical: space.sm },
+  cardCell: { flexBasis: 240 },
   cardPlaceholder: {
     // Same footprint as a ProfileCard, so the page does not jump when real cards arrive.
     flexGrow: 1,
-    flexBasis: 300,
+    flexBasis: 240,
     maxWidth: 560,
     aspectRatio: 0.82,
     borderRadius: radius.lg,
     backgroundColor: colors.surfaceSoft,
   },
-  cardGrid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: space.md,
-    paddingVertical: space.sm,
-  },
-  trust: {
-    marginTop: space.lg,
-    backgroundColor: colors.surfaceSoft,
-    borderRadius: radius.lg,
-    padding: space.lg,
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: space.sm,
-    columnGap: space.lg,
-    alignItems: "center",
-  },
-  trustTitle: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.text },
-  trustItem: { fontFamily: fonts.body, fontSize: 15, color: colors.textMuted },
-  steps: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: space.lg,
-    paddingVertical: space.xl,
-  },
-  step: { flexGrow: 1, flexBasis: 260, gap: 6 },
+  how: { paddingTop: space.xl, gap: space.md },
+  steps: { flexDirection: 'row', flexWrap: 'wrap', gap: space.lg, paddingVertical: space.sm },
+  step: { flexGrow: 1, flexBasis: 260, gap: 6, alignItems: 'center', paddingHorizontal: space.md },
   stepNumber: { fontFamily: fonts.heading, fontSize: 32, color: colors.accent },
   stepTitle: { fontFamily: fonts.bodyBold, fontSize: 17, color: colors.text },
   stepBody: {
@@ -376,25 +414,44 @@ const styles = StyleSheet.create({
     lineHeight: 23,
     color: colors.textMuted,
   },
-  guides: { gap: space.sm, paddingBottom: space.xl, maxWidth: 980 },
-  guideGrid: { flexDirection: "row", flexWrap: "wrap", gap: space.sm },
+  stateBar: {
+    marginTop: space.xl,
+    backgroundColor: colors.surfaceSoft,
+    borderRadius: radius.lg,
+    padding: space.lg,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: space.md,
+  },
+  twoCol: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xl, paddingVertical: space.xl },
+  col: { flexGrow: 1, flexShrink: 1, flexBasis: 420, gap: space.sm },
+  list: { borderTopWidth: 1, borderTopColor: colors.border },
   guideLink: {
-    flexGrow: 1,
-    flexBasis: 280,
     fontFamily: fonts.bodyMedium,
     fontSize: 15,
     lineHeight: 22,
     color: colors.primary,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.md,
-    paddingHorizontal: space.md,
-    paddingVertical: 12,
+    paddingVertical: 14,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
   },
-  allGuides: { fontFamily: fonts.body, fontSize: 15, color: colors.primary, textDecorationLine: "underline" },
-  faq: { gap: space.md, paddingBottom: space.xl, maxWidth: 820 },
-  faqItem: { gap: 4 },
-  faqQ: { fontFamily: fonts.bodyBold, fontSize: 17, color: colors.text },
-  faqA: { fontFamily: fonts.body, fontSize: 15, lineHeight: 23, color: colors.textMuted },
+  faqItem: { borderBottomWidth: 1, borderBottomColor: colors.border },
+  faqRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: space.sm, paddingVertical: 14 },
+  faqQ: { fontFamily: fonts.bodyBold, fontSize: 17, color: colors.text, flexShrink: 1 },
+  faqSign: { fontFamily: fonts.bodyBold, fontSize: 20, color: colors.primary },
+  faqA: { fontFamily: fonts.body, fontSize: 15, lineHeight: 23, color: colors.textMuted, paddingBottom: 14 },
+  hidden: { display: 'none' },
+  join: {
+    backgroundColor: colors.primary,
+    borderRadius: radius.lg,
+    paddingVertical: space.xl,
+    paddingHorizontal: space.md,
+    alignItems: 'center',
+    gap: space.md,
+    marginBottom: space.lg,
+  },
+  joinTitle: { color: colors.primaryText, textAlign: 'center' },
+  joinNote: { fontFamily: fonts.body, fontSize: 15, color: '#F3ECE4', textAlign: 'center' },
 });
