@@ -18,7 +18,7 @@ import { Checkbox, FormMessage, TextField } from '@/components/form';
 import { Screen } from '@/components/Screen';
 import { SocialButtons } from '@/components/SocialButtons';
 import { ScreeningAttestation } from '@/components/ScreeningAttestation';
-import { LEGAL_VERSION } from '@/config/settings';
+import { AGENCIES_ENABLED, LEGAL_VERSION } from '@/config/settings';
 import { friendlyAuthError, type Role } from '@/lib/auth';
 import { rememberPendingSignup } from '@/lib/social';
 import { supabase } from '@/lib/supabase';
@@ -29,14 +29,14 @@ export function generateMetadata() {
   return pageMeta({
     title: 'Create Your Free Profile',
     description:
-      'Sign up as a gestational surrogate, intended parent or agency. Free for everyone, no match fees, and every profile is labelled independent or agency.',
+      'Sign up as a gestational surrogate or intended parent. Free to join, with no match fees.',
     path: '/sign-up',
   });
 }
 
 export default function SignUp() {
   const params = useLocalSearchParams<{ role?: string }>();
-  const isAgency = params.role === 'agency';
+  const isAgency = AGENCIES_ENABLED && params.role === 'agency';
   const role: Role = params.role === 'surrogate' ? 'surrogate' : 'intended_parent';
   const minAge = role === 'surrogate' ? 21 : 18;
   // Agency sign-up asks for the business basics up front; details come after.

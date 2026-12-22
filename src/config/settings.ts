@@ -33,8 +33,16 @@ export const SITE = {
 } as const;
 
 /**
+ * Agency accounts are switched off (2026-12-22): no agency sign-up, no agency
+ * labels or filters, and agency-posted client profiles are hidden from members.
+ * The agency screens, admin tools and database are all still in place. To bring
+ * the feature back, set this to true and run the one-line SQL in docs/AGENCIES.md.
+ */
+export const AGENCIES_ENABLED: boolean = false;
+
+/**
  * Version label of the legal documents (Terms, Privacy Policy, Disclaimer,
  * message-review notice). Bump it when the attorney-approved text changes so
  * we know which version each member agreed to.
  */
-export const LEGAL_VERSION = '2026-12-18';
+export const LEGAL_VERSION = '2026-12-22';

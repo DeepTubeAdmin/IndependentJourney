@@ -10,6 +10,7 @@
  * Wording in this file is shown to members. Flagged for attorney review.
  */
 import type { Role } from '@/lib/auth';
+import { AGENCIES_ENABLED } from '@/config/settings';
 
 export type FieldType = 'text' | 'textarea' | 'number' | 'money' | 'date' | 'state' | 'country' | 'single' | 'multi' | 'yesno';
 
@@ -91,12 +92,14 @@ export const US_STATES: Option[] = [
 /**
  * Asked of every independent member (both roles) on the first step. Agency-
  * posted profiles skip these: they are labelled "Agency" automatically.
+ * While agency accounts are off there are no agency clients to choose, so the
+ * "who are you open to matching with" question is left out (it stays 'both').
  */
-const AGENCY_QUESTIONS: Field[] = [
-  { key: 'profile_type', table: 'profiles', label: 'Do you already work with a surrogacy agency?', type: 'single', required: true, options: [{ value: 'independent', label: 'No, I am independent' }, { value: 'with_agency', label: 'Yes, I work with an agency' }], help: 'This is about you today. Shown on your profile as "Independent", or "Independent or agency" if you also work with one.' },
+const AGENCY_QUESTIONS: Field[] = ([
+  { key: 'profile_type', table: 'profiles', label: 'Do you already work with a surrogacy agency?', type: 'single', required: true, options: [{ value: 'independent', label: 'No, I am independent' }, { value: 'with_agency', label: 'Yes, I work with an agency' }], help: 'This is about you today. If you do, your profile says so, so the people you meet know from the start.' },
   { key: 'agency_name', table: 'profiles', label: 'Agency name (optional)', type: 'text', maxLength: 80, help: 'Only if you work with one.' },
   { key: 'journey_types', table: 'profiles', label: 'Who are you open to matching with?', type: 'single', required: true, options: [{ value: 'independent_only', label: 'Independent members only' }, { value: 'agency_only', label: 'Agency clients only' }, { value: 'both', label: 'Independent members or agency clients' }], help: 'Agencies can post profiles for the clients they represent. Agencies can never write to you first; you decide whether to write to one of their profiles. If you choose Independent members only, agency profiles are also hidden from your browsing.' },
-];
+] as Field[]).filter((f) => AGENCIES_ENABLED || f.key !== 'journey_types');
 
 /** Medical clearance, answered by an agency in place of the private health step. */
 const CLEARANCE: Option[] = [

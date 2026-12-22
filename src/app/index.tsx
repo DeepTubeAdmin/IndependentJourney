@@ -47,16 +47,8 @@ const FAQ: [string, string][] = [
     "No. We are an introduction platform. We never match, screen medically, hold money or give legal or medical advice. Once you have met someone here, your clinic and attorneys take it from there.",
   ],
   [
-    "What does the Independent or Agency label mean?",
-    "Every profile says who is behind it. Independent means the member posted it themselves. Agency means a surrogacy agency posted it for a client they represent, with the agency's name shown; messages to that profile go to the agency. Some independent members also note that they are working with an agency.",
-  ],
-  [
-    "Can agencies use Independent Journey?",
-    "Yes. Agencies can create an account and post profiles for the surrogates and intended parents they represent, using the same questionnaire as everyone else. Agencies cannot message members first: a member writes to an agency profile, and the agency replies.",
-  ],
-  [
     "How much does it cost?",
-    "Nothing. Independent Journey is free for everyone: surrogates, intended parents and agencies. Creating a profile, reading full profiles, messaging and identity verification are all free. There are no match fees and no fees tied to a pregnancy or birth.",
+    "Nothing. Independent Journey is free for surrogates and for intended parents. Creating a profile, reading full profiles, messaging and identity verification are all free. There are no match fees and no fees tied to a pregnancy or birth.",
   ],
   [
     "How do I know a profile is real?",
@@ -186,7 +178,6 @@ export default function Home() {
               <View style={styles.ctaRow}>
                 <Button label="I'm a surrogate" onPress={() => router.push('/sign-up?role=surrogate')} />
                 <Button label="We're intended parents" variant="secondary" onPress={() => router.push('/sign-up?role=intended_parent')} />
-                <Button label="I'm an agency" variant="secondary" onPress={() => router.push('/sign-up?role=agency')} />
               </View>
               <View style={styles.soonPill}>
                 <Text style={styles.soonText}>Now open · free for everyone</Text>
@@ -308,7 +299,7 @@ export default function Home() {
           <Text style={[styles.h2, styles.joinTitle]} accessibilityRole="header" aria-level={2}>
             Ready to take the first step?
           </Text>
-          <Text style={styles.joinNote}>Free for surrogates, intended parents and agencies.</Text>
+          <Text style={styles.joinNote}>Free for surrogates and intended parents.</Text>
           <Button label="Join free" variant="secondary" onPress={() => router.push('/join')} />
         </View>
 

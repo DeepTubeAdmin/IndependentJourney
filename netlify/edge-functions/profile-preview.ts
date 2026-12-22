@@ -96,7 +96,7 @@ export function tags(row: Row | null, id: string, origin: string): { title: stri
   const highlights = (row.headline_tags ?? []).filter(Boolean).join(' · ');
   const title = `${row.display_name} · ${place(row)} · ${role}${highlights ? ` · ${highlights}` : ''}`;
   const bits: string[] = [roleLong];
-  bits.push(agency ? (row.agency_name ? `Agency: ${row.agency_name}` : 'Agency') : 'Independent');
+  if (agency) bits.push(row.agency_name ? `Agency: ${row.agency_name}` : 'Agency');
   if (row.is_verified && !agency) bits.push('Identity verified');
   for (const t of row.headline_tags ?? []) bits.push(t);
   const description = `${bits.join(' · ')}. See the full profile on ${SITE_NAME}.`;

@@ -1,5 +1,17 @@
 # Agency accounts
 
+> **Switched off on 2026-12-22 (migration 51, `supabase/migrations/20261228000000_agencies_off.sql`).**
+> The feature had no take-up, so it is hidden from the website. Nothing was deleted: the agency screens,
+> the admin Agencies page, the agencies table and every client profile are still here.
+> While it is off there is no agency sign-up, no Independent/Agency badge or filter, agency-posted
+> profiles are hidden from members, and the "who are you open to matching with" question is not asked.
+> Members can still say on their own profile that they work with an agency.
+>
+> **To bring it back:** set `AGENCIES_ENABLED` to `true` in `src/config/settings.ts`, run
+> `update public.app_settings set value = 'true' where key = 'agencies_enabled';` in the Supabase SQL editor,
+> then restore the public wording that was removed (homepage button and FAQ, How it works box, Join card,
+> Terms "Agency accounts" section). The pull request that switched it off shows exactly what was removed.
+
 Added 2026-11-12 (migration 23, `supabase/migrations/20261130000000_agencies.sql`).
 
 ## What an agency account is

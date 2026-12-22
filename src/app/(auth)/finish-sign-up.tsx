@@ -12,7 +12,7 @@ import { Button } from '@/components/Button';
 import { Checkbox, FormMessage, TextField } from '@/components/form';
 import { Screen } from '@/components/Screen';
 import { ScreeningAttestation } from '@/components/ScreeningAttestation';
-import { LEGAL_VERSION } from '@/config/settings';
+import { AGENCIES_ENABLED, LEGAL_VERSION } from '@/config/settings';
 import { type Role, useSession } from '@/lib/auth';
 import { privateMeta } from '@/lib/seo';
 import { completeAgencySignup, completeSignup, readPendingSignup } from '@/lib/social';
@@ -86,7 +86,7 @@ export default function FinishSignUp() {
       <View style={styles.roles}>
         <RoleCard selected={role === 'surrogate'} title="I'm a surrogate" body="Free. You must be 21 or older." onPress={() => setRole('surrogate')} />
         <RoleCard selected={role === 'intended_parent'} title="We're intended parents" body="Free. You must be 18 or older." onPress={() => setRole('intended_parent')} />
-        <RoleCard selected={role === 'agency'} title="We're an agency" body="Post profiles for the clients you represent." onPress={() => setRole('agency')} />
+        {AGENCIES_ENABLED ? <RoleCard selected={role === 'agency'} title="We're an agency" body="Post profiles for the clients you represent." onPress={() => setRole('agency')} /> : null}
       </View>
       {errors.role ? <Text style={styles.error}>{errors.role}</Text> : null}
       <Text style={styles.note}>You can't change this later, so pick carefully.</Text>

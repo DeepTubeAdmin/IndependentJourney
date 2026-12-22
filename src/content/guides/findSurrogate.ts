@@ -22,7 +22,7 @@ export const FIND_SURROGATE: Guide = {
       kind: 'bullets',
       items: [
         'People you already know. A relative or friend who offers to carry.',
-        'Matching sites built for it. Independent Journey lets intended parents and surrogates create free profiles, browse each other, and message directly. Profiles show whether a member is independent or represented by an agency.',
+        'Matching sites built for it. Independent Journey lets intended parents and surrogates create free profiles, browse each other, and message directly. A member who already works with an agency says so on their profile.',
         'Online communities. Surrogacy groups on social media are active, but nobody checks who is behind an account, so be more careful there.',
         'Referrals. Fertility clinics and reproductive attorneys sometimes know surrogates who have completed a journey and want to do another.',
       ],
