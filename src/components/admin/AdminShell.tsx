@@ -4,6 +4,7 @@
 import { Link, usePathname } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { Logo } from '../Logo';
 import { SITE } from '@/config/settings';
 import { colors, fonts, radius, space } from '@/lib/theme';
 
@@ -27,6 +28,7 @@ export function AdminShell({ title, intro, children }: { title: string; intro?: 
     <ScrollView style={styles.page} contentContainerStyle={styles.content}>
       <View style={styles.inner}>
         <View style={styles.top}>
+          <Logo size={36} accessibilityLabel="" />
           <Link href="/" style={styles.wordmark}>
             {SITE.name}
           </Link>
@@ -75,18 +77,18 @@ export function KV({ k, v }: { k: string; v: React.ReactNode }) {
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background },
   content: { padding: space.md, paddingBottom: space.xxl, alignItems: 'center' },
-  inner: { width: '100%', maxWidth: 1040, gap: space.md },
+  inner: { width: '100%', maxWidth: 1148, gap: space.md },
   top: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   wordmark: { fontFamily: fonts.heading, fontSize: 20, color: colors.primary },
   adminTag: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.secondary, backgroundColor: colors.surfaceSoft, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 3, overflow: 'hidden' },
-  nav: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
+  nav: { backgroundColor: colors.surfaceSoft, padding: space.sm, borderRadius: radius.lg, flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
   navLink: { fontFamily: fonts.bodyMedium, fontSize: 14, color: colors.textMuted, paddingHorizontal: 12, paddingVertical: 8, borderRadius: radius.pill },
-  navActive: { backgroundColor: colors.surface, color: colors.text, borderWidth: 1, borderColor: colors.border },
-  title: { fontFamily: fonts.heading, fontSize: 30, color: colors.text, marginTop: space.sm },
+  navActive: { backgroundColor: colors.secondary, color: colors.surface, borderWidth: 1, borderColor: colors.border },
+  title: { fontFamily: fonts.heading, fontSize: 36, lineHeight: 44, color: colors.text, marginTop: space.sm },
   intro: { fontFamily: fonts.body, fontSize: 15, color: colors.textMuted, lineHeight: 22, marginTop: -space.sm },
   body: { gap: space.md },
   panel: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, padding: space.lg, gap: space.sm },
-  panelTitle: { fontFamily: fonts.heading, fontSize: 18, color: colors.text, marginBottom: space.xs },
+  panelTitle: { fontFamily: fonts.heading, fontSize: 22, color: colors.text, marginBottom: space.xs },
   kv: { flexDirection: 'row', gap: space.sm, flexWrap: 'wrap' },
   k: { fontFamily: fonts.bodyMedium, fontSize: 14, color: colors.textSubtle, minWidth: 180 },
   v: { fontFamily: fonts.body, fontSize: 14, color: colors.text, flex: 1, minWidth: 160 },

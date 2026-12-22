@@ -3,6 +3,7 @@
  */
 import { Pressable, StyleSheet, Text } from 'react-native';
 
+import { isApp } from '@/lib/platform';
 import { colors, fonts, radius } from '@/lib/theme';
 
 type Props = {
@@ -17,6 +18,7 @@ export function Button({ label, onPress, variant = 'primary', size = 'md', disab
   const secondary = variant === 'secondary';
   return (
     <Pressable
+      testID={isApp ? undefined : `ij-button-${variant}`}
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
@@ -38,6 +40,7 @@ export function Button({ label, onPress, variant = 'primary', size = 'md', disab
 
 const styles = StyleSheet.create({
   base: {
+    maxWidth: '100%',
     minHeight: 48,
     paddingHorizontal: 24,
     paddingVertical: 13,
@@ -48,7 +51,7 @@ const styles = StyleSheet.create({
   sm: { minHeight: 40, paddingHorizontal: 16, paddingVertical: 9 },
   primary: { backgroundColor: colors.primary },
   secondary: { backgroundColor: colors.surface, borderWidth: 2, borderColor: colors.secondaryBorder },
-  label: { fontFamily: fonts.bodyBold, fontSize: 16, color: colors.primaryText },
+  label: { textAlign: 'center', fontFamily: fonts.bodyBold, fontSize: 16, color: colors.primaryText },
   labelSm: { fontSize: 14 },
   labelSecondary: { color: colors.secondary },
 });

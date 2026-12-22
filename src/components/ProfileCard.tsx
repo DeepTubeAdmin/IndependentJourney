@@ -56,6 +56,7 @@ export function ProfileCard({ name, state, role, verified, headline, photoUrl, p
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
+      testID="ij-member-card"
       accessibilityLabel={`${name}, ${state}, ${ROLE_LABEL[role]}, ${agency ? 'agency' : 'independent'}${verified ? ', verified' : ''}`}
       style={({ pressed }) => [styles.card, style, pressed && { opacity: 0.92 }]}
     >

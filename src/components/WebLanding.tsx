@@ -1,7 +1,6 @@
 import { Link, router, type Href } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { STATE_LAWS } from '@/content/stateLaws';
-import { Logo } from './Logo';
 
 const benefits = [
   ['Free for Everyone', 'M12 21 3.7 12.6C-1.3 7.2 5.5-.4 11 5.1l1 1 1-1C18.5-.4 25.3 7.2 20.3 12.6Z'],
@@ -27,7 +26,6 @@ export function WebLanding({ memberHero, children, guides, faq }: Props) {
   const [state, setState] = useState('');
   return (
     <main className="ij">
-      <link rel="stylesheet" href="/landing.css" precedence="default" />
       {memberHero || (
         <section className="ij-hero">
           <div>
@@ -83,7 +81,6 @@ export function WebLanding({ memberHero, children, guides, faq }: Props) {
         <h2>Ready to take the first step?</h2>
         <Link href="/join" className="ij-btn ij-alt">Join free</Link>
       </section>}
-      <div className="ij-signature"><Logo size={36} accessibilityLabel="" /> Independent Journey</div>
     </main>
   );
 }

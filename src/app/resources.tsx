@@ -8,6 +8,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Disclaimer } from '@/components/Disclaimer';
 import { FormMessage } from '@/components/form';
+import { WebGroup } from '@/components/WebGroup';
 import { Screen } from '@/components/Screen';
 import { colors, fonts, radius, space } from '@/lib/theme';
 import { pageMeta } from '@/lib/seo';
@@ -96,13 +97,15 @@ export default function Resources() {
       {/* Longer articles get their own page; list them here. */}
       <View style={styles.card}>
         <Text style={styles.title} accessibilityRole="header" aria-level={2}>Guides</Text>
-        {ARTICLES.map((a) => (
-          <View key={String(a.path)} style={styles.article}>
-            {/* A real link, so search engines and AI tools can follow it. */}
-            <Link href={a.path} style={styles.articleTitle}>{a.title}</Link>
-            <Text style={styles.item}>{a.blurb}</Text>
-          </View>
-        ))}
+        <WebGroup kind="guides">
+          {ARTICLES.map((a) => (
+            <View key={String(a.path)} style={styles.article}>
+              {/* A real link, so search engines and AI tools can follow it. */}
+              <Link href={a.path} style={styles.articleTitle}>{a.title}</Link>
+              <Text style={styles.item}>{a.blurb}</Text>
+            </View>
+          ))}
+        </WebGroup>
       </View>
       {SECTIONS.map((s) => (
         <View key={s.title} style={styles.card}>

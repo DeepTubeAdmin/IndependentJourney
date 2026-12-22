@@ -18,20 +18,23 @@ export default function SavedPage() {
   const { session } = useSession();
   const [rows, setRows] = useState<PreviewRow[] | null>(null);
 
+  const userId = session?.user.id;
   useEffect(() => {
-    if (!session) return;
+    if (!userId) return;
+    let active = true;
     (async () => {
-      const ids = await listSavedIds(session.user.id);
+      const ids = await listSavedIds(userId);
       const found = await Promise.all(ids.map((id) => browseProfiles({ id }, 1).then((r) => r[0])));
-      setRows(found.filter(Boolean));
+      if (active) setRows(found.filter(Boolean));
     })();
-  }, [session?.user.id]);
+    return () => { active = false; };
+  }, [userId]);
 
   return (
     <Screen width={1200} title="Saved profiles" intro="Only you can see this list. Open a profile to send a message when you're ready.">
       {rows === null ? <Text style={styles.note}>Loading…</Text> : null}
       {rows && rows.length === 0 ? <Text style={styles.note}>Nothing saved yet. While browsing, tap “Save profile” to keep someone here.</Text> : null}
-      <View style={styles.grid}>
+      <View testID="ij-directory" style={styles.grid}>
         {(rows ?? []).map((p) => (
           <ProfileCard key={p.id} name={p.display_name} state={placeLabel(p)} role={p.role} verified={verifiedLabel(p)} headline={p.headline_tags.join(' · ') || 'Profile complete'} photoUrl={p.photo_url} onPress={() => router.push(`/profile/${p.id}`)} />
         ))}

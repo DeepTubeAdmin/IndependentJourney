@@ -76,7 +76,7 @@ export default function AgencyHome() {
       <StatusBanner data={data} />
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Agency details</Text>
+        <Text testID="ij-panel-title" style={styles.cardTitle}>Agency details</Text>
         <Text style={styles.note}>{data.is_complete ? 'Complete. Your name, website, location, services and fee ranges are shown on each client profile.' : 'Not finished yet. Members see these details on every profile you post, so they are needed before you can add client profiles.'}</Text>
         <View style={styles.row}>
           <Button label={data.is_complete ? 'Edit agency details' : 'Finish agency details'} variant={data.is_complete ? 'secondary' : 'primary'} onPress={() => router.push('/agency/details/0')} />
@@ -91,7 +91,7 @@ export default function AgencyHome() {
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Client profiles</Text>
+        <Text testID="ij-panel-title" style={styles.cardTitle}>Client profiles</Text>
         <Text style={styles.note}>
           Each profile uses the same questionnaire as independent members and is labelled with your agency name. Only post a client who has agreed in writing to be listed. Health questions are skipped; we ask about OB and clinic clearance instead.
         </Text>

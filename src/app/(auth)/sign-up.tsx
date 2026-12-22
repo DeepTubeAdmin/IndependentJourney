@@ -23,6 +23,7 @@ import { friendlyAuthError, type Role } from '@/lib/auth';
 import { rememberPendingSignup } from '@/lib/social';
 import { supabase } from '@/lib/supabase';
 import { colors, fonts } from '@/lib/theme';
+import { useClientReady } from '@/lib/useClientReady';
 import { pageMeta } from '@/lib/seo';
 
 export function generateMetadata() {
@@ -35,6 +36,7 @@ export function generateMetadata() {
 }
 
 export default function SignUp() {
+  const ready = useClientReady();
   const params = useLocalSearchParams<{ role?: string }>();
   const isAgency = params.role === 'agency';
   const role: Role = params.role === 'surrogate' ? 'surrogate' : 'intended_parent';
@@ -118,6 +120,14 @@ export default function SignUp() {
     }
     // With email confirmation on, there is no session yet: send them to check their inbox.
     router.replace({ pathname: '/verify-email', params: { email: email.trim().toLowerCase(), pending: data.session ? '0' : '1' } });
+  }
+
+  if (!ready) {
+    return (
+      <Screen title="Create your free account">
+        <Link href="/join" style={styles.link}>Choose your account type</Link>
+      </Screen>
+    );
   }
 
   return (

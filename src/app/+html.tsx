@@ -49,6 +49,8 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="theme-color" content="#F8F5EF" />
         <ScrollViewStyleReset />
+        <link rel="stylesheet" href="/landing.css" />
+        <link rel="stylesheet" href="/site.css" />
         <style dangerouslySetInnerHTML={{ __html: 'body{background-color:#F8F5EF;}' }} />
         {/* Favicons: the SVG scales everywhere; the PNGs are what Google shows next to the site in search results (multiples of 48px). */}
         <link rel="icon" href="/favicon.ico" sizes="48x48" />

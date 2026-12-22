@@ -274,7 +274,7 @@ export default function Home() {
 
           </>
         )}
-        <Disclaimer />
+        <Disclaimer siteFooter />
       </View>
     </ScrollView>
   );

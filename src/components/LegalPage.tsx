@@ -12,7 +12,7 @@ export function LegalPage({ title, sections }: { title: string; sections: { head
   return (
     <Screen title={title} intro={`Version ${LEGAL_VERSION}`} width={720} showWordmark>
       {sections.map((s) => (
-        <Text key={s.heading}>
+        <Text key={s.heading} testID="ij-legal">
           <Text style={styles.heading}>{s.heading}{'\n'}</Text>
           <Text style={styles.body}>{s.body}</Text>
         </Text>

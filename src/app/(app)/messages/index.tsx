@@ -30,7 +30,7 @@ export default function Inbox() {
       <Text style={styles.banner}>{NEVER_SEND_MONEY}</Text>
       {isIp && anyLocked ? (
         <View style={styles.lockedBox}>
-          <Text style={styles.lockedTitle}>You have messages waiting</Text>
+          <Text testID="ij-panel-title" style={styles.lockedTitle}>You have messages waiting</Text>
           <Text style={styles.lockedText}>Surrogates have written to you, but messages are not open on your account right now. Open your access page to see why.</Text>
           <Button label="Check my access" size="sm" onPress={() => router.push('/membership')} />
         </View>

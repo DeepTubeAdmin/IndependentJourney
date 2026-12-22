@@ -19,6 +19,7 @@ import { browseProfiles, placeLabel, profileTypeLabel, verifiedLabel, type Brows
 import { formatDistance } from '@/lib/geo';
 import { alertableFilters, saveSearch } from '@/lib/notifications';
 import { colors, fonts, radius, space } from '@/lib/theme';
+import { useClientReady } from '@/lib/useClientReady';
 import { pageMeta } from '@/lib/seo';
 
 export function generateMetadata() {
@@ -39,8 +40,9 @@ const COMFORT = [{ value: 'comfortable', label: 'Comfortable' }, { value: 'to_di
 
 export default function Browse() {
   const { state, role } = useLocalSearchParams<{ state?: string; role?: string }>();
-  const startState = typeof state === 'string' && /^[A-Za-z]{2}$/.test(state) ? state.toUpperCase() : undefined;
-  const startRole = role === 'surrogate' || role === 'intended_parent' ? role : null;
+  const ready = useClientReady();
+  const startState = ready && typeof state === 'string' && /^[A-Za-z]{2}$/.test(state) ? state.toUpperCase() : undefined;
+  const startRole = ready && (role === 'surrogate' || role === 'intended_parent') ? role : null;
   // Apply landing-page filters before the first request, including on back/forward navigation.
   return <Directory key={`${startState}-${startRole}`} startState={startState} startRole={startRole} />;
 }
@@ -157,7 +159,7 @@ function Directory({ startState, startRole }: { startState?: string; startRole: 
       }
     >
       {!anon ? (
-        <View style={styles.filterBar}>
+        <View testID="ij-filters" style={styles.filterBar}>
           <Button label="Surrogates" variant={lookingFor === 'surrogate' ? 'primary' : 'secondary'} size="sm" onPress={() => switchSide('surrogate')} />
           <Button label="Intended parents" variant={lookingFor === 'intended_parent' ? 'primary' : 'secondary'} size="sm" onPress={() => switchSide('intended_parent')} />
           <Button label={showFilters ? 'Hide filters' : activeCount > 0 ? `Filters (${activeCount})` : 'Filters'} variant="secondary" size="sm" onPress={() => setShowFilters((v) => !v)} />
@@ -171,7 +173,7 @@ function Directory({ startState, startRole }: { startState?: string; startRole: 
       {saving && canSave && !anon ? (
         <View style={styles.saveBox}>
           <TextField label="Name this search" placeholder="e.g. Texas, verified" value={searchName} onChangeText={setSearchName} />
-          <View style={styles.filterBar}>
+          <View testID="ij-filters" style={styles.filterBar}>
             <Button label="Save and alert me" size="sm" onPress={onSaveSearch} />
             <Button label="Cancel" variant="secondary" size="sm" onPress={() => setSaving(false)} />
           </View>
@@ -263,7 +265,7 @@ function Directory({ startState, startRole }: { startState?: string; startRole: 
       {view === 'map' ? (
         <BrowseMap rows={rows} center={myPoint} onOpen={(id) => router.push(`/profile/${id}`)} />
       ) : (
-        <View style={styles.grid}>
+        <View testID="ij-directory" style={styles.grid}>
           {rows.map((p) => (
             <ProfileCard
               key={p.id}

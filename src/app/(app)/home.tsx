@@ -8,6 +8,7 @@ import { Platform, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { FormMessage } from '@/components/form';
+import { WebGroup } from '@/components/WebGroup';
 import { Screen } from '@/components/Screen';
 import { admin } from '@/lib/admin';
 import { createShareLink, getShareLink, revokeShareLink } from '@/lib/browse';
@@ -72,85 +73,87 @@ export default function Home() {
     <Screen title={`Welcome, ${name}`} intro={isSurrogate ? 'Thank you for being here.' : 'Your account is ready. Browse surrogate profiles and save the ones you like.'}>
       {notices.map((n) => (
         <View key={n.id} style={[styles.card, styles.noticeCard]}>
-          <Text style={styles.cardTitle}>A note from our safety team</Text>
+          <Text testID="ij-panel-title" style={styles.cardTitle}>A note from our safety team</Text>
           <Text style={styles.status}>{n.body}</Text>
           <Button label="Got it" variant="secondary" size="sm" onPress={() => { dismissNotice(n.id); setNotices((l) => l.filter((x) => x.id !== n.id)); }} />
         </View>
       ))}
 
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Messages</Text>
-        <Text style={styles.status}>{unread > 0 ? `You have ${unread} unread message${unread === 1 ? '' : 's'}.` : 'No unread messages.'}</Text>
-        <Button label={unread > 0 ? `Open messages (${unread})` : 'Open messages'} onPress={() => router.push('/messages')} />
-        {drafts.length > 0 && profile.is_complete ? (
-          <>
-            <Text style={styles.status}>You wrote a message before joining. It is saved and ready to send.</Text>
-            <Button label="Finish sending it" variant="secondary" size="sm" onPress={() => router.push(`/profile/${drafts[0]}`)} />
-          </>
-        ) : null}
-      </View>
-
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Your profile</Text>
-        <Text style={styles.status}>
-          {profile.is_complete ? 'Complete and visible to members' : 'Not finished yet: it stays hidden until every required question is answered and 3 photos are added.'}
-        </Text>
-        <Text style={styles.status}>{identityLine(profile.is_verified, idCheck)}</Text>
-        {verifyMsg ? <FormMessage kind="error" text={verifyMsg} /> : null}
-        {!profile.is_verified && idCheck?.status !== 'processing' ? (
-          <Button label={verifying ? 'Opening secure verification…' : 'Verify my identity (free)'} variant="secondary" disabled={verifying} onPress={onVerify} />
-        ) : null}
-        {profile.is_complete && profile.approx_lat == null ? (
-          <Text style={styles.status}>New: add your ZIP code (in “About you”) to appear on the map and sort by distance. Only your approximate area is shown.</Text>
-        ) : null}
-        <Button label={profile.is_complete ? 'Edit my profile' : 'Finish my profile'} onPress={() => router.push(profile.is_complete ? '/onboarding/review' : '/onboarding/0')} />
-      </View>
-
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>{isSurrogate ? 'Intended parents' : 'Surrogates'}</Text>
-        <Text style={styles.status}>
-          {isSurrogate
-            ? 'Read full intended-parent profiles any time. Complete your own profile to start conversations.'
-            : !membership || membership.free || membership.active
-              ? 'Read full surrogate profiles any time. Complete your own profile to start conversations.'
-              : 'Full surrogate profiles and messages are not open on your account right now.'}
-        </Text>
-        <View style={styles.row}>
-          <Button label="Browse" onPress={() => router.push('/browse')} />
-          <Button label="Saved profiles" variant="secondary" onPress={() => router.push('/saved')} />
-          {!isSurrogate && membership && !membership.free && !membership.active ? <Button label="Check my access" variant="secondary" onPress={() => router.push('/membership')} /> : null}
+      <WebGroup kind="dashboard">
+        <View style={styles.card}>
+          <Text testID="ij-panel-title" style={styles.cardTitle}>Messages</Text>
+          <Text style={styles.status}>{unread > 0 ? `You have ${unread} unread message${unread === 1 ? '' : 's'}.` : 'No unread messages.'}</Text>
+          <Button label={unread > 0 ? `Open messages (${unread})` : 'Open messages'} onPress={() => router.push('/messages')} />
+          {drafts.length > 0 && profile.is_complete ? (
+            <>
+              <Text style={styles.status}>You wrote a message before joining. It is saved and ready to send.</Text>
+              <Button label="Finish sending it" variant="secondary" size="sm" onPress={() => router.push(`/profile/${drafts[0]}`)} />
+            </>
+          ) : null}
         </View>
-      </View>
 
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Share your profile</Text>
-        <Text style={styles.status}>
-          {profile.is_verified && profile.is_complete
-            ? 'My profile in the account menu opens your shareable link: copy that address to show your full profile to someone off the platform, like your attorney or family. You can turn it off any time.'
-            : 'Share links unlock once your profile is complete and verified.'}
-        </Text>
-        {shareMsg ? <FormMessage kind="info" text={shareMsg} /> : null}
-        {shareToken ? (
-          <>
-            <Text selectable style={styles.link}>{`${SITE.url}/s/${shareToken}`}</Text>
-            <Button label="Turn off this link" variant="secondary" size="sm" onPress={async () => { await revokeShareLink(profile.id); setShareToken(null); setShareMsg('Link turned off. Anyone who had it now sees nothing.'); }} />
-          </>
-        ) : (
-          <Button
-            label="Create share link"
-            variant="secondary"
-            size="sm"
-            disabled={!(profile.is_verified && profile.is_complete)}
-            onPress={async () => {
-              const r = await createShareLink();
-              if (r.error) return setShareMsg(r.error);
-              setShareToken(r.token ?? null);
-              setShareMsg('');
-            }}
-          />
-        )}
-      </View>
+        <View style={styles.card}>
+          <Text testID="ij-panel-title" style={styles.cardTitle}>Your profile</Text>
+          <Text style={styles.status}>
+            {profile.is_complete ? 'Complete and visible to members' : 'Not finished yet: it stays hidden until every required question is answered and 3 photos are added.'}
+          </Text>
+          <Text style={styles.status}>{identityLine(profile.is_verified, idCheck)}</Text>
+          {verifyMsg ? <FormMessage kind="error" text={verifyMsg} /> : null}
+          {!profile.is_verified && idCheck?.status !== 'processing' ? (
+            <Button label={verifying ? 'Opening secure verification…' : 'Verify my identity (free)'} variant="secondary" disabled={verifying} onPress={onVerify} />
+          ) : null}
+          {profile.is_complete && profile.approx_lat == null ? (
+            <Text style={styles.status}>New: add your ZIP code (in “About you”) to appear on the map and sort by distance. Only your approximate area is shown.</Text>
+          ) : null}
+          <Button label={profile.is_complete ? 'Edit my profile' : 'Finish my profile'} onPress={() => router.push(profile.is_complete ? '/onboarding/review' : '/onboarding/0')} />
+        </View>
 
+        <View style={styles.card}>
+          <Text testID="ij-panel-title" style={styles.cardTitle}>{isSurrogate ? 'Intended parents' : 'Surrogates'}</Text>
+          <Text style={styles.status}>
+            {isSurrogate
+              ? 'Read full intended-parent profiles any time. Complete your own profile to start conversations.'
+              : !membership || membership.free || membership.active
+                ? 'Read full surrogate profiles any time. Complete your own profile to start conversations.'
+                : 'Full surrogate profiles and messages are not open on your account right now.'}
+          </Text>
+          <View style={styles.row}>
+            <Button label="Browse" onPress={() => router.push('/browse')} />
+            <Button label="Saved profiles" variant="secondary" onPress={() => router.push('/saved')} />
+            {!isSurrogate && membership && !membership.free && !membership.active ? <Button label="Check my access" variant="secondary" onPress={() => router.push('/membership')} /> : null}
+          </View>
+        </View>
+
+        <View style={styles.card}>
+          <Text testID="ij-panel-title" style={styles.cardTitle}>Share your profile</Text>
+          <Text style={styles.status}>
+            {profile.is_verified && profile.is_complete
+              ? 'My profile in the account menu opens your shareable link: copy that address to show your full profile to someone off the platform, like your attorney or family. You can turn it off any time.'
+              : 'Share links unlock once your profile is complete and verified.'}
+          </Text>
+          {shareMsg ? <FormMessage kind="info" text={shareMsg} /> : null}
+          {shareToken ? (
+            <>
+              <Text selectable style={styles.link}>{`${SITE.url}/s/${shareToken}`}</Text>
+              <Button label="Turn off this link" variant="secondary" size="sm" onPress={async () => { await revokeShareLink(profile.id); setShareToken(null); setShareMsg('Link turned off. Anyone who had it now sees nothing.'); }} />
+            </>
+          ) : (
+            <Button
+              label="Create share link"
+              variant="secondary"
+              size="sm"
+              disabled={!(profile.is_verified && profile.is_complete)}
+              onPress={async () => {
+                const r = await createShareLink();
+                if (r.error) return setShareMsg(r.error);
+                setShareToken(r.token ?? null);
+                setShareMsg('');
+              }}
+            />
+          )}
+        </View>
+
+      </WebGroup>
       {/* The admin dashboard is on the website only. */}
       {isAdminCandidate && Platform.OS === 'web' ? <Button label="Admin dashboard" variant="secondary" onPress={() => router.push('/admin')} /> : null}
       <Button label="Sign out" variant="secondary" onPress={async () => { await signOut(); router.replace('/'); }} />

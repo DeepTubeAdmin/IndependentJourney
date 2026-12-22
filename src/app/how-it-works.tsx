@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Disclaimer } from '@/components/Disclaimer';
+import { WebGroup } from '@/components/WebGroup';
 import { Screen } from '@/components/Screen';
 import { colors, fonts, radius, space } from '@/lib/theme';
 import { pageMeta } from '@/lib/seo';
@@ -37,15 +38,17 @@ const GUIDES: [string, string][] = [
 export default function HowItWorks() {
   return (
     <Screen width={760} title="How it works" intro="A calm way for intended parents and gestational surrogates to find each other, whether you are going independent or working with an agency.">
-      {STEPS.map((s) => (
-        <View key={s.n} style={styles.step}>
-          <View style={styles.num}><Text style={styles.numText}>{s.n}</Text></View>
-          <View style={styles.stepBody}>
-            <Text style={styles.stepTitle} accessibilityRole="header" aria-level={2}>{s.title}</Text>
-            <Text style={styles.stepText}>{s.body}</Text>
+      <WebGroup kind="steps">
+        {STEPS.map((s) => (
+          <View key={s.n} style={styles.step}>
+            <View style={styles.num}><Text style={styles.numText}>{s.n}</Text></View>
+            <View style={styles.stepBody}>
+              <Text style={styles.stepTitle} accessibilityRole="header" aria-level={2}>{s.title}</Text>
+              <Text style={styles.stepText}>{s.body}</Text>
+            </View>
           </View>
-        </View>
-      ))}
+        ))}
+      </WebGroup>
       <View style={styles.agencyBox}>
         <Text style={styles.stepTitle} accessibilityRole="header" aria-level={2}>For agencies</Text>
         <Text style={styles.stepText}>Agencies can create an account too. An agency posts profiles for the surrogates and intended parents it represents, using the same questionnaire as everyone else, labelled with the agency’s name and a short agency card (states, services and typical fee ranges). Members who are interested write to those profiles, and the agency replies. An agency cannot send the first message to a member, so posting profiles is how an agency is found here. Agency accounts are free.</Text>

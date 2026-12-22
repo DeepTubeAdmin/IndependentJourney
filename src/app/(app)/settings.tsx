@@ -93,7 +93,7 @@ export default function Settings() {
     <Screen width={640} title="Settings" intro="Your account details and controls.">
       {msg ? <FormMessage kind={msg.kind} text={msg.text} /> : null}
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Account</Text>
+        <Text testID="ij-panel-title" style={styles.cardTitle}>Account</Text>
         <Row k="Email" v={session.user.email ?? ''} />
         <Row k="Account type" v={!profile ? `Agency${agency ? `: ${agency.name}` : ''}` : profile.role === 'surrogate' ? 'Surrogate' : 'Intended parent'} />
         {profile ? <Row k="Identity" v={profile.is_verified ? 'Verified' : 'Not verified'} /> : null}
@@ -106,7 +106,7 @@ export default function Settings() {
       </View>
       {!profile ? (
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>Delete your agency account</Text>
+          <Text testID="ij-panel-title" style={styles.cardTitle}>Delete your agency account</Text>
           <Text style={styles.text}>This removes your agency, every client profile you posted, their photos and conversations, right away and for good. It cannot be undone.</Text>
           {!confirmingDelete ? (
             <View style={styles.row}>
@@ -125,7 +125,7 @@ export default function Settings() {
       ) : null}
       {profile ? (<>
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Privacy</Text>
+        <Text testID="ij-panel-title" style={styles.cardTitle}>Privacy</Text>
         <Text style={styles.text}>Who sees your short preview is set on the “In your own words” step of your profile.</Text>
         <Text style={styles.text}>You can download everything we hold about you (your answers, photos list, saved profiles and messages) as one file.</Text>
         <View style={styles.row}>
@@ -134,7 +134,7 @@ export default function Settings() {
       </View>
       </>) : null}
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Blocked members</Text>
+        <Text testID="ij-panel-title" style={styles.cardTitle}>Blocked members</Text>
         <Text style={styles.text}>Someone you block cannot message you, and you cannot message them. They are not told. To block or report someone, use the Block and Report buttons at the top of their profile or of your conversation.</Text>
         {blockedList === null ? null : blockedList.length === 0 ? (
           <Text style={styles.help}>You have not blocked anyone.</Text>
@@ -150,7 +150,7 @@ export default function Settings() {
         )}
       </View>
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Help and contact</Text>
+        <Text testID="ij-panel-title" style={styles.cardTitle}>Help and contact</Text>
         <Text style={styles.text}>Questions, a problem with your account, or something to report? Our team reads every message.</Text>
         <View style={styles.row}>
           <Button label={`Email ${SITE.supportEmail}`} variant="secondary" size="sm" onPress={() => Linking.openURL(`mailto:${SITE.supportEmail}`)} />
@@ -158,7 +158,7 @@ export default function Settings() {
       </View>
       {Platform.OS !== 'web' ? (
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Phone notifications</Text>
+        <Text testID="ij-panel-title" style={styles.cardTitle}>Phone notifications</Text>
         <Text style={styles.text}>A notification on this phone when someone writes to you. It shows who wrote, never the message itself.</Text>
         {prefs
           ? <Checkbox label={<Text style={styles.v}>New messages</Text>} checked={prefs.push_messages} onChange={(v) => togglePref('push_messages', v)} />
@@ -179,7 +179,7 @@ export default function Settings() {
       </View>
       ) : null}
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Email me about</Text>
+        <Text testID="ij-panel-title" style={styles.cardTitle}>Email me about</Text>
         <Text style={styles.text}>{profile ? 'Account and security emails (password resets, ID-check results) are always sent.' : 'Account emails (password resets, account status changes) are always sent.'}</Text>
         {prefs
           ? NOTIFICATION_LABELS.filter((n) => profile || n.key === 'new_messages').map((n) => (
@@ -189,7 +189,7 @@ export default function Settings() {
       </View>
       {profile ? (
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Saved searches</Text>
+        <Text testID="ij-panel-title" style={styles.cardTitle}>Saved searches</Text>
         {searches.length === 0 ? (
           <Text style={styles.text}>None yet. On the Browse page, set some filters and click “Save this search” to get an email when new profiles match.</Text>
         ) : (
@@ -208,7 +208,7 @@ export default function Settings() {
       ) : null}
       {profile ? (<>
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Delete your account</Text>
+        <Text testID="ij-panel-title" style={styles.cardTitle}>Delete your account</Text>
         <Text style={styles.text}>This removes your profile, photos, answers, saved profiles, and conversations, right away and for good. It cannot be undone.</Text>
         {!confirmingDelete ? (
           <View style={styles.row}>

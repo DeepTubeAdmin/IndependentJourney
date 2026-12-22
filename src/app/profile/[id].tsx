@@ -11,6 +11,7 @@ import { Photo } from '@/components/Photo';
 import { Button } from '@/components/Button';
 import { ChoiceField, FormMessage, TextField } from '@/components/form';
 import { ProfileCard } from '@/components/ProfileCard';
+import { WebGroup } from '@/components/WebGroup';
 import { Screen } from '@/components/Screen';
 import { useSession } from '@/lib/auth';
 import { browseProfiles, compensationLine, listSavedIds, loadAgencyCard, loadFullProfile, myAccessTo, placeLabel, prettyAnswers, profileTypeLabel, saveProfile, unsaveProfile, verifiedLabel, type Access, type PreviewRow } from '@/lib/browse';
@@ -210,25 +211,25 @@ export default function ProfilePage() {
       {isOwnClient ? <FormMessage kind="info" text="This is one of your client profiles, as members see it." /> : null}
 
       {access === 'preview' && !(guest?.allowed && full) ? (
-        <>
-          <View style={styles.previewWrap}>
-            <ProfileCard name={preview.display_name} state={placeLabel(preview)} role={preview.role} verified={verifiedLabel(preview)} headline={preview.headline_tags.join(' · ') || 'Profile complete'} typeLabel={profileTypeLabel(preview)} photoUrl={preview.photo_url} photoUrls={preview.photo_urls} />
-          </View>
-          <View style={styles.wall}>
-            <Text style={styles.wallTitle}>{session ? 'This is a short preview' : guest && guest.limit > 0 ? `You have read ${guest.limit} full profiles as a guest` : 'Join to see more'}</Text>
-            <Text style={styles.wallText}>
-              {!session
-                ? guest && guest.limit > 0
-                  ? 'Join free in a minute to keep reading full profiles. Independent Journey is free for everyone.'
-                  : 'Members read full profiles. Joining is free for everyone and takes a minute.'
-                : isIpViewer
-                  ? 'Full surrogate profiles are not open on your account right now. Open your access page to see why.'
-                  : 'Full profiles are shown once your account is active.'}
-            </Text>
-            {!session ? <Button label="Join free" onPress={() => router.push('/join')} /> : null}
-            {session && isIpViewer ? <Button label="Check my access" onPress={() => router.push('/membership')} /> : null}
-          </View>
-        </>
+        <WebGroup kind="profile-preview">
+            <View style={styles.previewWrap}>
+              <ProfileCard name={preview.display_name} state={placeLabel(preview)} role={preview.role} verified={verifiedLabel(preview)} headline={preview.headline_tags.join(' · ') || 'Profile complete'} typeLabel={profileTypeLabel(preview)} photoUrl={preview.photo_url} photoUrls={preview.photo_urls} />
+            </View>
+            <View style={styles.wall}>
+              <Text testID="ij-panel-title" style={styles.wallTitle}>{session ? 'This is a short preview' : guest && guest.limit > 0 ? `You have read ${guest.limit} full profiles as a guest` : 'Join to see more'}</Text>
+              <Text style={styles.wallText}>
+                {!session
+                  ? guest && guest.limit > 0
+                    ? 'Join free in a minute to keep reading full profiles. Independent Journey is free for everyone.'
+                    : 'Members read full profiles. Joining is free for everyone and takes a minute.'
+                  : isIpViewer
+                    ? 'Full surrogate profiles are not open on your account right now. Open your access page to see why.'
+                    : 'Full profiles are shown once your account is active.'}
+              </Text>
+              {!session ? <Button label="Join free" onPress={() => router.push('/join')} /> : null}
+              {session && isIpViewer ? <Button label="Check my access" onPress={() => router.push('/membership')} /> : null}
+            </View>
+        </WebGroup>
       ) : full ? (
         <>
           {guest?.allowed && !session ? (
@@ -299,7 +300,7 @@ export default function ProfilePage() {
       {!isMine && can && can !== 'ok' && !(can === 'profile_incomplete' && composing) ? <Text style={styles.note}>{CAN_MESSAGE_TEXT[can]}</Text> : null}
       {!isMine && composing && can === 'profile_incomplete' ? (
         <View style={styles.reportBox}>
-          <Text style={styles.wallTitle}>Finish your profile to send messages</Text>
+          <Text testID="ij-panel-title" style={styles.wallTitle}>Finish your profile to send messages</Text>
           <Text style={styles.note}>Everyone completes their own profile before writing to anyone, so {preview.display_name} can see who the message is from. It takes a few minutes, and you can come straight back here.</Text>
           <View style={styles.actions}>
             <Button label="Finish my profile" onPress={() => router.push('/home')} />
@@ -325,7 +326,7 @@ export default function ProfilePage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <View style={styles.section}>
-      <Text style={styles.sectionTitle}>{title}</Text>
+      <Text testID="ij-panel-title" style={styles.sectionTitle}>{title}</Text>
       {children}
     </View>
   );

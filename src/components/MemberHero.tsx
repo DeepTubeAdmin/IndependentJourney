@@ -146,9 +146,9 @@ export function MemberHero({ profile, agency }: { profile: Profile | null; agenc
 }
 
 const styles = StyleSheet.create({
-  hero: { paddingTop: space.lg, gap: space.md, maxWidth: 720 },
+  hero: { paddingVertical: space.xl, gap: space.md, maxWidth: 820 },
   headline: { fontFamily: fonts.heading, fontSize: 40, lineHeight: 46, color: colors.text },
-  headlineAccent: { fontFamily: fonts.headingItalic, color: colors.primary },
+  headlineAccent: { fontFamily: fonts.headingItalic, color: colors.secondary },
   card: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, padding: space.lg, gap: space.sm },
   label: { fontFamily: fonts.bodyBold, fontSize: 12, letterSpacing: 1, textTransform: 'uppercase', color: colors.secondary },
   title: { fontFamily: fonts.heading, fontSize: 22, lineHeight: 28, color: colors.text },

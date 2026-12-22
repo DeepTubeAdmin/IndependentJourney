@@ -4,7 +4,7 @@
  * on flagged incoming messages. Block and report live here.
  */
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 
 import { Button } from '@/components/Button';
@@ -41,23 +41,30 @@ export default function Conversation() {
   const [details, setDetails] = useState('');
   const scroller = useRef<ScrollViewInstance>(null);
 
-  async function refresh() {
+  const refresh = useCallback((signal?: AbortSignal) => {
     if (!id) return;
-    const rows = await myConversations();
-    const c = rows.find((r) => r.conversation_id === id) ?? null;
-    setConv(c);
-    if (!c) return;
-    if (!c.locked) {
-      setMessages(await conversationMessages(id));
+    return myConversations().then(async rows => {
+      if (signal?.aborted) return;
+      const c = rows.find(r => r.conversation_id === id) ?? null;
+      setConv(c);
+      if (!c || c.locked) return;
+      const next = await conversationMessages(id);
+      if (signal?.aborted) return;
+      setMessages(next);
       await markRead(id);
-    }
-  }
+    });
+  }, [id]);
 
   useEffect(() => {
-    refresh();
-    const t = setInterval(refresh, 5000);
-    return () => clearInterval(t);
-  }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+    const controller = new AbortController();
+    const poll = () => void refresh(controller.signal);
+    poll();
+    const timer = setInterval(poll, 5000);
+    return () => {
+      controller.abort();
+      clearInterval(timer);
+    };
+  }, [refresh]);
 
   useEffect(() => {
     if (!conv || !session) return;
@@ -137,12 +144,12 @@ export default function Conversation() {
 
       {conv.locked ? (
         <View style={styles.box}>
-          <Text style={styles.boxTitle}>{conv.unread > 0 ? `${conv.other_name} has written to you` : 'Messages are locked'}</Text>
+          <Text testID="ij-panel-title" style={styles.boxTitle}>{conv.unread > 0 ? `${conv.other_name} has written to you` : 'Messages are locked'}</Text>
           <Text style={styles.boxText}>Messages are not open on your account right now. Open your access page to see why.</Text>
           <Button label="Check my access" size="sm" onPress={() => router.push('/membership')} />
         </View>
       ) : (
-        <ScrollView ref={scroller} style={styles.thread} contentContainerStyle={styles.threadInner} onContentSizeChange={() => scroller.current?.scrollToEnd({ animated: false })}>
+        <ScrollView testID="ij-thread" ref={scroller} style={styles.thread} contentContainerStyle={styles.threadInner} onContentSizeChange={() => scroller.current?.scrollToEnd({ animated: false })}>
           {messages.map((m) => {
             const mine = m.sender_id === conv.mine_id;
             return (
@@ -174,7 +181,7 @@ export default function Conversation() {
 
       {!conv.locked && !blocked && mustFinish ? (
         <View style={styles.box}>
-          <Text style={styles.boxTitle}>Finish your profile to reply</Text>
+          <Text testID="ij-panel-title" style={styles.boxTitle}>Finish your profile to reply</Text>
           <Text style={styles.boxText}>Everyone completes their own profile before sending messages, so {conv.other_name} can see who is writing.</Text>
           <Button label="Finish my profile" size="sm" onPress={() => router.push('/home')} />
         </View>

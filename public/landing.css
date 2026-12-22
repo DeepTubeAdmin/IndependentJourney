@@ -90,7 +90,7 @@
 .ij-top a[href] {font:16px Figtree_500Medium,sans-serif;color:#2e2a26;text-decoration:none}
 .ij-top a:hover {text-decoration:underline}
 .ij-top>a:first-child {gap:8px;font:22px Lora_600SemiBold,Georgia,serif;letter-spacing:-.04em;margin-right:auto}
-.ij-top>a:last-of-type {background:#806048;padding:12px 20px;border-radius:9px;color:white;font-family:Figtree_700Bold,sans-serif}
+.ij-top>a[href="/join"] {background:#806048;padding:12px 20px;border-radius:9px;color:white;font-family:Figtree_700Bold,sans-serif}
 .ij-top details {display:none}
 @media(max-width:940px){
   .ij-top {gap:12px;padding:12px 0}
@@ -103,6 +103,6 @@
 @media(max-width:500px){
   .ij-top>a:first-child {font-size:clamp(14px,4.6vw,20px);gap:4px}
   .ij-top svg {width:30px}
-  .ij-top>a:last-of-type {font-size:14px;padding:11px 12px}
+  .ij-top>a[href="/join"] {font-size:14px;padding:11px 12px}
   .ij-top {gap:8px}
 }

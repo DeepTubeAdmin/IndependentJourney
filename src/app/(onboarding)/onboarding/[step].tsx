@@ -35,12 +35,18 @@ export default function OnboardingStep() {
   const { session, profile: myProfile, refreshProfile } = useSession();
   // ?for= : an agency working on one of its client profiles.
   const [managedProfile, setManagedProfile] = useState<Profile | null>(null);
-  const loadManaged = useCallback(async () => {
-    if (!forId || !supabase) return;
+  const fetchManaged = useCallback(async () => {
+    if (!forId || !supabase) return null;
     const { data } = await supabase.from('profiles').select('*').eq('id', forId).maybeSingle();
-    setManagedProfile((data as Profile | null) ?? null);
+    return (data as Profile | null) ?? null;
   }, [forId]);
-  useEffect(() => { loadManaged(); }, [loadManaged]);
+  const loadManaged = useCallback(async () => setManagedProfile(await fetchManaged()), [fetchManaged]);
+  useEffect(() => {
+    if (!forId) return;
+    let active = true;
+    fetchManaged().then(data => { if (active) setManagedProfile(data); });
+    return () => { active = false; };
+  }, [forId, fetchManaged]);
   const managed = Boolean(forId);
   const profile = managed ? managedProfile : myProfile;
   const profileId = forId ?? session?.user.id;
@@ -86,9 +92,16 @@ export default function OnboardingStep() {
   const stepProps = { profile, profileId, managed, refresh, href };
 
   const progress = (
-    <Text style={styles.progress}>
-      Step {position + 1} of {total}
-    </Text>
+    <View style={{ gap: 8 }}>
+      <View accessibilityRole="progressbar" accessibilityLabel="Profile progress"
+        accessibilityValue={{ min: 0, max: total, now: position + 1 }}
+        style={{ height: 6, backgroundColor: colors.secondaryBorder, borderRadius: 3 }}>
+        <View style={{ height: 6, borderRadius: 3, width: `${((position + 1) / total) * 100}%`, backgroundColor: colors.secondary }} />
+      </View>
+      <Text style={styles.progress}>
+        Step {position + 1} of {total}
+      </Text>
+    </View>
   );
 
   if (!isQuestion) {

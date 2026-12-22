@@ -132,7 +132,7 @@ export function ArticlePage({ title, intro, blocks, reviewed, notice, children, 
       <FormMessage kind="info" text={notice ?? 'This article is general information, not legal, medical or financial advice. Please consult your own attorney and clinic.'} />
       {reviewed ? <Text style={styles.reviewed}>Last reviewed: {reviewed}. Laws, costs and medical guidance change, so check anything important with a professional.</Text> : null}
       {children}
-      <View style={styles.article}>
+      <View testID="ij-article" style={styles.article}>
         {blocks.map((b, i) => (
           <Block key={i} block={b} />
         ))}

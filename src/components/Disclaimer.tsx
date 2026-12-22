@@ -5,6 +5,7 @@
 import { type Href, Link } from 'expo-router';
 import { Linking, StyleSheet, Text, View } from 'react-native';
 
+import { Logo } from './Logo';
 import { SITE } from '@/config/settings';
 import { isApp } from '@/lib/platform';
 import { colors, fonts, space } from '@/lib/theme';
@@ -26,9 +27,12 @@ const FOOTER_LINKS: { href: Href; label: string }[] = [
   { href: '/disclaimer', label: 'Disclaimer' },
 ];
 
-export function Disclaimer() {
+// Native screens can include inline notices. Web pages use one shared footer.
+export function Disclaimer({ siteFooter = false }: { siteFooter?: boolean }) {
+  if (!isApp && !siteFooter) return null;
   return (
     <View style={styles.box} accessibilityRole="summary">
+      {!isApp && <div className="ij-signature"><Logo size={36} accessibilityLabel="" />{SITE.name}</div>}
       {!isApp ? (
         <View style={styles.links} accessibilityRole="navigation" accessibilityLabel="Site links">
           {FOOTER_LINKS.map((l) => (
@@ -38,19 +42,19 @@ export function Disclaimer() {
           ))}
         </View>
       ) : null}
-      <Text style={styles.text}>
+      <Text style={[styles.text, !isApp && styles.center]}>
         {SITE.name} is an introduction platform. We are not a surrogacy agency, law firm, or medical
         provider, and we do not give legal, medical, or surrogacy advice or recommendations. Members
         are responsible for verifying everything themselves.
       </Text>
-      <Text style={styles.small}>
+      <Text style={[styles.small, !isApp && styles.center]}>
         Questions, or something to report? Email{' '}
         <Text style={styles.link} accessibilityRole="link" onPress={() => Linking.openURL(`mailto:${SITE.supportEmail}`)}>
           {SITE.supportEmail}
         </Text>
         .
       </Text>
-      <Text style={styles.small}>
+      <Text style={[styles.small, !isApp && styles.center]}>
         © {new Date().getFullYear()} {SITE.name}
       </Text>
     </View>
@@ -58,6 +62,7 @@ export function Disclaimer() {
 }
 
 const styles = StyleSheet.create({
+  center: { textAlign: 'center', maxWidth: 800, alignSelf: 'center' },
   box: {
     marginTop: space.xl,
     paddingTop: space.lg,
@@ -67,7 +72,7 @@ const styles = StyleSheet.create({
   },
   text: { fontFamily: fonts.body, fontSize: 14, lineHeight: 22, color: colors.textMuted },
   link: { color: colors.primary, textDecorationLine: 'underline' },
-  links: { flexDirection: 'row', flexWrap: 'wrap', columnGap: space.lg, rowGap: space.sm, marginBottom: space.sm },
+  links: { justifyContent: 'center', flexDirection: 'row', flexWrap: 'wrap', columnGap: space.lg, rowGap: space.sm, marginBottom: space.sm },
   navLink: { fontFamily: fonts.bodyMedium, fontSize: 14, color: colors.primary },
   small: { fontFamily: fonts.body, fontSize: 13, color: colors.textMuted },
 });

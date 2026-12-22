@@ -4,6 +4,7 @@ import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Disclaimer } from '@/components/Disclaimer';
+import { WebGroup } from '@/components/WebGroup';
 import { Screen } from '@/components/Screen';
 import { colors, fonts, radius, space } from '@/lib/theme';
 import { pageMeta } from '@/lib/seo';
@@ -29,20 +30,22 @@ const PARAGRAPHS = [
 export default function OurStory() {
   return (
     <Screen width={760} title="Our Story">
-      <View style={styles.photoFrame}>
-        <Image
-          source={require('../../assets/our-story.jpg')}
-          style={styles.photo}
-          resizeMode="cover"
-          accessibilityLabel="The four of us standing together with the baby on a terrace above a green hillside"
-        />
-      </View>
-      <View style={styles.story}>
-        {PARAGRAPHS.map((p) => (
-          <Text key={p.slice(0, 24)} style={styles.text}>{p}</Text>
-        ))}
-        <Text style={styles.signature}>Jenn, Seth, Kellea and Jake</Text>
-      </View>
+      <WebGroup kind="story">
+        <View style={styles.photoFrame}>
+          <Image
+            source={require('../../assets/our-story.jpg')}
+            style={styles.photo}
+            resizeMode="cover"
+            accessibilityLabel="The four of us standing together with the baby on a terrace above a green hillside"
+          />
+        </View>
+        <View style={styles.story}>
+          {PARAGRAPHS.map((p) => (
+            <Text key={p.slice(0, 24)} style={styles.text}>{p}</Text>
+          ))}
+          <Text style={styles.signature}>Jenn, Seth, Kellea and Jake</Text>
+        </View>
+      </WebGroup>
       <View style={styles.cta}>
         <Button label="Join free" onPress={() => router.push('/join')} />
         <Button label="Browse profiles" variant="secondary" onPress={() => router.push('/browse')} />
