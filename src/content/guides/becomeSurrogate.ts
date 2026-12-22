@@ -2,11 +2,16 @@ import { CLOSING_NOTE, type Guide, RELATED, SRC } from './shared';
 
 export const BECOME_SURROGATE: Guide = {
   slug: 'become-an-independent-surrogate',
-  title: 'How to Become an Independent Surrogate',
-  intro: 'What clinics look for, the steps from first message to embryo transfer, and how to protect yourself without an agency.',
+  title: 'How to Become a Surrogate Without an Agency',
+  intro: 'Explore independent gestational surrogacy, from deciding whether to carry to finding a family and planning your first call.',
   description:
-    'How to become a gestational surrogate without an agency: the usual medical requirements, the steps, your own attorney, escrow, and the safety checks to make.',
+    'Learn how to become a surrogate without an agency, what to ask a clinic, how to choose intended parents and where to find support.',
   blocks: [
+    { kind: 'h2', text: 'How do I get started before I have a match?' },
+    { kind: 'p', text: 'Write down your questions for a clinic, then make a practical plan for time away from home. Who could help with childcare on a travel day? Can you take time away from work on short notice? Bring those questions to an early conversation with a family.' },
+    { kind: 'p', text: 'A helpful profile can be as simple as “I live near an airport and can travel with notice. I’d love to meet parents who are comfortable planning together.” Leave names of children, workplaces and exact addresses out of public introductions.' },
+    { kind: 'links', items: [RELATED.findParents, { label: 'Browse families looking for a surrogate', path: '/find-intended-parents' }] },
+
     { kind: 'h2', text: 'What is an independent surrogate?' },
     {
       kind: 'p',

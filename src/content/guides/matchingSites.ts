@@ -2,11 +2,10 @@ import { CLOSING_NOTE, type Guide, RELATED, SRC } from './shared';
 
 export const MATCHING_SITES: Guide = {
   slug: 'surrogate-matching-websites',
-  title: 'Surrogate Matching Websites: How They Work and How to Compare Them',
-  seoTitle: 'Surrogate Matching Websites Compared: Fees & Messaging',
-  intro: 'The kinds of websites where intended parents and surrogates find each other, what each kind does and does not check, and the questions to ask before you join one.',
+  title: 'Free and Paid Surrogate Matching Websites Compared',
+  intro: 'Compare five websites, check what each side can do for free and learn how messaging differs from posting a classified ad.',
   description:
-    'Compare Independent Journey, Matching Day, MySurrogateMom, FindSurrogate and Surrogacy Place. See who can browse and what to check before messaging.',
+    'Compare free and paid surrogate matching websites and surrogate classifieds. Check profile visibility, who can send messages and which features cost extra.',
   blocks: [
     { kind: 'h2', text: 'Which matching site fits your search?' },
     { kind: 'p', text: 'Independent Journey publishes this comparison and is one of the services listed. We checked public descriptions on December 22, 2026. Features can change. Confirm current terms for your role before paying.' },
@@ -29,6 +28,11 @@ export const MATCHING_SITES: Guide = {
       { label: 'MySurrogateMom • premium terms', url: 'https://www.mysurrogatemom.com/terms-and-conditions/' },
       { label: 'Surrogacy Place • who can participate', url: 'https://surrogacyplace.com/about/' },
     ] },
+    { kind: 'h2', text: 'How do free surrogate matching websites handle messaging?' },
+    { kind: 'p', text: 'Before you spend time filling out a profile, check the rules for both sides. Can you open a full profile, send the first message and read a reply? Can the other person respond without a paid plan? Those answers can differ, even on a site that advertises free registration.' },
+    { kind: 'p', text: 'On Independent Journey, surrogates always have free access. Intended parents can create a profile and browse for free. During the founding member offer, messaging is also free for intended parents after profile completion.' },
+    { kind: 'links', items: [{ label: 'Explore intended parent profiles', path: '/find-intended-parents' }] },
+
     { kind: 'h2', text: 'What kinds of surrogate websites are there?' },
     {
       kind: 'p',
