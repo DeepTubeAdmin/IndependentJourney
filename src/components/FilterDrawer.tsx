@@ -70,7 +70,8 @@ function Control({ field, f, change }: Input & { field: Field }) {
   const { key, label, choices, kind, help } = field;
   const set = (v: Filters) => change(patch(f, v));
   const value = f[key];
-  const amount = kind === 'amount';
+  const cap = kind === 'cap';
+  const amount = kind === 'amount' || cap;
   const range = amount || kind === 'age';
   const toggle = (v: string) => {
     const selected = Array.isArray(value) ? value : [];
@@ -108,19 +109,18 @@ function Control({ field, f, change }: Input & { field: Field }) {
   return (
     <View style={s.field}>
       {!amount && (kind || choices) && <Text style={s.label}>{label}</Text>}
-      {kind === 'states' || kind === 'clinic' ? (
+      {kind === 'states' ? (
         <>
           <NativeSelect
             options={US_STATES}
             accessibilityLabel={label}
-            placeholder={kind === 'clinic' ? 'Any state' : f.states?.length ? 'Add another state' : 'All states'}
-            value={kind === 'clinic' ? (f.clinic_state ?? '') : ''}
+            placeholder={f.states?.length ? 'Add another state' : 'All states'}
+            value=""
             onChange={(v) => {
-              if (kind === 'clinic') set({ clinic_state: v });
-              else if (v && !f.states?.includes(v)) toggle(v);
+              if (v && !f.states?.includes(v)) toggle(v);
             }}
           />
-          {kind === 'states' && f.states?.length ? (
+          {f.states?.length ? (
             <View style={s.row}>
               {f.states.map((v) => (
                 <Pill key={v} selected label={v + ' ×'} press={() => toggle(v)} />
@@ -132,13 +132,13 @@ function Control({ field, f, change }: Input & { field: Field }) {
         <>
           {(!amount || !f.only_open) && (
             <View style={s.row}>
-              {numeric(true)}
+              {!cap && numeric(true)}
               {numeric(false)}
             </View>
           )}
           {amount && (
             <>
-              {!f.only_open && (
+              {!cap && !f.only_open && (
                 <Checkbox
                   label="Include profiles open to discussion"
                   checked={!f.exclude_open}
@@ -152,7 +152,7 @@ function Control({ field, f, change }: Input & { field: Field }) {
                   set({ only_open: v, exclude_open: undefined, base_min: undefined, base_max: undefined })
                 }
               />
-              <Text style={s.note}>Enter whole US dollars. Overlapping ranges are included.</Text>
+              <Text style={s.note}>{cap ? 'Maximum includes surrogates open to discussion.' : 'Enter whole US dollars. Overlapping ranges are included.'}</Text>
             </>
           )}
         </>

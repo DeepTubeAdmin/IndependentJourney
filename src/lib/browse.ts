@@ -55,8 +55,6 @@ export type BrowseFilters = {
   ip_types?: string[];
   start_months?: number;
   active_only?: boolean;
-  with_photo?: boolean;
-  country_scope?: string;
   reduction_comfort?: string;
   base_min?: number;
   base_max?: number;
@@ -66,8 +64,6 @@ export type BrowseFilters = {
   insurance?: boolean;
   cycle?: string;
   travel_flexible?: boolean;
-  clinic_ready?: boolean;
-  clinic_state?: string;
   donor?: boolean;
   ship?: boolean;
   anywhere?: boolean;
@@ -102,7 +98,6 @@ export type BrowseFilters = {
   /** Surrogates: 'single_parents' | 'lgbtq_families' (blank answers count as open to everyone). */
   open_to_ip_type?: string;
   embryos_tested?: string;
-  consulted_attorney?: boolean;
   id?: string;
   /** 'independent' (own profiles, with or without an agency) or 'agency' (posted by an agency). */
   profile_type?: 'independent' | 'agency';

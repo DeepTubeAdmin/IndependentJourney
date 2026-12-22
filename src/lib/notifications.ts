@@ -81,6 +81,8 @@ export function describeFilters(f: BrowseFilters): string {
   if (f.international_ips_ok) parts.push('Open to international parents');
   if (f.open_to_ip_type) parts.push(f.open_to_ip_type === 'single_parents' ? 'Open to single parents' : 'Open to LGBTQ+ families');
   if (f.embryos_tested) parts.push('Embryos tested');
-  if (f.consulted_attorney) parts.push('Consulted an attorney');
+  if (f.us_only) parts.push('US-based parents only');
+  // Existing alerts may still carry this retired criterion.
+  if ('consulted_attorney' in f && f.consulted_attorney) parts.push('Consulted an attorney');
   return parts.join(' · ') || 'Everyone';
 }

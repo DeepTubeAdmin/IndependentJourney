@@ -111,7 +111,7 @@ function BrowseResults({ startRole, startState }: { startRole: PreviewRow['role'
       ? { lat: profile.approx_lat, lng: profile.approx_lng }
       : null;
 
-  const groups = filterGroups(lookingFor === 'surrogate', !!myPoint, !sameSide);
+  const groups = filterGroups(lookingFor === 'surrogate', !!myPoint, !sameSide, legacy);
   const applied: BrowseFilters = filters.state
     ? { ...filters, state: undefined, states: [filters.state] }
     : filters;
@@ -121,7 +121,7 @@ function BrowseResults({ startRole, startState }: { startRole: PreviewRow['role'
     ...(!sameSide ? [{ value: 'recommended', label: 'Recommended for you' }] : []),
     { value: 'newest', label: 'Newest members' },
     ...(myPoint ? [{ value: 'distance', label: 'Closest first' }] : []),
-    { value: 'start', label: 'Earliest start date' },
+    ...(!legacy ? [{ value: 'start', label: 'Earliest start date' }] : []),
   ];
   function change(f: BrowseFilters) {
     setFilters(f);
@@ -277,6 +277,7 @@ function BrowseResults({ startRole, startState }: { startRole: PreviewRow['role'
             <Button
               label={count ? 'All filters (' + count + ')' : 'All filters'}
               size="sm"
+              disabled={total == null}
               onPress={() => setDrawer(-1)}
             />
             <ScrollView
@@ -287,9 +288,9 @@ function BrowseResults({ startRole, startState }: { startRole: PreviewRow['role'
             >
               {(lookingFor === 'surrogate'
                 ? ['Location & start', 'Experience', 'Compensation']
-                : ['Embryos & start', 'Location', 'Family', 'Compensation']
+                : ['Embryos & start', 'Location', 'Family', ...(legacy ? [] : ['Compensation'])]
               ).map((label, i) => (
-                <Button key={label} label={label} variant="secondary" size="sm" onPress={() => setDrawer(i)} />
+                <Button key={label} disabled={total == null} label={label} variant="secondary" size="sm" onPress={() => setDrawer(i)} />
               ))}
               <Button
                 label={applied.verified_only ? '✓ ID verified' : 'ID verified'}
@@ -329,7 +330,7 @@ function BrowseResults({ startRole, startState }: { startRole: PreviewRow['role'
           )}
           {legacy && count > 0 && (
             <Text style={styles.note}>
-              Saved alerts for these filters will be available after the database update.
+              New search alerts are temporarily unavailable.
             </Text>
           )}
         </>
