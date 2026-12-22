@@ -148,6 +148,7 @@ export function PhotosStep({ profileId, managed, refresh, header, onBack, onNext
     >
       {header}
       {error ? <FormMessage kind="error" text={error} /> : null}
+      <FormMessage kind="info" text="Tip: skip the selfies. A photo that someone else took of you looks more natural, and it helps other members take your profile seriously." />
       <View style={styles.grid}>
         {photos.map((p) => (
           <View key={p.id} style={styles.tile}>
