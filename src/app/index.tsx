@@ -11,7 +11,7 @@ import Svg, { Path } from "react-native-svg";
 
 import { Button } from "@/components/Button";
 import { Disclaimer } from "@/components/Disclaimer";
-import { MemberHero } from "@/components/MemberHero";
+import { DiscoveryHome } from "@/components/DiscoveryHome";
 import { NativeSelect } from "@/components/NativeSelect";
 import { STATE_LAWS } from "@/content/stateLaws";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -129,25 +129,36 @@ function FaqItem({ q, a, startOpen }: { q: string; a: string; startOpen?: boolea
 }
 
 export default function Home() {
+  // After a member deletes their account they land here with ?deleted=1.
+  const { deleted } = useLocalSearchParams<{ deleted?: string }>();
+  // In the phone apps a signed-in member starts on their own Home tab, not the public homepage.
+  const { session, profile, agency, loading, profileChecked } = useSession();
+  if (isApp && !loading && session && !deleted) {
+    return <Redirect href={agency && !profile ? '/agency' : '/home'} />;
+  }
+  if (!isApp && session && !deleted) {
+    if (!profileChecked) return <View style={styles.page} />;
+    if (profile) return <DiscoveryHome key={profile.id} profile={profile} />;
+    if (agency) return <Redirect href="/agency" />;
+    return <Redirect href="/welcome" />;
+  }
+  return <PublicHome deleted={deleted} />;
+}
+
+// This remains the static homepage for visitors and search engines.
+function PublicHome({ deleted }: { deleted?: string }) {
   // Real members from both sides (Seth's rule: the homepage shows surrogates
   // and intended parents to everyone; Browse narrows to the other side).
   const [featured, setFeatured] = useState<PreviewRow[]>([]);
   // True until the first load finishes, so the grid never flashes placeholder content.
   const [loadingFeatured, setLoadingFeatured] = useState(true);
   const [stateCode, setStateCode] = useState('');
-  // After a member deletes their account they land here with ?deleted=1.
-  const { deleted } = useLocalSearchParams<{ deleted?: string }>();
   useEffect(() => {
     featuredProfiles(isApp ? 6 : 8)
       .then(setFeatured)
       .catch(() => setFeatured([]))
       .finally(() => setLoadingFeatured(false));
   }, []);
-  // In the phone apps a signed-in member starts on their own Home tab, not the public homepage.
-  const { session, profile, agency, loading, profileChecked } = useSession();
-  if (isApp && !loading && session && !deleted) {
-    return <Redirect href={agency && !profile ? '/agency' : '/home'} />;
-  }
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <View style={styles.inner}>
@@ -158,15 +169,7 @@ export default function Home() {
           </View>
         ) : null}
 
-        {/* Hero: words on the left, photo on the right; they stack on phones.
-            Logged-in members get their next step in place of the sign-up buttons.
-            The public hero stays in the published page, so search engines read it. */}
         <View style={styles.heroRow}>
-          {session && profileChecked && (profile || agency) ? (
-            <View style={styles.heroCopy}>
-              <MemberHero profile={profile} agency={agency} />
-            </View>
-          ) : (
             <View style={styles.heroCopy}>
               <Text style={styles.headline} accessibilityRole="header" aria-level={1}>
                 Find your connection.{'\n'}
@@ -184,7 +187,6 @@ export default function Home() {
               </View>
               <Link href="/pricing" style={styles.textLink}>See what’s included</Link>
             </View>
-          )}
           <View style={styles.heroPhoto}>
             <View style={styles.heroFrame}>
             <Image

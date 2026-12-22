@@ -24,7 +24,15 @@ const NAV = [
 /** The app's tab screens: no Back arrow on these, the tab bar is how you move between them. */
 const TAB_ROOTS = ['/', '/home', '/browse', '/saved', '/messages', '/me', '/agency', '/how-it-works'];
 
-export function SiteHeader() {
+const MEMBER_NAV = [
+  { href: '/', label: 'Home' },
+  { href: '/browse', label: 'Browse' },
+  { href: '/saved', label: 'Saved' },
+  { href: '/messages', label: 'Messages' },
+  { href: '/resources', label: 'Resources' },
+] as const;
+
+export function SiteHeader({ discovery = false }: { discovery?: boolean }) {
   const { session, profile, agency, signOut } = useSession();
   const [open, setOpen] = useState(false);
   const path = usePathname();
@@ -78,8 +86,10 @@ export function SiteHeader() {
       {/* Everything else sits on the right: the main links, then Log in / Join free or the Account menu. */}
       <View style={styles.right}>
         <View style={styles.nav}>
-          {NAV.map((l) => (
-            <Link key={l.href} href={l.href} style={styles.navLink}>{l.label}</Link>
+          {(discovery ? MEMBER_NAV : NAV).map((l) => (
+            <Link key={l.href} href={l.href} style={discovery && l.href === '/' ? [styles.navLink, styles.current] : styles.navLink}>
+              {l.label}{discovery && l.href === '/messages' && unread > 0 ? <Text style={styles.unread}> {unread}</Text> : null}
+            </Link>
           ))}
         </View>
       {session ? (
@@ -131,6 +141,8 @@ const styles = StyleSheet.create({
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   wordmark: { fontFamily: fonts.heading, fontSize: 20, color: colors.primary },
   nav: { flexDirection: 'row', gap: space.md, flexWrap: 'wrap' },
+  current: { fontFamily: fonts.bodyBold, borderBottomColor: colors.primary, borderBottomWidth: 2 },
+  unread: { fontFamily: fonts.bodyBold, color: colors.secondary },
   navLink: { fontFamily: fonts.bodyMedium, fontSize: 15, color: colors.textMuted },
   right: { flexDirection: 'row', alignItems: 'center', gap: space.md, rowGap: space.sm, flexWrap: 'wrap', justifyContent: 'flex-end', flexShrink: 1, minWidth: 0 },
   authBtns: { flexDirection: 'row', gap: space.xs, flexWrap: 'wrap' },
