@@ -15,6 +15,7 @@ import { Screen } from '@/components/Screen';
 import { useSession } from '@/lib/auth';
 import { browseProfiles, compensationLine, listSavedIds, loadAgencyCard, loadFullProfile, myAccessTo, placeLabel, prettyAnswers, profileTypeLabel, saveProfile, unsaveProfile, verifiedLabel, type Access, type PreviewRow } from '@/lib/browse';
 import { myAgency } from '@/lib/agency';
+import { logProfileView } from '@/lib/visits';
 import { guestProfileView, type GuestView } from '@/lib/guest';
 import { blockMember, canMessage, canMessageAs, CAN_MESSAGE_TEXT, clearDraft, haveBlocked, loadDraft, saveDraft, sendMessageAs, unblockMember, type CanMessage } from '@/lib/messages';
 import { SITE } from '@/config/settings';
@@ -55,6 +56,7 @@ export default function ProfilePage() {
     (async () => {
       const [rows, a] = await Promise.all([browseProfiles({ id }, 1), session ? myAccessTo(id) : Promise.resolve<Access>('preview')]);
       setPreview(rows[0] ?? null);
+      if (rows[0] && session && me && id !== session.user.id) logProfileView(id);
       setAccess(rows[0] ? a : 'none');
       if (rows[0] && a === 'full') setFull(await loadFullProfile(id));
       if (rows[0] && !session && a === 'preview') {

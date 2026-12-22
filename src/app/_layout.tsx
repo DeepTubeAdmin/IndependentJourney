@@ -16,10 +16,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppTabBar } from '@/components/AppTabBar';
 import { BetaWelcome } from '@/components/BetaWelcome';
 import { PushManager } from '@/components/PushManager';
-import { SessionProvider } from '@/lib/auth';
+import { SessionProvider, useSession } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
 import { colors, fonts, space } from '@/lib/theme';
 import { isApp } from '@/lib/platform';
+import { logVisit } from '@/lib/visits';
 
 export default function RootLayout() {
   // On the website, fonts load in the background and text uses system fonts
@@ -56,8 +57,18 @@ export default function RootLayout() {
       <PushManager />
       {/* One-time "we just launched" note for visitors (admin setting beta_banner_enabled). */}
       <BetaWelcome />
+      <VisitCounter />
     </SessionProvider>
   );
+}
+
+/** Counts a signed-out visitor once a day, for the visitor to sign-up rate in Admin → Stats. */
+function VisitCounter() {
+  const { loading, session } = useSession();
+  useEffect(() => {
+    if (!loading && !session) void logVisit();
+  }, [loading, session]);
+  return null;
 }
 
 /**
