@@ -140,6 +140,37 @@ do $$ declare s jsonb := public.admin_stats(); begin
   assert (s #> '{replies,to_parents}') is null, 'nothing started by surrogates';
 end $$;
 
+-- More stats (migration 52): visitors, profile views, first messages, introductions.
+reset role;
+select public.log_visit('00000000-0000-0000-0000-0000000000f1');
+select public.log_visit('00000000-0000-0000-0000-0000000000f1');
+select public.log_visit('00000000-0000-0000-0000-0000000000f2');
+select pg_temp.login('00000000-0000-0000-0000-00000000000c');
+select public.log_profile_view('00000000-0000-0000-0000-00000000000b');
+select public.log_profile_view('00000000-0000-0000-0000-00000000000b');
+select public.log_profile_view('00000000-0000-0000-0000-00000000000c');
+do $$ begin
+  begin
+    perform public.admin_stats_more();
+    assert false, 'member must not read the extra stats';
+  exception when insufficient_privilege then null; end;
+end $$;
+select pg_temp.login('00000000-0000-0000-0000-00000000000a', 'aal2');
+select public.log_profile_view('00000000-0000-0000-0000-00000000000b');
+do $$ declare s jsonb := public.admin_stats_more(); begin
+  assert (s #>> '{visitors,visitors_30}') = '2', 'two visitors, the repeat visit counted once';
+  assert (s #>> '{views,views_30}') = '1', 'one profile view: repeats, own profile and admin views are not counted';
+  assert (s #>> '{views,viewers_30}') = '1', 'one member looked';
+  assert (s #>> '{first_message,surrogate,live}') = '1', 'one live surrogate';
+  assert (s #>> '{first_message,surrogate,started}') = '0', 'she has not started a conversation';
+  assert (s #>> '{first_message,surrogate,in_any}') = '1', 'she is in one';
+  assert (s #>> '{introductions,two_way}') = '1', 'one conversation is two-way';
+  assert (s #>> '{introductions,ongoing}') = '0', 'not yet three messages each';
+  assert (s #>> '{time_to_first,surrogate,members}') = '1', 'one surrogate has had a first conversation';
+  assert (s #>> '{funnel,surrogate,joined}') is not null, 'funnel has surrogates';
+  assert jsonb_typeof(s -> 'missing') = 'array', 'missing list is a list';
+end $$;
+
 -- Automatic flag: a bio that reads like an agency pitch, or contains contact info.
 reset role;
 update public.profiles set bio = 'Our agency represents dozens of surrogates, low matching fee!' where id = '00000000-0000-0000-0000-00000000000c';

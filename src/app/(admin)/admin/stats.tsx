@@ -6,6 +6,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { AdminShell, Panel } from '@/components/admin/AdminShell';
 import { FormMessage } from '@/components/form';
+import { stepsFor } from '@/config/questionnaire';
 import { admin, useAdminData } from '@/lib/admin';
 import { privateMeta } from '@/lib/seo';
 import { colors, fonts, radius, space } from '@/lib/theme';
@@ -42,6 +43,8 @@ export default function AdminStats() {
   const reasons: { role: string; date: string; reason: string }[] = data?.delete_reasons ?? [];
   const states: { state: string; count: number }[] = data?.surrogate_states ?? [];
   const deleted: Counts = data?.deleted_30 ?? {};
+  // The newer numbers come from their own function (migration 52), so the page still works before that is run.
+  const { data: more, error: moreError } = useAdminData(() => admin.statsMore());
 
   return (
     <AdminShell title="Stats" intro="How many members are really here, whether they answer each other, and whether more are arriving than leaving.">
@@ -49,6 +52,10 @@ export default function AdminStats() {
       {!data && !error ? <Text style={styles.note}>Loading…</Text> : null}
       {data ? (
         <>
+          {more ? <Scorecard more={more} gc={gc} ip={ip} toGc={toGc} toIp={toIp} /> : null}
+          {moreError ? <FormMessage kind="info" text="The newer numbers (visitors, profile views, where people stop in the questionnaire) appear here once migration 52 has been run in Supabase." /> : null}
+          {more ? <StopPanel missing={more.missing ?? []} funnel={more.funnel ?? {}} /> : null}
+
           <RolePanel title="Surrogates" c={gc} />
           <RolePanel title="Intended parents" c={ip} />
 
@@ -124,6 +131,135 @@ export default function AdminStats() {
   );
 }
 
+const day = (iso: unknown) => (typeof iso === 'string' && iso ? weekLabel(iso) : null);
+
+/** The ten headline numbers, each with what it is for. */
+function Scorecard({ more, gc, ip, toGc, toIp }: { more: Record<string, any>; gc: Counts; ip: Counts; toGc: Record<string, Counts | undefined>; toIp: Record<string, Counts | undefined> }) {
+  const v: Counts = more.visitors ?? {};
+  const views: Counts = more.views ?? {};
+  const intro: Counts = more.introductions ?? {};
+  const f = (role: string): Counts => more.funnel?.[role] ?? {};
+  const fm = (role: string): Counts => more.first_message?.[role] ?? {};
+  const tt = (role: string): Counts => more.time_to_first?.[role] ?? {};
+  const joined = num(f('surrogate').joined) + num(f('intended_parent').joined);
+  const complete = num(f('surrogate').complete) + num(f('intended_parent').complete);
+  const live = num(fm('surrogate').live) + num(fm('intended_parent').live);
+  const started = num(fm('surrogate').started) + num(fm('intended_parent').started);
+  const all = (r: Record<string, Counts | undefined>): Counts => r.all_time ?? {};
+  const convStarted = num(all(toGc).started) + num(all(toIp).started);
+  const convReplied = num(all(toGc).replied) + num(all(toIp).replied);
+  const active7 = num(gc.active_7) + num(ip.active_7);
+  const visitorsSince = day(v.since);
+  const viewsSince = day(views.since);
+
+  const rows: [string, string, string][] = [
+    [
+      'Visitors who sign up',
+      visitorsSince ? `${pct(num(v.signups_30), num(v.visitors_30))} (${num(v.signups_30)} sign-ups from ${num(v.visitors_30)} visitors, last 30 days)` : 'Counting starts now',
+      visitorsSince ? `Homepage effectiveness. Visitors counted since ${visitorsSince}.` : 'Homepage effectiveness. Visitors were not counted before today, so give this a few days.',
+    ],
+    [
+      'Sign-ups who finish a profile',
+      `${pct(complete, joined)} all time · ${pct(num(f('surrogate').complete_30) + num(f('intended_parent').complete_30), num(f('surrogate').joined_30) + num(f('intended_parent').joined_30))} of those who joined in the last 30 days`,
+      `Onboarding effectiveness. Surrogates ${pct(num(f('surrogate').complete), num(f('surrogate').joined))}, intended parents ${pct(num(f('intended_parent').complete), num(f('intended_parent').joined))}.`,
+    ],
+    ['Where people stop in the questionnaire', 'See the next panel', 'Which questions create friction.'],
+    [
+      'Profile views per member',
+      viewsSince ? `${live > 0 ? (num(views.views_30) / live).toFixed(1) : 'n/a'} per live profile (${num(views.views_30)} views by ${num(views.viewers_30)} members, last 30 days)` : 'Counting starts now',
+      `Discovery engagement. ${viewsSince ? `Counted since ${viewsSince}. ` : ''}Visitors who are not signed in opened ${num(views.guest_views_30)} full profiles in the last 30 days.`,
+    ],
+    [
+      'Members who send a first message',
+      `${pct(started, live)} (${started} of ${live} live members)`,
+      `Whether members find relevant people. Surrogates ${pct(num(fm('surrogate').started), num(fm('surrogate').live))}, intended parents ${pct(num(fm('intended_parent').started), num(fm('intended_parent').live))}.`,
+    ],
+    ['First messages that get a reply', `${pct(convReplied, convStarted)} (${convReplied} of ${convStarted} conversations)`, 'Quality of connections. The two reply tables below split this by side.'],
+    [
+      'Time to first conversation',
+      `Surrogates ${wait(tt('surrogate').median_hours)} · intended parents ${wait(tt('intended_parent').median_hours)}`,
+      'How quickly members get value. Typical wait from joining to a first conversation, for members who have had one.',
+    ],
+    ['Weekly active members', String(active7), `Platform health. Live members who opened the site or app in the last 7 days: ${num(gc.active_7)} surrogates, ${num(ip.active_7)} intended parents.`],
+    [
+      'Active surrogates versus intended parents',
+      `${num(gc.active_30)} to ${num(ip.active_30)}`,
+      `Marketplace balance, over the last 30 days. ${num(gc.active_30) > 0 ? `That is ${(num(ip.active_30) / num(gc.active_30)).toFixed(1)} intended parents for each surrogate.` : 'No active surrogates yet.'}`,
+    ],
+    [
+      'Introductions that worked',
+      `${num(intro.two_way)} two-way conversations (${num(intro.two_way_30)} started in the last 30 days)`,
+      `Overall effectiveness. Both sides wrote at least once. ${num(intro.ongoing)} went further, with three or more messages from each side. We cannot see matches made off the site.`,
+    ],
+  ];
+  return (
+    <Panel title="The ten numbers to watch">
+      <View style={styles.table}>
+        {rows.map(([label, value, why]) => (
+          <View key={label} style={styles.scoreRow}>
+            <Text style={styles.scoreLabel}>{label}</Text>
+            <View style={styles.scoreBody}>
+              <Text style={styles.scoreValue}>{value}</Text>
+              <Text style={styles.hintTight}>{why}</Text>
+            </View>
+          </View>
+        ))}
+      </View>
+    </Panel>
+  );
+}
+
+/** Where members with an unfinished profile stopped, worked out from what each one still has left to answer. */
+function StopPanel({ missing, funnel }: { missing: { role: string; missing: string[]; n: number }[]; funnel: Record<string, Counts> }) {
+  const side = (role: 'surrogate' | 'intended_parent', title: string) => {
+    const steps = stepsFor(role);
+    const groups = missing.filter((g) => g.role === role);
+    const total = groups.reduce((s, g) => s + num(g.n), 0);
+    const byStep = new Map<string, number>();
+    const byQuestion = new Map<string, number>();
+    const names = [...steps.map((s, i) => `Step ${i + 1}: ${s.title}`), `Step ${steps.length + 1}: Photos`, `Step ${steps.length + 2}: Your story`];
+    const labelOf = (key: string) => steps.flatMap((s) => s.fields).find((f) => f.key === key)?.label ?? (key === 'photos' ? 'Photos (at least three)' : key === 'bio' ? 'Your story' : key);
+    for (const g of groups) {
+      const keys = (g.missing ?? []).map((k) => k.replace(/_no$/, ''));
+      let at = steps.findIndex((s) => s.fields.some((f) => keys.includes(f.key)));
+      if (at < 0) at = keys.includes('photos') ? steps.length : keys.includes('bio') ? steps.length + 1 : -1;
+      const name = at < 0 ? 'Something else' : names[at];
+      byStep.set(name, (byStep.get(name) ?? 0) + num(g.n));
+      for (const k of new Set(keys)) byQuestion.set(k, (byQuestion.get(k) ?? 0) + num(g.n));
+    }
+    const top = [...byQuestion.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+    return (
+      <View style={styles.half}>
+        <Text style={styles.sub}>{`${title}: ${total} unfinished of ${num(funnel[role]?.joined)} who joined`}</Text>
+        <Row cells={['Stopped at', 'Members']} head />
+        {[...names, 'Something else'].filter((n) => byStep.has(n)).map((n) => (
+          <Row key={n} cells={[n, `${byStep.get(n)} (${pct(byStep.get(n) ?? 0, total)})`]} />
+        ))}
+        {total === 0 ? <Text style={styles.hint}>Everyone has finished.</Text> : null}
+        {top.length > 0 ? (
+          <>
+            <Text style={styles.sub}>Most often still unanswered</Text>
+            {top.map(([k, n]) => (
+              <Row key={k} cells={[labelOf(k), `${n} (${pct(n, total)})`]} />
+            ))}
+          </>
+        ) : null}
+      </View>
+    );
+  };
+  return (
+    <Panel title="Where people stop in the questionnaire">
+      <Text style={styles.note}>
+        For every member whose profile is not finished, the first step that still has a required answer missing. Step 1 includes people who signed up and never started.
+      </Text>
+      <View style={styles.halves}>
+        {side('surrogate', 'Surrogates')}
+        {side('intended_parent', 'Intended parents')}
+      </View>
+    </Panel>
+  );
+}
+
 function RolePanel({ title, c }: { title: string; c: Counts }) {
   const live = num(c.live);
   return (
@@ -194,6 +330,13 @@ const styles = StyleSheet.create({
   hint: { fontFamily: fonts.body, fontSize: 13, color: colors.textSubtle, lineHeight: 19, marginTop: space.sm },
   sub: { fontFamily: fonts.bodyMedium, fontSize: 14, color: colors.text, marginTop: space.md, marginBottom: 4 },
   table: { marginTop: space.sm },
+  scoreRow: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.border },
+  scoreLabel: { flexBasis: 220, flexGrow: 1, fontFamily: fonts.bodyMedium, fontSize: 14, color: colors.text },
+  scoreBody: { flexBasis: 320, flexGrow: 3, gap: 2 },
+  scoreValue: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.text },
+  hintTight: { fontFamily: fonts.body, fontSize: 13, color: colors.textSubtle, lineHeight: 19 },
+  halves: { flexDirection: 'row', flexWrap: 'wrap', gap: space.lg },
+  half: { flexBasis: 320, flexGrow: 1 },
   row: { flexDirection: 'row', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: colors.border },
   rowHead: { borderBottomWidth: 2 },
   cell: { flex: 1, fontFamily: fonts.body, fontSize: 14, color: colors.text },
