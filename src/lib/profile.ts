@@ -45,6 +45,8 @@ export async function saveStep(userId: string, step: Step, allSteps: Step[], ans
   for (const f of step.fields) {
     const hidden = f.showWhen ? !f.showWhen(answers) : false;
     if (!hidden && !(f.key in answers)) continue;
+    // Avoid sending optional columns to an older backend before rollout.
+    if (hidden && !(f.key in answers) && ['offer_min', 'offer_max', 'clinic_state', 'clinic_city'].includes(f.key)) continue;
     const row = byTable.get(f.table) ?? {};
     // A hidden field (e.g. State for a parent living abroad) is saved blank so stale answers never linger.
     row[f.key] = normalize(f, hidden ? '' : answers[f.key]);
@@ -151,6 +153,15 @@ export function validateStep(step: Step, answers: Answers): Record<string, strin
   if (typeof answers.parent2_first_name === 'string' && answers.parent2_first_name.trim() && step.fields.some((f) => f.key === 'parent2_age')) {
     const a = answers.parent2_age;
     if (a === undefined || a === null || a === '') errors.parent2_age = "Add your partner's age, or leave the name blank.";
+  }
+  if (answers.offer_type === 'range' && step.fields.some(f => f.key === 'offer_min')) {
+    const dollars = (value: unknown) => Number(String(value).replace(/[$, ]/g, ''));
+    const low = dollars(answers.offer_min);
+    const high = dollars(answers.offer_max);
+    for (const [key, n] of [['offer_min', low], ['offer_max', high]] as const) {
+      if (!Number.isInteger(n) || n < 0 || n > 2147483647) errors[key] = 'Enter a whole dollar amount.';
+    }
+    if (high < low) errors.offer_max = 'The maximum must be at least the minimum.';
   }
   return errors;
 }

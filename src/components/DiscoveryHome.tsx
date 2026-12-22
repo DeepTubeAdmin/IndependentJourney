@@ -40,7 +40,7 @@ export function DiscoveryHome({ profile }: { profile: Profile }) {
   const [gridWidth, setGridWidth] = useState(0);
   const available = gridWidth || Math.min(1180, width) - 2 * space.md;
   const compact = width < 540;
-  const columns = available >= 1000 ? 4 : available >= 750 ? 3 : available >= 490 ? 2 : 1;
+  const columns = available >= 750 ? 3 : available >= 490 ? 2 : 1;
   const cardWidth = Math.floor((available - (columns - 1) * space.md) / columns);
   const role = opposite(profile.role);
   const browse = role === 'surrogate' ? '/browse?role=surrogate' : '/browse?role=intended_parent';

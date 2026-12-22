@@ -191,6 +191,8 @@ do $$ declare r record; begin
   -- Ranking checks look at surrogates only (the IP viewer can now see other IPs too).
   select * into r from public.browse_profiles('{"role": "surrogate"}') limit 1;
   assert r.display_name = 'Brooke', 'active unverified member ranks above inactive verified member, got ' || r.display_name;
+  assert (select display_name from public.browse_members('{"role":"surrogate","sort":"distance"}') limit 1) = 'Megan', 'closest first ignores activity';
+  assert (select count(*) from public.browse_members('{"role":"surrogate","active_only":true,"radius_miles":160}'))=0;
   assert r.recently_active, 'Brooke is recently active';
   assert abs(r.distance_miles - 225) < 10, 'distance from Houston to Dallas ~225 mi, got ' || r.distance_miles;
   select * into r from public.browse_profiles('{"id":"00000000-0000-0000-0000-000000000011"}');
@@ -332,5 +334,31 @@ do $$ begin
   assert not has_function_privilege('authenticated', 'public.profile_matches_key_answers(uuid, public.user_role, jsonb)', 'execute'), 'helper is not callable directly';
 end $$;
 
+-- Member drawer, full result count and shared saved-search predicate.
+update public.surrogate_details set ob_cleared='yes', earliest_start=current_date,
+  compensation_max_usd=80000, willing_to_travel='discuss_later'
+  where id='00000000-0000-0000-0000-000000000012';
+update public.ip_details set clinic_selected=true,clinic_state='TN',offer_type='range',
+  offer_min=65000,offer_max=70000,embryo_transfer_ok='yes',surrogate_location_pref='any'
+  where id='00000000-0000-0000-0000-000000000021';
+select pg_temp.login('00000000-0000-0000-0000-000000000022');
+do $$
+declare gc uuid := '00000000-0000-0000-0000-000000000012';
+begin
+  assert not has_function_privilege('anon','public.browse_members(jsonb,integer,integer)','execute');
+  assert not has_function_privilege('authenticated','public.member_search_match(public.profiles,public.profiles,jsonb)','execute');
+  assert (select match_count from public.browse_members('{"role":"surrogate"}',1,0))=2;
+  assert (select array_agg(id) from public.browse_members('{"role":"surrogate","ob_ready":true,"travel_flexible":true,"start_months":0,"base_min":70000,"base_max":75000,"exclude_open":true}'))=array[gc];
+  assert (select count(*) from public.browse_members('{"role":"surrogate","base_min":81000,"exclude_open":true}'))=0;
+  assert (select count(*) from public.browse_members('{"role":"surrogate","ip_types":["couples","single_parents"]}'))=1;
+  assert (select count(*) from public.browse_members('{"role":"surrogate","states":["ZZ","XX"]}'))=0;
+end $$;
+reset role;
+select pg_temp.login('00000000-0000-0000-0000-000000000011');
+do $$ begin
+  assert exists(select from public.browse_members('{"role":"intended_parent","my_location":true,"clinic_state":"TN","ship":true,"base_min":70000,"base_max":80000}') where id='00000000-0000-0000-0000-000000000021');
+  assert not exists(select from public.browse_members('{"role":"intended_parent","base_max":64000}') where id='00000000-0000-0000-0000-000000000021');
+end $$;
+reset role;
 select 'BROWSE RULES OK' as result;
 rollback;

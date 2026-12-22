@@ -39,8 +39,9 @@ export async function listSavedSearches(): Promise<SavedSearch[]> {
 
 /** Keeps only the filters that describe profiles (not sorting or paging). */
 export function alertableFilters(f: BrowseFilters): BrowseFilters {
-  const keep: (keyof BrowseFilters)[] = ['state', 'verified_only', 'open_to_twins', 'compensation_open', 'willing_to_travel', 'relationship_level', 'family_structure', 'embryos_status', 'experienced', 'termination_comfort', 'untested_embryos_ok', 'carry_donor_embryos', 'international_ips_ok', 'comp_max', 'open_to_ip_type', 'embryos_tested', 'consulted_attorney', 'experience', 'age_min', 'age_max'];
-  return Object.fromEntries(Object.entries(f).filter(([k, v]) => keep.includes(k as keyof BrowseFilters) && v !== undefined && v !== null && v !== '' && v !== false)) as BrowseFilters;
+  const skip = ['role', 'sort', 'near_lat', 'near_lng', 'id'];
+  return Object.fromEntries(Object.entries(f).filter(([k, v]) =>
+    !skip.includes(k) && v !== undefined && v !== null && v !== '' && v !== false));
 }
 
 export async function saveSearch(userId: string, name: string, filters: BrowseFilters): Promise<string | null> {
