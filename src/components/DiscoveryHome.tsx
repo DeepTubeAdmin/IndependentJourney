@@ -5,11 +5,8 @@ import Svg, { Path } from 'react-native-svg';
 
 import { Button } from '@/components/Button';
 import { Disclaimer } from '@/components/Disclaimer';
-import { Checkbox } from '@/components/form';
-import { NativeSelect } from '@/components/NativeSelect';
 import { ProfileCard } from '@/components/ProfileCard';
 import { SiteHeader } from '@/components/SiteHeader';
-import { US_STATES } from '@/config/questionnaire';
 import type { Profile } from '@/lib/auth';
 import { placeLabel, profileTypeLabel, verifiedLabel, type PreviewRow } from '@/lib/browse';
 import { discoveryPool, opposite, preferenceBonuses } from '@/lib/discovery';
@@ -23,9 +20,6 @@ const PAGE = 12;
 
 export function DiscoveryHome({ profile }: { profile: Profile }) {
   const [tab, setTab] = useState<DiscoveryTab>('Recommended');
-  const [filtersOpen, setFiltersOpen] = useState(false);
-  const [state, setState] = useState('');
-  const [verified, setVerified] = useState(false);
   const [limit, setLimit] = useState(PAGE);
   const [dismissed, setDismissed] = useState(false);
   const [missing, setMissing] = useState<number | null>(null);
@@ -45,7 +39,6 @@ export function DiscoveryHome({ profile }: { profile: Profile }) {
   const role = opposite(profile.role);
   const browse = role === 'surrogate' ? '/browse?role=surrogate' : '/browse?role=intended_parent';
   const located = profile.approx_lat != null && profile.approx_lng != null;
-  const filtered = !!state || verified;
 
   useFocusEffect(useCallback(() => {
     if (retry) { setSaveError(''); setFailed(false); }
@@ -84,9 +77,7 @@ export function DiscoveryHome({ profile }: { profile: Profile }) {
     return () => { active = false; };
   }, [profile.id, profile.is_complete]);
 
-  const rows = useMemo(() => discoveryOrder(pool ?? [], tab, profile, bonuses)
-    .filter(p => (!state || p.state === state) && (!verified || p.is_verified)),
-  [pool, tab, profile, bonuses, state, verified]);
+  const rows = useMemo(() => discoveryOrder(pool ?? [], tab, profile, bonuses), [pool, tab, profile, bonuses]);
 
   async function toggleSave(id: string) {
     if (!saved || saving || !supabase) return;
@@ -143,22 +134,7 @@ export function DiscoveryHome({ profile }: { profile: Profile }) {
               </Pressable>
             ))}
           </View>
-          <Pressable accessibilityRole="button" accessibilityState={{ expanded: filtersOpen }}
-            onPress={() => setFiltersOpen(!filtersOpen)} style={s.filter}>
-            <Svg width={19} height={19} viewBox="0 0 24 24" stroke={colors.secondary} strokeWidth={1.7} fill="none" strokeLinecap="round">
-              <Path d="M3 6h5m4 0h9M3 12h12m4 0h2M3 18h3m4 0h11M8 4h4v4H8zM15 10h4v4h-4zM6 16h4v4H6z" />
-            </Svg>
-            <Text style={s.selected}>Filters{filtered ? ` (${Number(!!state) + Number(verified)})` : ''}</Text>
-          </Pressable>
         </View>
-        {filtersOpen && <View style={s.filters}>
-          <NativeSelect options={US_STATES} value={state} onChange={v => { setState(v); setLimit(PAGE); }} placeholder="All locations" accessibilityLabel="State" />
-          <Checkbox label="Verified only" checked={verified} onChange={v => { setVerified(v); setLimit(PAGE); }} />
-          <Link href={browse} style={s.link}>More filters in Browse</Link>
-        </View>}
-        {filtered && <Pressable accessibilityRole="button" onPress={() => { setState(''); setVerified(false); setLimit(PAGE); }}>
-          <Text style={s.link}>Clear filters</Text>
-        </Pressable>}
         {tab === 'Near you' && !located && <Text style={s.notice}>
           Showing recently active profiles first. {profile.country && profile.country !== 'US'
             ? 'Distance sorting requires a US ZIP code.'
@@ -172,7 +148,7 @@ export function DiscoveryHome({ profile }: { profile: Profile }) {
           <Button size={compact ? 'sm' : 'md'} label="Try again" variant="secondary" onPress={() => setRetry(retry + 1)} />
         </View> : null}
         {!failed && (!pool ? <Text style={s.text} accessibilityLiveRegion="polite">Loading profiles…</Text>
-          : !rows.length ? <Text style={s.text}>{filtered ? 'No profiles match these filters.' : 'No profiles available yet. Check back soon.'}</Text>
+          : !rows.length ? <Text style={s.text}>No profiles available yet. Check back soon.</Text>
           : <View style={s.grid} onLayout={event => setGridWidth(event.nativeEvent.layout.width)}>
             {rows.slice(0, limit).map(p => (
               <View key={p.id} style={{ width: cardWidth }}>
@@ -221,8 +197,6 @@ const s = StyleSheet.create({
   text: { fontFamily: fonts.body, fontSize: 17, color: colors.text },
   selected: { fontFamily: fonts.bodyBold, fontSize: 17, color: colors.text },
   hint: { fontFamily: fonts.body, fontSize: 14, color: colors.textMuted },
-  filter: { borderWidth: 1, borderColor: colors.secondaryBorder, borderRadius: radius.md, backgroundColor: colors.surface, paddingHorizontal: 14, paddingVertical: 10, flexDirection: 'row', gap: space.sm, alignItems: 'center' },
-  filters: { backgroundColor: colors.surface, flexDirection: 'row', alignItems: 'center', gap: space.lg, flexWrap: 'wrap', padding: space.md, borderRadius: radius.md },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
   card: { flexBasis: 'auto', width: '100%' },
   heart: { position: 'absolute', top: 10, left: 10, width: 38, height: 38, alignItems: 'center', justifyContent: 'center', borderRadius: radius.pill, backgroundColor: colors.surface },

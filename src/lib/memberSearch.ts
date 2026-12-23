@@ -1,3 +1,4 @@
+import { legacyQuery, matchesPreview } from './memberFilters';
 import type { Profile } from './auth';
 import { type BrowseFilters, type PreviewRow, withPreviewUrls } from './browse';
 import { preferenceBonuses } from './discovery';
@@ -5,7 +6,6 @@ import { discoveryOrder } from './discoveryOrder';
 import { supabase } from './supabase';
 
 export type Sort = 'active' | 'distance' | 'newest' | 'recommended' | 'start';
-export const pendingMigration = 'These filters need the Browse database update. Clear them to keep browsing.';
 
 export async function memberSearch(
   profile: Profile,
@@ -32,53 +32,15 @@ export async function memberSearch(
     const { data, error } = await (countOnly ? request.select('match_count') : request).abortSignal(signal);
     if (error?.code === 'PGRST202') {
       // During a rolling deploy keep basic browsing available. Never silently drop a filter.
-      if (
-        Object.keys(filters).some(
-          (k) =>
-            ![
-              'role',
-              'verified_only',
-              'experience',
-              'relationship_level',
-              'open_to_twins',
-              'termination_comfort',
-              'willing_to_travel',
-              'embryos_status',
-              'embryos_tested',
-              'family_structure',
-              'consulted_attorney',
-              'carry_donor_embryos',
-              'untested_embryos_ok',
-              'international_ips_ok',
-              'age_min',
-              'age_max',
-              'radius_miles',
-              'states',
-              'start_months',
-              'country_scope',
-            ].includes(k),
-        ) ||
-        (filters.states?.length ?? 0) > 1 ||
-        filters.country_scope === 'international' ||
-        sort === 'start'
-      )
-        throw new Error(pendingMigration);
+      const old = legacyQuery(filters);
+      if (!old || sort === 'start') throw new Error('Available search options changed. Refresh Browse and try again.');
       legacy = true;
-      const { states, start_months, country_scope, ...base } = filters;
-      const by = new Date();
-      by.setMonth(by.getMonth() + (start_months ?? 0));
-      const old = {
-        ...base,
-        state: states?.[0],
-        us_only: country_scope === 'us',
-        start_before: start_months != null ? by.toISOString().slice(0, 10) : undefined,
-      };
       for (let n = 0; ; n += 200) {
         const res = await client
           .rpc('browse_profiles', { p_filters: old, p_limit: 200, p_offset: n })
           .abortSignal(signal);
         if (res.error || !res.data) throw new Error('Could not load profiles.');
-        all.push(...res.data);
+        all.push(...(res.data as PreviewRow[]).filter(row => matchesPreview(filters, row)));
         if (res.data.length < 200) break;
       }
       total = all.length;
