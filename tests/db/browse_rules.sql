@@ -86,14 +86,14 @@ do $$ begin
   delete from public.saved_profiles where profile_id = '00000000-0000-0000-0000-000000000021';
 end $$;
 
--- Admin grants the IP a membership (logged). Now full access.
+-- Admin grants the IP a membership. Completion is still required.
 select pg_temp.login('00000000-0000-0000-0000-00000000009a', 'aal2');
 select public.admin_grant_membership('00000000-0000-0000-0000-000000000022', 3, 'testing');
 select pg_temp.login('00000000-0000-0000-0000-000000000022');
 do $$ begin
   assert public.has_active_membership(), 'membership is active';
-  assert public.my_access_to('00000000-0000-0000-0000-000000000011') = 'full', 'member IP gets full access';
-  assert (select count(*) from public.surrogate_details) = 2, 'member IP reads surrogate details of live surrogates';
+  assert public.my_access_to('00000000-0000-0000-0000-000000000011') = 'preview', 'incomplete IP still gets a preview with membership';
+  assert (select count(*) from public.surrogate_details) = 0, 'incomplete IP cannot read surrogate details';
   assert (select count(*) from public.health_self_reports) = 0, 'health reports stay private even for members';
 end $$;
 
@@ -137,10 +137,10 @@ do $$ declare t text; begin
   assert public.share_view(t) is null, 'revoked link returns nothing';
 end $$;
 
--- Brand-new incomplete surrogate: full IP profiles, and can save profiles for later.
+-- Brand-new incomplete surrogate: IP previews, and can save profiles for later.
 select pg_temp.login('00000000-0000-0000-0000-000000000014');
 do $$ begin
-  assert public.my_access_to('00000000-0000-0000-0000-000000000021') = 'full', 'incomplete surrogate sees full IP profiles';
+  assert public.my_access_to('00000000-0000-0000-0000-000000000021') = 'preview', 'incomplete surrogate sees only IP previews';
   assert (select count(*) from public.browse_profiles('{"role": "intended_parent"}')) = 1, 'incomplete surrogate browses IPs';
   insert into public.saved_profiles (user_id, profile_id) values ('00000000-0000-0000-0000-000000000014', '00000000-0000-0000-0000-000000000021');
   delete from public.saved_profiles where profile_id = '00000000-0000-0000-0000-000000000021';
@@ -223,8 +223,11 @@ do $$ begin
     raise exception 'cycle_preference accepted an unknown value';
   exception when check_violation then null; end;
 end $$;
-select pg_temp.login('00000000-0000-0000-0000-000000000022');
+select pg_temp.login('00000000-0000-0000-0000-00000000009a', 'aal2');
+select public.admin_grant_membership('00000000-0000-0000-0000-000000000021', 3, 'complete IP test');
+select pg_temp.login('00000000-0000-0000-0000-000000000021');
 do $$ begin
+  assert public.my_access_to('00000000-0000-0000-0000-000000000011') = 'full', 'complete member IP sees full profiles';
   assert (select journeys_completed = 2 and cycle_preference = 'either' and background_check = 'yes' and untested_embryos_ok = 'not_sure' and international_ips_ok = 'yes'
           from public.surrogate_details where id = '00000000-0000-0000-0000-000000000011'), 'IP reads the new public answers';
   assert (select count(*) from public.health_self_reports where id = '00000000-0000-0000-0000-000000000011') = 0, 'IP cannot read the private health answers';
@@ -261,6 +264,21 @@ do $$ declare r record; begin
   assert public.profile_matches_filters((select p from public.profiles p where p.id = '00000000-0000-0000-0000-000000000023'), '{"us_only": true}') = false, 'saved searches honour us_only';
   assert (select count(*) from public.featured_profiles(12) f where f.id = '00000000-0000-0000-0000-000000000023' and f.country = 'DE') = 1, 'homepage cards carry the country';
 end $$;
+
+-- While access is free, only profile completion separates these two IPs.
+reset role;
+update public.app_settings set value = 'true' where key = 'free_access';
+select pg_temp.login('00000000-0000-0000-0000-000000000022');
+do $$ begin
+  assert public.my_access_to('00000000-0000-0000-0000-000000000011') = 'preview', 'incomplete IP on free access';
+  assert not exists (select from public.profiles where id <> auth.uid()), 'incomplete IP cannot read other biographies';
+end $$;
+select pg_temp.login('00000000-0000-0000-0000-000000000023');
+do $$ begin
+  assert public.my_access_to('00000000-0000-0000-0000-000000000011') = 'full', 'completed IP on free access';
+end $$;
+reset role;
+update public.app_settings set value = 'false' where key = 'free_access';
 
 -- Migration 31: guest pass. A visitor may read guest_full_profiles (3) full profiles.
 reset role;

@@ -7,6 +7,7 @@ import { marketingEvent } from '@/lib/marketing';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import Svg, { Path, Rect } from 'react-native-svg';
 import { Photo } from '@/components/Photo';
 
 import { Button } from '@/components/Button';
@@ -30,7 +31,18 @@ export function generateMetadata() {
 
 export default function ProfilePage() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const { session, profile, loading, profileChecked } = useSession();
+  if (loading || (session && !profileChecked)) {
+    return <Screen title="Loading…"><Text style={styles.note}>One moment.</Text></Screen>;
+  }
+  // Reset the entire detail view (including guest data) on account, target or completion changes.
+  const key = [id, session?.user.id ?? 'guest', profile?.is_complete].join(':');
+  return <ProfileDetail key={key} id={id} />;
+}
+
+function ProfileDetail({ id }: { id: string }) {
   const { session, profile: me, agency, loading } = useSession();
+  const needsProfile = !!session && !!me && !me.is_complete && session.user.id !== id;
   const isAgencyViewer = Boolean(agency) && !me;
   // An agency writes on behalf of one of its client profiles (opposite role to this one).
   const [clients, setClients] = useState<{ id: string; display_name: string; role: string; is_complete: boolean }[]>([]);
@@ -54,12 +66,15 @@ export default function ProfilePage() {
 
   useEffect(() => {
     if (loading || !id) return;
+    let cancelled = false;
     (async () => {
       const [rows, a] = await Promise.all([browseProfiles({ id }, 1), session ? myAccessTo(id) : Promise.resolve<Access>('preview')]);
+      if (cancelled) return;
       setPreview(rows[0] ?? null);
       if (rows[0] && session && me && id !== session.user.id) logProfileView(id);
-      setAccess(rows[0] ? a : 'none');
-      if (rows[0] && a === 'full') setFull(await loadFullProfile(id));
+      // Enforce the preview even while the database migration is rolling out.
+      setAccess(!rows[0] || a === 'none' ? 'none' : needsProfile ? 'preview' : a);
+      if (rows[0] && !needsProfile && a === 'full') setFull(await loadFullProfile(id));
       if (rows[0] && !session && a === 'preview') {
         const g = await guestProfileView(id);
         setGuest(g);
@@ -67,6 +82,7 @@ export default function ProfilePage() {
       }
       if (session) setSaved((await listSavedIds(session.user.id)).includes(id));
       if (session && !isAgencyViewer) setBlocked(await haveBlocked(session.user.id, id));
+      if (needsProfile) return;
       if (isAgencyViewer && rows[0]) {
         // Which of my client profiles could write to this member?
         const mine = await myAgency();
@@ -91,7 +107,8 @@ export default function ProfilePage() {
       const kept = loadDraft(id);
       if (kept) { setDraft(kept); setComposing(true); }
     })();
-  }, [id, loading, session?.user.id]); // eslint-disable-line react-hooks/exhaustive-deps
+    return () => { cancelled = true; };
+  }, [id, loading, session?.user.id, needsProfile]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (loading || access === null) return <Screen title="Loading…"><Text style={styles.note}>One moment.</Text></Screen>;
   if (!preview || access === 'none') {
@@ -213,7 +230,39 @@ export default function ProfilePage() {
       ) : null}
       {isOwnClient ? <FormMessage kind="info" text="This is one of your client profiles, as members see it." /> : null}
 
-      {access === 'preview' && !(guest?.allowed && full) ? (
+      {needsProfile ? (
+        <View style={styles.previewPair}>
+          <ProfileCard
+            name={preview.display_name} state={placeLabel(preview)} role={preview.role}
+            verified={verifiedLabel(preview)} headline={preview.headline_tags.join(' · ') || 'Profile complete'}
+            typeLabel={profileTypeLabel(preview)} photoUrl={preview.photo_url} photoUrls={preview.photo_urls}
+            style={styles.memberCard}
+          />
+          <View style={styles.lockedPanel}>
+            {/* Only decorative lines are blurred. No hidden member answers in the page. */}
+            <View style={styles.placeholder} pointerEvents="none" aria-hidden>
+              {Array.from({ length: 16 }, (_, i) => (
+                <View key={i} style={[styles.line, i % 4 === 0 && styles.shortLine, i % 4 === 3 && styles.lastLine]} />
+              ))}
+            </View>
+            <View style={styles.invite}>
+              <View style={styles.lockIcon}>
+                <Svg width={24} height={24} viewBox="0 0 24 24" fill="none" stroke={colors.secondary} strokeWidth={1.8}>
+                  <Rect x={4} y={10} width={16} height={12} rx={3} />
+                  <Path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3" />
+                </Svg>
+              </View>
+              <Text accessibilityRole="header" style={styles.inviteTitle}>Complete your profile to see more</Text>
+              <Text style={styles.wallText}>
+                Help our community grow by sharing your story. Once your profile is complete, others can find you and you can read this full profile.
+              </Text>
+              <Text style={styles.estimate}>You could finish in under 5 minutes.</Text>
+              <Button label="Complete my profile" onPress={() => router.push('/onboarding/review')} />
+              <Button label={saved ? 'Saved ✓ (tap to remove)' : 'Save for later'} variant="secondary" size="sm" onPress={toggleSave} />
+            </View>
+          </View>
+        </View>
+      ) : access === 'preview' && !(guest?.allowed && full) ? (
         <>
           <View style={styles.previewWrap}>
             <ProfileCard name={preview.display_name} state={placeLabel(preview)} role={preview.role} verified={verifiedLabel(preview)} headline={preview.headline_tags.join(' · ') || 'Profile complete'} typeLabel={profileTypeLabel(preview)} photoUrl={preview.photo_url} photoUrls={preview.photo_urls} />
@@ -293,15 +342,15 @@ export default function ProfilePage() {
           <ChoiceField label="Write as" options={clients.map((c) => ({ value: c.id, label: c.display_name || 'Unnamed profile' }))} value={asId} onChange={(v) => chooseClient(String(v))} help="Messages are sent in this client’s name and labelled with your agency." />
         ) : null
       ) : null}
-      {!isMine ? (
+      {!isMine && !needsProfile ? (
         <View style={styles.actions}>
           {/* Always shown, so every member sees the same thing. Greyed out when messaging is not possible; the line below says why. */}
           <Button label="Message" disabled={can !== null && can !== 'ok' && can !== 'sign_in' && can !== 'profile_incomplete'} onPress={startMessage} />
           <Button label={saved ? 'Saved ✓ (tap to remove)' : 'Save profile'} variant="secondary" onPress={toggleSave} />
         </View>
       ) : null}
-      {!isMine && can && can !== 'ok' && !(can === 'profile_incomplete' && composing) ? <Text style={styles.note}>{CAN_MESSAGE_TEXT[can]}</Text> : null}
-      {!isMine && composing && can === 'profile_incomplete' ? (
+      {!isMine && !needsProfile && can && can !== 'ok' && !(can === 'profile_incomplete' && composing) ? <Text style={styles.note}>{CAN_MESSAGE_TEXT[can]}</Text> : null}
+      {!isMine && !needsProfile && composing && can === 'profile_incomplete' ? (
         <View style={styles.reportBox}>
           <Text style={styles.wallTitle}>Finish your profile to send messages</Text>
           <Text style={styles.note}>Everyone completes their own profile before writing to anyone, so {preview.display_name} can see who the message is from. It takes a few minutes, and you can come straight back here.</Text>
@@ -311,7 +360,7 @@ export default function ProfilePage() {
           </View>
         </View>
       ) : null}
-      {!isMine && composing && (can === 'ok' || can === 'sign_in') ? (
+      {!isMine && !needsProfile && composing && (can === 'ok' || can === 'sign_in') ? (
         <View style={styles.reportBox}>
           <TextField label={`Message to ${preview.display_name}`} value={draft} onChangeText={setDraft} multiline maxLength={4000} placeholder="Say hello: who you are, what drew you to this profile, and what you hope for. Leave out contact details for now." />
           <Text style={styles.note}>Never send money to anyone you meet here. Messages may be reviewed by our safety team to protect members.</Text>
@@ -344,6 +393,17 @@ function Row({ label, value }: { label: string; value: string }) {
 }
 
 const styles = StyleSheet.create({
+  previewPair: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md, alignItems: 'flex-start' },
+  memberCard: { flexBasis: 300, flexShrink: 1, minWidth: 0 },
+  lockedPanel: { flexGrow: 1.4, flexShrink: 1, flexBasis: 360, minWidth: 0, alignSelf: 'stretch', justifyContent: 'center', backgroundColor: colors.surface, borderRadius: radius.lg, overflow: 'hidden', borderWidth: 1, borderColor: colors.border, padding: space.md },
+  placeholder: { ...StyleSheet.absoluteFill, padding: space.md, gap: 13, filter: 'blur(5px)', opacity: 0.32 },
+  line: { height: 9, backgroundColor: colors.textMuted, borderRadius: radius.sm },
+  shortLine: { height: 16, width: '45%', marginTop: space.sm, backgroundColor: colors.secondary },
+  lastLine: { width: '74%', marginBottom: space.md },
+  invite: { alignItems: 'center', padding: space.md, gap: 12, borderRadius: radius.md, backgroundColor: 'rgba(255,255,255,0.96)', borderWidth: 1, borderColor: colors.border },
+  lockIcon: { padding: 10, borderRadius: radius.pill, backgroundColor: colors.surfaceSoft },
+  inviteTitle: { fontFamily: fonts.heading, fontSize: 23, lineHeight: 30, textAlign: 'center', color: colors.text },
+  estimate: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.secondary, textAlign: 'center' },
   previewWrap: { alignItems: 'center' },
   guestBar: { backgroundColor: colors.surfaceSoft, borderRadius: radius.lg, padding: space.md, gap: space.sm, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' },
   guestText: { fontFamily: fonts.body, fontSize: 15, color: colors.text, lineHeight: 22, flex: 1, minWidth: 220 },
