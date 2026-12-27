@@ -62,15 +62,15 @@ do $$ begin
 end $$;
 reset role;
 
--- As incomplete surrogate s2: sees IP previews AND full IP details
--- (Seth's rule, 2026-11-09: every surrogate account sees full IP profiles;
--- a complete profile is only needed to message). Since migration 26 she also
--- sees the other live surrogate, s1 (Seth, 2026-11-15).
+-- Incomplete members retain card previews without access to raw biographies.
 select pg_temp.login('00000000-0000-0000-0000-000000000002');
 do $$ begin
-  assert (select count(*) from public.profiles where id <> auth.uid()) = 2, 's2 sees ip1 and s1 previews';
-  assert (select count(*) from public.surrogate_details where id <> auth.uid()) = 1, 's2 (surrogate) sees full details of the other surrogate';
-  assert (select count(*) from public.ip_details) = 1, 's2 (incomplete) sees full IP details';
+  assert (select count(*) from public.browse_profiles()) = 2, 's2 sees both live previews';
+  assert (select count(*) from public.profiles where id <> auth.uid()) = 0, 'no raw biographies';
+  assert (select count(*) from public.profiles where id = auth.uid()) = 1, 'can edit own profile';
+  assert (select count(*) from public.surrogate_details where id <> auth.uid()) = 0, 'no other GC answers';
+  assert (select count(*) from public.ip_details) = 0, 'no IP details';
+  assert (select count(*) from public.ip_parents) = 0, 'no individual parent details';
 end $$;
 reset role;
 
