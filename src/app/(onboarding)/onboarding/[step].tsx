@@ -20,6 +20,7 @@ import { Screen } from '@/components/Screen';
 import { FINAL_STEPS, stepsFor } from '@/config/questionnaire';
 import { useSession, type Profile } from '@/lib/auth';
 import { loadAnswers, saveStep, validateStep, type Answers } from '@/lib/profile';
+import { availableStep, missingGroup } from '@/lib/ipStep';
 import { supabase } from '@/lib/supabase';
 import { colors, fonts, space } from '@/lib/theme';
 import { privateMeta } from '@/lib/seo';
@@ -102,15 +103,17 @@ export default function OnboardingStep() {
     );
   }
 
-  const current = steps[index];
+  const current = availableStep(steps[index], answers);
+  const optionalError = missingGroup(current, serverError);
 
-  async function next() {
-    const e = validateStep(current, answers);
+  async function next(skipOptional = false) {
+    const saving = skipOptional && optionalError ? availableStep(current, {}) : current;
+    const e = validateStep(saving, answers);
     setErrors(e);
     if (Object.keys(e).length) return;
     setBusy(true);
     setServerError('');
-    const err = await saveStep(profileId!, current, steps, answers);
+    const err = await saveStep(profileId!, saving, steps, answers);
     setBusy(false);
     if (err) return setServerError(err);
     await refresh();
@@ -124,14 +127,19 @@ export default function OnboardingStep() {
     <Screen title={managed ? `${profile.display_name || 'New client'}: ${current.title}` : current.title} intro={current.intro}>
       {progress}
       {current.notice ? <FormMessage kind="info" text={current.notice} /> : null}
-      {serverError ? <FormMessage kind="error" text={serverError} /> : null}
+      {optionalError ? (
+        <View style={{ gap: space.sm }}>
+          <FormMessage kind="error" text={`We couldn’t save your ${optionalError} yet. Try again, or save the rest of this step and add these optional details later.`} />
+          <Button variant="secondary" label="Save without these optional details" disabled={busy} onPress={() => next(true)} />
+        </View>
+      ) : serverError ? <FormMessage kind="error" text={serverError} /> : null}
       {!loaded ? <Text style={styles.loading}>Loading your answers…</Text> : null}
       {current.fields.filter((f) => !f.showWhen || f.showWhen(answers)).map((f) => (
         <FieldControl key={f.key} field={f} value={answers[f.key]} onChange={(v) => set(f.key, v)} error={errors[f.key]} />
       ))}
       <View style={styles.nav}>
         <Button label="Back" variant="secondary" onPress={() => goTo(position - 1)} />
-        <Button label={busy ? 'Saving…' : fromReview ? 'Save and review' : 'Save and continue'} onPress={next} disabled={busy || !loaded} />
+        <Button label={busy ? 'Saving…' : fromReview ? 'Save and review' : 'Save and continue'} onPress={() => next()} disabled={busy || !loaded} />
       </View>
       <Text style={styles.saveNote}>{fromReview ? 'Saving takes you back to the review page.' : `Your answers save when you continue. ${position + 1 < total ? 'The review page at the end shows whether your profile is live.' : ''}`}</Text>
     </Screen>
