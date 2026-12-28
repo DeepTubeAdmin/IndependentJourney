@@ -1,19 +1,23 @@
--- Optional answers. Existing members stay complete. Never derive an offer from total budget.
+-- Independent Journey: fix "Could not find the 'offer_max' / 'offer_type' column of 'ip_details'".
+-- This is migration 20261230000000_member_filters.sql made safe to run more than once.
+-- Paste ALL of it into Supabase > SQL Editor > New query, then click Run.
+
 alter table public.ip_details
-  add column clinic_selected boolean,
-  add column clinic_state text,
-  add column clinic_city text,
-  add column offer_type text check (offer_type in ('open','range','private')),
-  add column offer_min integer,
-  add column offer_max integer,
-  add constraint base_offer_valid check (
+  add column if not exists clinic_selected boolean,
+  add column if not exists clinic_state text,
+  add column if not exists clinic_city text,
+  add column if not exists offer_type text check (offer_type in ('open','range','private')),
+  add column if not exists offer_min integer,
+  add column if not exists offer_max integer;
+
+alter table public.ip_details drop constraint if exists base_offer_valid;
+alter table public.ip_details add constraint base_offer_valid check (
     (offer_min is null and offer_max is null and offer_type is distinct from 'range')
     or (offer_type is not distinct from 'range' and offer_min is not null and offer_max is not null
         and offer_min >= 0 and offer_max >= offer_min));
-
 -- Shared by signed-in Browse and the scheduled alert worker. No new detail
 -- columns leave the database in previews. Use the actual owner's ZIP for alerts.
-create function public.member_search_match(p public.profiles, me public.profiles, f jsonb)
+create or replace function public.member_search_match(p public.profiles, me public.profiles, f jsonb)
 returns boolean language sql stable security definer set search_path = '' as $$
   select public.profile_matches_filters(p, f)
     and p.id <> me.id
@@ -115,3 +119,6 @@ begin
   end loop;
   return n;
 end $$;
+
+-- Tell the website's database API about the new columns right away.
+notify pgrst, 'reload schema';
