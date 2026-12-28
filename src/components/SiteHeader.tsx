@@ -27,7 +27,6 @@ const TAB_ROOTS = ['/', '/home', '/browse', '/saved', '/messages', '/me', '/agen
 const MEMBER_NAV = [
   { href: '/', label: 'Home' },
   { href: '/browse', label: 'Browse' },
-  { href: '/saved', label: 'Saved' },
   { href: '/messages', label: 'Messages' },
   { href: '/resources', label: 'Resources' },
 ] as const;
